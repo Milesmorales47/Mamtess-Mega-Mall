@@ -1,0 +1,14 @@
+{
+  "name": "mamtess-prototype",
+  "version": "1.2.0",
+  "description": "Mamtess digital shopping mall: clickable design prototype (shopper site, landing page, mall staff and admin screens).",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "check": "node scripts/check-links.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "UNLICENSED"
+}

@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pickup point and time, mobile</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500&amp;family=Montserrat:wght@500;600;700;800;900&amp;display=swap">
+<style>
+:root{--font-primary:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;--font-secondary:'Montserrat','Inter',system-ui,sans-serif}
+body{font-family:var(--font-primary);font-weight:400;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3,h4{font-family:var(--font-secondary);font-optical-sizing:auto}
+h1{font-weight:800}h2{font-weight:700}h3{font-weight:700}h4{font-weight:600}
+em,i{font-style:italic}
+button,input,select,textarea{font-family:inherit}
+::placeholder{font-style:italic;font-weight:400}
+
+body{margin:0}
+a{color:#222222;text-decoration:none}a:hover{color:#C62828}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes toast{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}
+.rise{animation:rise .4s ease-out both}
+.toast{animation:toast .3s ease-out both}
+button{cursor:pointer;transition:transform .15s ease,background-color .2s ease,color .2s ease,border-color .2s ease}
+button:active{transform:scale(.98)}
+button:disabled{cursor:not-allowed}
+.field{display:block;width:100%;height:52px;box-sizing:border-box;padding:0 16px;border:1px solid #8A8A8A;border-radius:12px;background:#FFFFFF;font:inherit;font-size:16px;color:#222222}
+.field:focus{outline:2px solid #222222;outline-offset:1px}
+.bad{border-color:#B3261E;border-width:2px}
+textarea.field{height:84px;padding:12px 16px;resize:vertical}
+.lbl{display:block;margin-bottom:6px;font-size:14px;font-weight:600}
+.err{margin:6px 0 0;font-size:13px;color:#B3261E}
+.link{min-height:44px;padding:0 8px;border:0;background:transparent;font:inherit;font-size:14px;font-weight:600;color:#222222;text-decoration:underline}
+.link:hover{color:#C62828}
+.chip{min-height:44px;padding:0 20px;border-radius:999px;font:inherit;font-size:14px;border:1px solid #CFCFCF}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@keyframes shimmer{0%{background-position:-300px 0}100%{background-position:300px 0}}
+.sk{background:linear-gradient(90deg,#EFEFEF 0%,#F8F8F8 50%,#EFEFEF 100%);background-size:600px 100%;border-radius:10px;animation:shimmer 1.4s linear infinite}
+@media (prefers-reduced-motion:reduce){.sk{animation:none}}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 3000px; position: relative; display: flex; flex-direction: column; background: #FFFFFF; color: #222222; font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 14px; line-height: 1.5">
+<header style="padding: 8px 12px 8px 4px; display: flex; align-items: center; gap: 2px; border-bottom: 1px solid #EAEAEA">
+<a href="FulfilmentMobile.dc.html" aria-label="Back" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"></path></svg></a>
+<span style="flex: 1; font-size: 19px; font-weight: 600">Pickup details</span>
+<span style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #444444"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Secure</span>
+</header>
+<ol aria-label="Checkout steps" style="list-style: none; margin: 0; padding: 16px 16px 4px; display: flex; align-items: center; gap: 8px; font-size: 12px">
+<li aria-current="step" style="display: flex; align-items: center; gap: 6px; font-weight: 700"><span style="width: 24px; height: 24px; border-radius: 50%; background: #C62828; color: #FFFFFF; display: flex; align-items: center; justify-content: center">1</span>Pickup</li>
+<li aria-hidden="true" style="flex: 1; height: 2px; background: #EAEAEA"></li>
+<li style="display: flex; align-items: center; gap: 6px; color: #666666"><span style="width: 24px; height: 24px; border-radius: 50%; border: 2px solid #CFCFCF; box-sizing: border-box; display: flex; align-items: center; justify-content: center">2</span>Payment</li>
+<li aria-hidden="true" style="flex: 1; height: 2px; background: #EAEAEA"></li>
+<li style="display: flex; align-items: center; gap: 6px; color: #666666"><span style="width: 24px; height: 24px; border-radius: 50%; border: 2px solid #CFCFCF; box-sizing: border-box; display: flex; align-items: center; justify-content: center">3</span>Review</li>
+</ol>
+<div role="group" aria-label="Design preview: page state" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 12px 16px; padding: 8px 12px; border: 1px dashed #BDBDBD; border-radius: 12px; font-size: 12px; color: #555555"><span style="font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; font-family: 'Montserrat', 'Inter', sans-serif">Page state</span><sc-for list="{{ svBtns }}" as="b" hint-placeholder-count="3"><button type="button" onClick="{{ b.pick }}" aria-pressed="{{ b.on }}" style="min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid {{ b.border }}; background: {{ b.bg }}; color: {{ b.fg }}; font: inherit; font-size: 13px; font-weight: 600">{{ b.name }}</button></sc-for></div><sc-if value="{{ svOk }}" hint-placeholder-val="{{ true }}"><div class="rise" style="padding: 16px 16px 24px">
+<h1 style="margin: 0 0 4px; font-size: 24px; line-height: 1.2; letter-spacing: -0.02em; font-weight: 700">Collect at Mamtess</h1>
+<p style="margin: 0 0 22px; color: #555555">We will text you when your order is ready.</p>
+<div style="margin-bottom: 30px"><h2 style="margin: 0 0 12px; font-size: 19px; ">Pickup point</h2>
+<div style="display: flex; flex-direction: column; gap: 14px; border: 2px solid #C62828; border-radius: 16px; background: #FDF3F2; padding: 14px">
+<div style="position: relative; height: 150px; border-radius: 14px; overflow: hidden; background: #EEF1EC; border: 1px solid #EAEAEA">
+<svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" aria-hidden="true" style="display: block"><rect width="400" height="220" fill="#EEF1EC"></rect><path d="M0 150 L400 90" stroke="#FFFFFF" stroke-width="16"></path><path d="M130 0 L190 220" stroke="#FFFFFF" stroke-width="12"></path><path d="M300 0 L270 220" stroke="#FFFFFF" stroke-width="9"></path><rect x="215" y="20" width="70" height="50" rx="6" fill="#DCE8D6"></rect><rect x="20" y="160" width="90" height="42" rx="6" fill="#E6E2D9"></rect><rect x="305" y="150" width="70" height="46" rx="6" fill="#E6E2D9"></rect></svg>
+<svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true" style="position: absolute; left: calc(50% - 20px); top: calc(50% - 38px)"><path d="M12 22s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z" fill="#C62828"></path><circle cx="12" cy="10" r="2.8" fill="#FFFFFF"></circle></svg>
+<span style="position: absolute; right: 8px; bottom: 8px; padding: 2px 10px; border-radius: 999px; background: rgba(255,255,255,.92); font-size: 12px; color: #555555">Map preview (demo)</span>
+</div>
+<div style="flex: 1; min-width: 0">
+<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"><strong style="font-size: 18px">Mamtess pickup desk</strong><span style="padding: 1px 10px; border-radius: 999px; background: #222222; color: #FFFFFF; font-size: 12px; font-weight: 700">Free</span></div>
+<p style="margin: 6px 0 0; color: #444444">Level 1, near the main entrance<br>[Mall street address]</p>
+<ul style="list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; color: #444444">
+<li style="display: flex; gap: 10px; align-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C62828" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>Open 9:00 am to 8:00 pm, every day</li>
+<li style="display: flex; gap: 10px; align-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C62828" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M4 10v10h16V10M3 10l2-6h14l2 6zM10 20v-5h4v5"></path></svg>Items from all stores in one bag</li>
+<li style="display: flex; gap: 10px; align-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C62828" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"></path></svg>We hold your order for 24 hours after your pickup window</li>
+</ul>
+<a href="#directions" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 8px; font-weight: 600; text-decoration: underline">Get directions<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a>
+</div>
+</div></div>
+<div style="margin-bottom: 30px">
+<h2 style="margin: 0 0 12px; font-size: 19px; ">Pickup time</h2>
+<div role="group" aria-label="Day" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 18px; max-width: 460px">
+<sc-for list="{{ days }}" as="d" hint-placeholder-count="3"><button type="button" onClick="{{ d.pick }}" aria-pressed="{{ d.on }}" style="min-height: 58px; padding: 6px 4px; border: 1px solid {{ d.border }}; border-radius: 14px; background: {{ d.bg }}; color: {{ d.fg }}; font: inherit; text-align: center"><strong style="display: block">{{ d.long }}</strong><span style="font-size: 13px; opacity: .8">{{ d.sub }}</span></button></sc-for>
+</div>
+<sc-for list="{{ groups }}" as="g" hint-placeholder-count="3">
+<div style="margin-bottom: 16px">
+<h3 style="margin: 0 0 8px; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: #666666">{{ g.title }}</h3>
+<div role="group" aria-label="{{ g.title }} time windows" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{ g.slots }}" as="s" hint-placeholder-count="2"><button type="button" onClick="{{ s.pick }}" disabled="{{ s.full }}" aria-pressed="{{ s.on }}" style="min-height: 64px; box-sizing: border-box; padding: 8px 14px; border: 2px solid {{ s.border }}; border-radius: 14px; background: {{ s.bg }}; color: {{ s.fg }}; font: inherit; text-align: left"><strong style="display: block; font-size: 15px">{{ s.label }}</strong><span style="font-size: 13px; opacity: .85">{{ s.note }}</span></button></sc-for>
+</div>
+</div>
+</sc-for>
+</div>
+<div style="margin-bottom: 30px"><h2 style="margin: 0 0 12px; font-size: 19px; ">Who is collecting?</h2>
+<div style="display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 20px">
+<sc-for list="{{ whos }}" as="w" hint-placeholder-count="2"><button type="button" onClick="{{ w.pick }}" aria-pressed="{{ w.on }}" style="display: flex; align-items: center; gap: 12px; min-height: 68px; box-sizing: border-box; padding: 10px 16px; border: 2px solid {{ w.border }}; border-radius: 14px; background: {{ w.bg }}; font: inherit; color: #222222; text-align: left"><span style="flex: 1"><strong style="display: block">{{ w.title }}</strong><span style="font-size: 13px; color: #555555">{{ w.note }}</span></span><span aria-hidden="true" style="flex: none; width: 22px; height: 22px; border-radius: 50%; border: 2px solid {{ w.dot }}; display: flex; align-items: center; justify-content: center"><span style="width: 10px; height: 10px; border-radius: 50%; background: {{ w.dotFill }}"></span></span></button></sc-for>
+</div>
+<div style="display: grid; grid-template-columns: 1fr; gap: 16px">
+<div><label class="lbl" for="mn">Your name</label><input id="mn" class="{{ clsName }}" type="text" autocomplete="name" value="{{ name }}" onInput="{{ onName }}" onBlur="{{ showErrors }}"><sc-if value="{{ errName }}" hint-placeholder-val="{{ false }}"><p class="err" role="alert">Enter your name.</p></sc-if></div>
+<div><label class="lbl" for="mp">Your phone number</label><input id="mp" class="{{ clsPhone }}" type="tel" inputmode="tel" autocomplete="tel" placeholder="0800 000 0000" value="{{ phone }}" onInput="{{ onPhone }}" onBlur="{{ showErrors }}"><sc-if value="{{ errPhone }}" hint-placeholder-val="{{ false }}"><p class="err" role="alert">Enter a phone number we can text when your order is ready.</p></sc-if></div>
+<sc-if value="{{ other }}" hint-placeholder-val="{{ false }}">
+<div><label class="lbl" for="mon">Collector's name</label><input id="mon" class="{{ clsO }}" type="text" value="{{ oName }}" onInput="{{ onOName }}" onBlur="{{ showErrors }}"><sc-if value="{{ errO }}" hint-placeholder-val="{{ false }}"><p class="err" role="alert">Enter the name on their ID.</p></sc-if></div>
+<div><label class="lbl" for="mop">Collector's phone <span style="font-weight: 400; color: #666666">(optional)</span></label><input id="mop" class="field" type="tel" inputmode="tel" value="{{ oPhone }}" onInput="{{ onOPhone }}"></div>
+</sc-if>
+</div>
+<p style="margin: 14px 0 0; display: flex; gap: 8px; color: #555555"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 4px"><path d="M5 12l5 5 9-10"></path></svg>You get a pickup code after payment. Bring it with a valid ID to the desk.</p></div>
+<section aria-label="Order summary" style="border: 1px solid #EAEAEA; border-radius: 16px; padding: 16px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 12px"><h2 style="margin: 0; font-size: 17px; ">Order summary</h2><a href="CartMobile.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: underline">Edit cart</a></div>
+<div style="display: grid; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid #EAEAEA"><sc-for list="{{ items }}" as="i" hint-placeholder-count="4">
+<div style="display: flex; align-items: center; gap: 12px">
+<span style="position: relative; flex: none"><img src="{{ i.img }}" alt="{{ i.alt }}" style="display: block; width: 52px; height: 52px; border-radius: 10px; object-fit: cover"><span style="position: absolute; top: -6px; right: -6px; min-width: 20px; height: 20px; padding: 0 5px; box-sizing: border-box; border-radius: 10px; background: #222222; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{ i.qty }}</span></span>
+<span style="flex: 1; min-width: 0; font-size: 14px">{{ i.name }}</span><strong style="font-size: 14px">{{ i.line }}</strong>
+</div>
+</sc-for></div>
+<dl style="margin: 12px 0 0; display: grid; grid-template-columns: 1fr auto; gap: 6px 12px"><dt style="color: #555555">Subtotal ({{ itemCount }} {{ itemWord }})</dt><dd style="margin: 0; text-align: right">{{ subtotal }}</dd><dt style="color: #555555">Collection</dt><dd style="margin: 0; text-align: right; font-weight: 600">Free</dd></dl>
+<div style="display: flex; justify-content: space-between; align-items: baseline; margin-top: 10px; padding-top: 10px; border-top: 1px solid #EAEAEA"><strong style="font-size: 16px">Total</strong><strong style="font-size: 22px; font-family: 'Montserrat', 'Inter', sans-serif">{{ total }}</strong></div>
+<p style="margin: 4px 0 0; font-size: 12px; color: #666666; font-style: italic">Includes VAT where it applies.</p>
+</section>
+</div>
+</sc-if><sc-if value="{{ svLoading }}" hint-placeholder-val="{{ false }}"><div role="status" aria-busy="true" aria-label="Loading" style="position: relative; padding: 8px 0 24px"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden">Loading</span><div style="padding: 0 16px; display: grid; gap: 14px"><div class="sk" style="height: 30px; width: 60%"></div><div class="sk" style="height: 110px; border-radius: 16px"></div><div class="sk" style="height: 110px; border-radius: 16px"></div><div class="sk" style="height: 110px; border-radius: 16px"></div><div class="sk" style="height: 180px; border-radius: 16px"></div></div></div></sc-if><sc-if value="{{ svError }}" hint-placeholder-val="{{ false }}"><div role="alert" style="margin: 12px 16px; border: 1px solid #EAEAEA; border-radius: 20px; padding: 36px 20px; text-align: center; background: #FDF3F2"><span style="display: inline-flex; width: 56px; height: 56px; border-radius: 50%; background: #FFFFFF; color: #B3261E; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 2.5 20h19z"/><path d="M12 10v4M12 17.5v.01"/></svg></span><h2 style="margin: 16px 0 6px; font-size: 20px; ">We could not load pickup times</h2><p style="margin: 0 auto 20px; max-width: 420px; color: #555555">Check your connection and try again. Your cart is safe.</p><div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px"><button type="button" onClick="{{ svRetry }}" style="min-height: 48px; padding: 0 28px; border: 0; border-radius: 999px; background: #222222; color: #FFFFFF; font: inherit; font-weight: 600">Try again</button></div></div></sc-if><sc-if value="{{ svEmpty }}" hint-placeholder-val="{{ false }}"><div role="alert" style="margin: 12px 16px; border: 1px solid #EAEAEA; border-radius: 20px; padding: 36px 20px; text-align: center; background: #F7F7F7"><span style="display: inline-flex; width: 56px; height: 56px; border-radius: 50%; background: #FFFFFF; color: #555555; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg></span><h2 style="margin: 16px 0 6px; font-size: 20px; ">No pickup times available</h2><p style="margin: 0 auto 20px; max-width: 420px; color: #555555">All pickup windows are booked for the next 3 days. You can choose home delivery instead.</p><div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px"><a href="AddressMobile.dc.html" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 28px; border-radius: 999px; background: #C62828; color: #FFFFFF; font-weight: 600">Choose home delivery</a></div></div></sc-if><div style="position: sticky; bottom: 0; margin-top: auto; background: #FFFFFF; border-top: 1px solid #EAEAEA; padding: 10px 16px 14px; box-shadow: 0 -6px 16px rgba(34,34,34,.06)">
+<sc-if value="{{ blocked }}" hint-placeholder-val="{{ true }}"><p role="status" style="margin: 0 0 8px; font-size: 12px; color: #6B3F00; text-align: center; font-style: italic">{{ miss }}</p></sc-if>
+<div style="display: flex; align-items: center; gap: 12px"><div style="flex: none"><span style="display: block; font-size: 12px; color: #666666">Total</span><strong style="font-size: 18px">{{ total }}</strong></div>
+<a href="PaymentMobile.dc.html" aria-disabled="{{ blocked }}" style="flex: 1; display: flex; align-items: center; justify-content: center; min-height: 52px; border-radius: 999px; background: {{ ctaBg }}; color: {{ ctaFg }}; font-weight: 600; font-size: 16px; pointer-events: {{ ctaEvents }}">Continue to payment</a></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":3000}}'>
+class Component extends DCLogic {
+state = { day: 0, slot: null, who: 'me', name: '', phone: '', oName: '', oPhone: '', note: '', tried: false };
+svVals() {
+const v = this.state.view || 'ok';
+const btns = [['ok','Normal'],['loading','Loading'],['error','Error'],['empty','Empty']].map((n) => { const on = v === n[0]; return { name: n[1], on, bg: on ? '#222222' : '#FFFFFF', fg: on ? '#FFFFFF' : '#222222', border: on ? '#222222' : '#CFCFCF', pick: () => this.setState({ view: n[0] }) }; });
+return { svBtns: btns, svOk: v === 'ok' || v === 'fail', svLoading: v === 'loading', svError: v === 'error', svEmpty: v === 'empty', svFail: v === 'fail',
+svRetry: () => { this.setState({ view: 'loading' }); setTimeout(() => this.setState({ view: 'ok' }), 1200); } };
+}
+renderVals() { return { ...this.renderVals0(), ...this.svVals() }; }
+renderVals0() {
+const s = this.state;
+const fmt = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+const digits = (v) => v.replace(/\D/g, '').length;
+const set = (k) => (e) => this.setState({ [k]: e.target.value });
+const DAYS = [{ long: 'Today', sub: 'Fri 11 Dec' }, { long: 'Tomorrow', sub: 'Sat 12 Dec' }, { long: 'Sunday', sub: '13 Dec' }];
+const days = DAYS.map((d, i) => { const on = i === s.day; return { long: d.long, sub: d.sub, on, bg: on ? '#222222' : '#FFFFFF', fg: on ? '#FFFFFF' : '#222222', border: on ? '#222222' : '#CFCFCF', pick: () => this.setState({ day: i, slot: null }) }; });
+const W = [['Morning', ['9:00 to 10:00 am', '10:00 to 11:00 am', '11:00 am to 12:00 pm']], ['Afternoon', ['12:00 to 1:00 pm', '1:00 to 2:00 pm', '2:00 to 3:00 pm', '3:00 to 4:00 pm']], ['Evening', ['4:00 to 5:00 pm', '5:00 to 6:00 pm', '6:00 to 7:00 pm', '7:00 to 8:00 pm']]];
+const fullSet = [['12:00 to 1:00 pm'], ['5:00 to 6:00 pm'], []][s.day];
+const groupDefs = [];
+if (s.day === 0) groupDefs.push({ title: 'Fastest', items: [{ id: 'now', label: 'Ready in about 45 minutes', full: false }] });
+W.forEach((g) => groupDefs.push({ title: g[0], items: g[1].map((l) => ({ id: g[0] + l, label: l, full: fullSet.indexOf(l) >= 0 })) }));
+const all = [];
+const groups = groupDefs.map((g) => ({ title: g.title, slots: g.items.map((d) => { all.push(d); const on = s.slot === d.id && !d.full; return { label: d.label, note: d.full ? 'Fully booked' : 'Free', full: d.full, on, bg: d.full ? '#F7F7F7' : (on ? '#FDF3F2' : '#FFFFFF'), border: on ? '#C62828' : '#EAEAEA', fg: d.full ? '#8A8A8A' : '#222222', pick: () => this.setState({ slot: d.id }) }; }) }));
+const chosen = all.find((d) => d.id === s.slot && !d.full);
+const whoDefs = [{ id: 'me', title: 'I will collect it', note: 'Show your pickup code and ID.' }, { id: 'other', title: 'Someone else will', note: 'They show the pickup code and their ID.' }];
+const whos = whoDefs.map((w) => { const on = s.who === w.id; return { title: w.title, note: w.note, on, bg: on ? '#FDF3F2' : '#FFFFFF', border: on ? '#C62828' : '#EAEAEA', dot: on ? '#C62828' : '#8A8A8A', dotFill: on ? '#C62828' : 'transparent', pick: () => this.setState({ who: w.id }) }; });
+const other = s.who === 'other';
+const bad = (c) => s.tried && c;
+const cls = (c) => (bad(c) ? 'field bad' : 'field');
+const needName = !s.name.trim(), needPhone = digits(s.phone) < 10, needO = other && !s.oName.trim();
+const missing = [];
+if (needName) missing.push('your name');
+if (needPhone) missing.push('a phone number');
+if (needO) missing.push("the collector's name");
+if (!chosen) missing.push('a pickup time');
+const ok = missing.length === 0;
+const miss = missing.length ? 'To continue, add ' + (missing.length === 1 ? missing[0] : missing.slice(0, -1).join(', ') + ' and ' + missing[missing.length - 1]) + '.' : '';
+const ITEMS = [
+{ name: 'Rice, 5kg', img: '/_blob/d08f49134d982dfdeef64e3b29cd19d5', alt: 'Bag of rice', qty: 2, price: 18500 },
+{ name: 'Cooking oil, 2L', img: '/_blob/09afba83a494d6c0454f3cd8613b5383', alt: 'Bottle of cooking oil', qty: 1, price: 7800 },
+{ name: 'Laundry detergent, 2kg', img: '/_blob/bb1e43b9394770648e2980dc6fc25189', alt: 'Laundry detergent', qty: 1, price: 5500 },
+{ name: 'Diapers, pack of 48', img: '/_blob/65ac2c09b0a772f5f3a7a93a320b1b05', alt: 'Pack of diapers', qty: 2, price: 12500 }
+];
+const sub = ITEMS.reduce((a, x) => a + x.price * x.qty, 0);
+const itemCount = ITEMS.reduce((a, x) => a + x.qty, 0);
+const items = ITEMS.map((x) => ({ name: x.name, img: x.img, alt: x.alt, qty: x.qty, line: '₦' + fmt(x.price * x.qty) }));
+const tryContinue = (e) => { if (!this.state.ok) {} };
+return {
+days, groups, whos, other, notOther: !other,
+clsName: cls(needName), clsPhone: cls(needPhone), clsO: cls(needO), errName: bad(needName), errPhone: bad(needPhone), errO: bad(needO),
+name: s.name, phone: s.phone, oName: s.oName, oPhone: s.oPhone, note: s.note,
+onName: set('name'), onPhone: set('phone'), onOName: set('oName'), onOPhone: set('oPhone'), onNote: set('note'),
+showErrors: () => this.setState({ tried: true }),
+items, itemCount, itemWord: itemCount === 1 ? 'item' : 'items', subtotal: '₦' + fmt(sub), total: '₦' + fmt(sub),
+hasSlot: !!chosen, slotText: chosen ? DAYS[s.day].sub + ' · ' + chosen.label : '',
+ok, blocked: !ok, miss, ctaBg: ok ? '#C62828' : '#D9D9D9', ctaFg: ok ? '#FFFFFF' : '#6B6B6B', ctaEvents: ok ? 'auto' : 'none',
+collector: other && s.oName.trim() ? s.oName.trim() : (s.name.trim() || ''), hasCollector: !!(other && s.oName.trim() ? s.oName.trim() : s.name.trim())
+};
+}
+}
+
+</script>
+</body>
+</html>

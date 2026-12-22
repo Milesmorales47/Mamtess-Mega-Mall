@@ -1,0 +1,817 @@
+{
+ "v": 3,
+ "attachments": {},
+ "boards": {
+  "Address.dc.html": {
+   "expand": "fill",
+   "h": 2000,
+   "is_interactive": true,
+   "title": "Delivery address and slot, desktop",
+   "w": 1280,
+   "x": 12810,
+   "y": 0
+  },
+  "AddressMobile.dc.html": {
+   "h": 3400,
+   "is_interactive": true,
+   "title": "Delivery address and slot, mobile",
+   "w": 390,
+   "x": 14170,
+   "y": 0
+  },
+  "Artboard-u90r.dc.html": {
+   "h": 600,
+   "handmade": true,
+   "page": "page-2m89c5",
+   "title": "Artboard 1",
+   "w": 800,
+   "x": 0,
+   "y": 0
+  },
+  "Cart.dc.html": {
+   "expand": "fill",
+   "h": 2750,
+   "is_interactive": true,
+   "title": "Cart, desktop",
+   "w": 1280,
+   "x": 9150,
+   "y": 0
+  },
+  "CartMobile.dc.html": {
+   "h": 2600,
+   "is_interactive": true,
+   "title": "Cart, mobile",
+   "w": 390,
+   "x": 10510,
+   "y": 0
+  },
+  "Categories.dc.html": {
+   "expand": "fill",
+   "h": 2300,
+   "is_interactive": true,
+   "title": "All categories, desktop",
+   "w": 1280,
+   "x": 3660,
+   "y": 0
+  },
+  "CategoriesMobile.dc.html": {
+   "h": 1800,
+   "is_interactive": true,
+   "title": "All categories, mobile",
+   "w": 390,
+   "x": 5020,
+   "y": 0
+  },
+  "Fulfilment.dc.html": {
+   "expand": "fill",
+   "h": 1050,
+   "is_interactive": true,
+   "title": "Pickup or delivery, desktop",
+   "w": 1280,
+   "x": 10980,
+   "y": 0
+  },
+  "FulfilmentMobile.dc.html": {
+   "h": 1450,
+   "is_interactive": true,
+   "title": "Pickup or delivery, mobile",
+   "w": 390,
+   "x": 12340,
+   "y": 0
+  },
+  "Listing.dc.html": {
+   "expand": "fill",
+   "h": 3400,
+   "is_interactive": true,
+   "title": "Groceries, desktop",
+   "w": 1280,
+   "x": 1830,
+   "y": 0
+  },
+  "ListingMobile.dc.html": {
+   "h": 3400,
+   "is_interactive": true,
+   "title": "Groceries, mobile",
+   "w": 390,
+   "x": 3190,
+   "y": 0
+  },
+  "Main.dc.html": {
+   "expand": "fill",
+   "h": 6350,
+   "is_interactive": true,
+   "title": "Home, desktop",
+   "w": 1280,
+   "x": 0,
+   "y": 0
+  },
+  "Mobile.dc.html": {
+   "h": 3850,
+   "is_interactive": true,
+   "title": "Home, mobile",
+   "w": 390,
+   "x": 1360,
+   "y": 0
+  },
+  "Payment.dc.html": {
+   "expand": "fill",
+   "h": 1400,
+   "is_interactive": true,
+   "title": "Payment, desktop",
+   "w": 1280,
+   "x": 18310,
+   "y": 0
+  },
+  "PaymentMobile.dc.html": {
+   "h": 2100,
+   "is_interactive": true,
+   "title": "Payment, mobile",
+   "w": 390,
+   "x": 19670,
+   "y": 0
+  },
+  "Pickup.dc.html": {
+   "expand": "fill",
+   "h": 1900,
+   "is_interactive": true,
+   "title": "Pickup point and time, desktop",
+   "w": 1280,
+   "x": 14640,
+   "y": 0
+  },
+  "PickupMobile.dc.html": {
+   "h": 3100,
+   "is_interactive": true,
+   "title": "Pickup point and time, mobile",
+   "w": 390,
+   "x": 16000,
+   "y": 0
+  },
+  "ProductDetail.dc.html": {
+   "expand": "fill",
+   "h": 2400,
+   "is_interactive": true,
+   "title": "Product details, desktop",
+   "w": 1280,
+   "x": 7320,
+   "y": 0
+  },
+  "ProductDetailMobile.dc.html": {
+   "h": 2400,
+   "is_interactive": true,
+   "title": "Product details, mobile",
+   "w": 390,
+   "x": 8680,
+   "y": 0
+  },
+  "Review.dc.html": {
+   "expand": "fill",
+   "h": 1950,
+   "is_interactive": true,
+   "title": "Review order, desktop",
+   "w": 1280,
+   "x": 16480,
+   "y": 0
+  },
+  "ReviewMobile.dc.html": {
+   "h": 2500,
+   "is_interactive": true,
+   "title": "Review order, mobile",
+   "w": 390,
+   "x": 17840,
+   "y": 0
+  },
+  "Search.dc.html": {
+   "expand": "fill",
+   "h": 1900,
+   "is_interactive": true,
+   "title": "Search, desktop",
+   "w": 1280,
+   "x": 5490,
+   "y": 0
+  },
+  "SearchMobile.dc.html": {
+   "h": 1600,
+   "is_interactive": true,
+   "title": "Search, mobile",
+   "w": 390,
+   "x": 6850,
+   "y": 0
+  },
+  "PaymentResult.dc.html": {
+   "x": 20140,
+   "y": 0,
+   "w": 1280,
+   "h": 1000,
+   "title": "Payment result, desktop",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "PaymentResultMobile.dc.html": {
+   "x": 21500,
+   "y": 0,
+   "w": 390,
+   "h": 1600,
+   "title": "Payment result, mobile",
+   "is_interactive": true
+  },
+  "Confirmation.dc.html": {
+   "x": 21970,
+   "y": 0,
+   "w": 1280,
+   "h": 1650,
+   "title": "Order confirmation, desktop",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "ConfirmationMobile.dc.html": {
+   "x": 23330,
+   "y": 0,
+   "w": 390,
+   "h": 2600,
+   "title": "Order confirmation, mobile",
+   "is_interactive": true
+  },
+  "Orders.dc.html": {
+   "x": 23800,
+   "y": 0,
+   "w": 1280,
+   "h": 1900,
+   "title": "Order history, desktop",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "OrdersMobile.dc.html": {
+   "x": 25160,
+   "y": 0,
+   "w": 390,
+   "h": 2400,
+   "title": "Order history, mobile",
+   "is_interactive": true
+  },
+  "OrderDetail.dc.html": {
+   "x": 25640,
+   "y": 0,
+   "w": 1280,
+   "h": 2050,
+   "title": "Order details and tracking, desktop",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "OrderDetailMobile.dc.html": {
+   "x": 27000,
+   "y": 0,
+   "w": 390,
+   "h": 3300,
+   "title": "Order details and tracking, mobile",
+   "is_interactive": true
+  },
+  "MissingItem.dc.html": {
+   "x": 27470,
+   "y": 0,
+   "w": 1280,
+   "h": 1600,
+   "title": "Missing item, desktop",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "MissingItemMobile.dc.html": {
+   "x": 28830,
+   "y": 0,
+   "w": 390,
+   "h": 2500,
+   "title": "Missing item, mobile",
+   "is_interactive": true
+  },
+  "Returns.dc.html": {
+   "x": 29300,
+   "y": 0,
+   "w": 1280,
+   "h": 1700,
+   "title": "Returns and refunds, desktop",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "ReturnsMobile.dc.html": {
+   "x": 30660,
+   "y": 0,
+   "w": 390,
+   "h": 3100,
+   "title": "Returns and refunds, mobile",
+   "is_interactive": true
+  },
+  "Auth.dc.html": {
+   "x": 31130,
+   "y": 0,
+   "w": 1280,
+   "h": 1250,
+   "title": "Sign up and login, desktop",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "AuthMobile.dc.html": {
+   "x": 32490,
+   "y": 0,
+   "w": 390,
+   "h": 1600,
+   "title": "Sign up and login, mobile",
+   "is_interactive": true
+  },
+  "Verify.dc.html": {
+   "x": 32960,
+   "y": 0,
+   "w": 1280,
+   "h": 1150,
+   "title": "Verification, desktop",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "VerifyMobile.dc.html": {
+   "x": 34320,
+   "y": 0,
+   "w": 390,
+   "h": 1400,
+   "title": "Verification, mobile",
+   "is_interactive": true
+  },
+  "Recover.dc.html": {
+   "x": 34790,
+   "y": 0,
+   "w": 1280,
+   "h": 1050,
+   "title": "Password recovery, desktop",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "RecoverMobile.dc.html": {
+   "x": 36150,
+   "y": 0,
+   "w": 390,
+   "h": 1500,
+   "title": "Password recovery, mobile",
+   "is_interactive": true
+  },
+  "Account.dc.html": {
+   "x": 36620,
+   "y": 0,
+   "w": 1280,
+   "h": 1700,
+   "title": "Account home, desktop",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "AccountMobile.dc.html": {
+   "x": 37980,
+   "y": 0,
+   "w": 390,
+   "h": 2500,
+   "title": "Account home, mobile",
+   "is_interactive": true
+  },
+  "AuthCheckout.dc.html": {
+   "x": 38450,
+   "y": 0,
+   "w": 1280,
+   "h": 1250,
+   "title": "Checkout sign in, desktop",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "AuthCheckoutMobile.dc.html": {
+   "x": 39810,
+   "y": 0,
+   "w": 390,
+   "h": 1700,
+   "title": "Checkout sign in, mobile",
+   "is_interactive": true
+  },
+  "VerifyCheckout.dc.html": {
+   "x": 40380,
+   "y": 0,
+   "w": 1280,
+   "h": 1150,
+   "title": "Checkout verification, desktop",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "VerifyCheckoutMobile.dc.html": {
+   "x": 41740,
+   "y": 0,
+   "w": 390,
+   "h": 1400,
+   "title": "Checkout verification, mobile",
+   "is_interactive": true
+  },
+  "Help.dc.html": {
+   "x": 42200,
+   "y": 0,
+   "w": 1280,
+   "h": 1900,
+   "title": "Help and FAQs, desktop",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "HelpMobile.dc.html": {
+   "x": 43560,
+   "y": 0,
+   "w": 390,
+   "h": 2900,
+   "title": "Help and FAQs, mobile",
+   "is_interactive": true
+  },
+  "StaffOrders.dc.html": {
+   "x": 44020,
+   "y": 0,
+   "w": 1280,
+   "h": 1450,
+   "title": "Staff: incoming orders, desktop",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "StaffOrdersMobile.dc.html": {
+   "x": 45380,
+   "y": 0,
+   "w": 390,
+   "h": 2300,
+   "title": "Staff: incoming orders, mobile",
+   "is_interactive": true
+  },
+  "StaffPack.dc.html": {
+   "x": 45850,
+   "y": 0,
+   "w": 1280,
+   "h": 1000,
+   "title": "Staff: confirm stock and pack, desktop",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "StaffPackMobile.dc.html": {
+   "x": 47210,
+   "y": 0,
+   "w": 390,
+   "h": 1900,
+   "title": "Staff: confirm stock and pack, mobile",
+   "is_interactive": true
+  },
+  "StaffPickup.dc.html": {
+   "x": 48680,
+   "y": 0,
+   "w": 1280,
+   "h": 1000,
+   "title": "Staff: pickup desk, desktop",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "StaffPickupMobile.dc.html": {
+   "x": 50040,
+   "y": 0,
+   "w": 390,
+   "h": 1900,
+   "title": "Staff: pickup desk, mobile",
+   "is_interactive": true
+  },
+  "StaffAuth.dc.html": {
+   "x": 50510,
+   "y": 0,
+   "w": 1280,
+   "h": 1000,
+   "title": "Staff login and request access, desktop",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "StaffAuthMobile.dc.html": {
+   "x": 51870,
+   "y": 0,
+   "w": 390,
+   "h": 1700,
+   "title": "Staff login and request access, mobile",
+   "is_interactive": true
+  },
+  "AdminOverview.dc.html": {
+   "x": 52340,
+   "y": 0,
+   "w": 1280,
+   "h": 1650,
+   "title": "Admin: overview, desktop",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "AdminOverviewMobile.dc.html": {
+   "x": 53700,
+   "y": 0,
+   "w": 390,
+   "h": 2550,
+   "title": "Admin: overview, mobile",
+   "is_interactive": true
+  },
+  "AdminProducts.dc.html": {
+   "x": 54170,
+   "y": 0,
+   "w": 1280,
+   "h": 2150,
+   "title": "Admin: products and stock, desktop",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "AdminProductsMobile.dc.html": {
+   "x": 55530,
+   "y": 0,
+   "w": 390,
+   "h": 4300,
+   "title": "Admin: products and stock, mobile",
+   "is_interactive": true
+  },
+  "AdminProductEdit.dc.html": {
+   "x": 56000,
+   "y": 0,
+   "w": 1280,
+   "h": 1800,
+   "title": "Admin: add or edit product, desktop",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "AdminProductEditMobile.dc.html": {
+   "x": 57360,
+   "y": 0,
+   "w": 390,
+   "h": 950,
+   "title": "Admin: add or edit product, mobile",
+   "is_interactive": true
+  },
+  "AdminPrices.dc.html": {
+   "x": 57830,
+   "y": 0,
+   "w": 1280,
+   "h": 2150,
+   "title": "Admin: price updates, desktop",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "AdminPricesMobile.dc.html": {
+   "x": 59190,
+   "y": 0,
+   "w": 390,
+   "h": 950,
+   "title": "Admin: price updates, mobile",
+   "is_interactive": true
+  },
+  "AdminSales.dc.html": {
+   "x": 59660,
+   "y": 0,
+   "w": 1280,
+   "h": 1400,
+   "title": "Admin: flash and holiday sales, desktop",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "AdminSalesMobile.dc.html": {
+   "x": 61020,
+   "y": 0,
+   "w": 390,
+   "h": 3000,
+   "title": "Admin: flash and holiday sales, mobile",
+   "is_interactive": true
+  },
+  "AdminSaleEdit.dc.html": {
+   "x": 61490,
+   "y": 0,
+   "w": 1280,
+   "h": 2150,
+   "title": "Admin: create or edit sale, desktop",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "AdminSaleEditMobile.dc.html": {
+   "x": 62850,
+   "y": 0,
+   "w": 390,
+   "h": 950,
+   "title": "Admin: create or edit sale, mobile",
+   "is_interactive": true
+  },
+  "AdminStores.dc.html": {
+   "x": 63320,
+   "y": 0,
+   "w": 1280,
+   "h": 1800,
+   "title": "Admin: stores and categories, desktop",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "AdminStoresMobile.dc.html": {
+   "x": 64680,
+   "y": 0,
+   "w": 390,
+   "h": 3600,
+   "title": "Admin: stores and categories, mobile",
+   "is_interactive": true
+  },
+  "AdminStoreEdit.dc.html": {
+   "x": 65150,
+   "y": 0,
+   "w": 1280,
+   "h": 1600,
+   "title": "Admin: add or edit store, desktop",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "AdminStoreEditMobile.dc.html": {
+   "x": 66510,
+   "y": 0,
+   "w": 390,
+   "h": 950,
+   "title": "Admin: add or edit store, mobile",
+   "is_interactive": true
+  },
+  "AdminStaff.dc.html": {
+   "x": 66980,
+   "y": 0,
+   "w": 1280,
+   "h": 1800,
+   "title": "Admin: staff and access, desktop",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "AdminStaffMobile.dc.html": {
+   "x": 68340,
+   "y": 0,
+   "w": 390,
+   "h": 3700,
+   "title": "Admin: staff and access, mobile",
+   "is_interactive": true
+  },
+  "AdminOrders.dc.html": {
+   "x": 68810,
+   "y": 0,
+   "w": 1280,
+   "h": 1800,
+   "title": "Admin: all orders, desktop",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "AdminOrdersMobile.dc.html": {
+   "x": 70170,
+   "y": 0,
+   "w": 390,
+   "h": 4000,
+   "title": "Admin: all orders, mobile",
+   "is_interactive": true
+  },
+  "AdminActivity.dc.html": {
+   "x": 70640,
+   "y": 0,
+   "w": 1280,
+   "h": 1600,
+   "title": "Admin: activity log, desktop",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "AdminActivityMobile.dc.html": {
+   "x": 72000,
+   "y": 0,
+   "w": 390,
+   "h": 3100,
+   "title": "Admin: activity log, mobile",
+   "is_interactive": true
+  },
+  "Landing.dc.html": {
+   "x": -1840,
+   "y": 0,
+   "w": 1280,
+   "h": 6500,
+   "title": "Landing page, desktop",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "LandingMobile.dc.html": {
+   "x": -480,
+   "y": 0,
+   "w": 390,
+   "h": 10100,
+   "title": "Landing page, mobile",
+   "is_interactive": true
+  },
+  "AdminBanners.dc.html": {
+   "x": 72470,
+   "y": 0,
+   "w": 1280,
+   "h": 1700,
+   "title": "Admin: banners and images, desktop",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "AdminBannersMobile.dc.html": {
+   "x": 73830,
+   "y": 0,
+   "w": 390,
+   "h": 2900,
+   "title": "Admin: banners and images, mobile",
+   "is_interactive": true
+  }
+ },
+ "createdOnFiles": {
+  "at": "2026-12-08T22:43:00Z",
+  "v": 1
+ },
+ "designSystems": [],
+ "launch": {
+  "view": "canvas"
+ },
+ "notes": {},
+ "order": [
+  "Artboard-u90r.dc.html",
+  "Landing.dc.html",
+  "LandingMobile.dc.html",
+  "Main.dc.html",
+  "Mobile.dc.html",
+  "Listing.dc.html",
+  "ListingMobile.dc.html",
+  "Categories.dc.html",
+  "CategoriesMobile.dc.html",
+  "Search.dc.html",
+  "SearchMobile.dc.html",
+  "ProductDetail.dc.html",
+  "ProductDetailMobile.dc.html",
+  "Cart.dc.html",
+  "CartMobile.dc.html",
+  "Fulfilment.dc.html",
+  "FulfilmentMobile.dc.html",
+  "Address.dc.html",
+  "AddressMobile.dc.html",
+  "Pickup.dc.html",
+  "PickupMobile.dc.html",
+  "Review.dc.html",
+  "ReviewMobile.dc.html",
+  "Payment.dc.html",
+  "PaymentMobile.dc.html",
+  "PaymentResult.dc.html",
+  "PaymentResultMobile.dc.html",
+  "Confirmation.dc.html",
+  "ConfirmationMobile.dc.html",
+  "Orders.dc.html",
+  "OrdersMobile.dc.html",
+  "OrderDetail.dc.html",
+  "OrderDetailMobile.dc.html",
+  "MissingItem.dc.html",
+  "MissingItemMobile.dc.html",
+  "Returns.dc.html",
+  "ReturnsMobile.dc.html",
+  "Auth.dc.html",
+  "AuthMobile.dc.html",
+  "Verify.dc.html",
+  "VerifyMobile.dc.html",
+  "Recover.dc.html",
+  "RecoverMobile.dc.html",
+  "Account.dc.html",
+  "AccountMobile.dc.html",
+  "AuthCheckout.dc.html",
+  "AuthCheckoutMobile.dc.html",
+  "VerifyCheckout.dc.html",
+  "VerifyCheckoutMobile.dc.html",
+  "Help.dc.html",
+  "HelpMobile.dc.html",
+  "StaffOrders.dc.html",
+  "StaffOrdersMobile.dc.html",
+  "StaffPack.dc.html",
+  "StaffPackMobile.dc.html",
+  "StaffPickup.dc.html",
+  "StaffPickupMobile.dc.html",
+  "StaffAuth.dc.html",
+  "StaffAuthMobile.dc.html",
+  "AdminOverview.dc.html",
+  "AdminOverviewMobile.dc.html",
+  "AdminProducts.dc.html",
+  "AdminProductsMobile.dc.html",
+  "AdminProductEdit.dc.html",
+  "AdminProductEditMobile.dc.html",
+  "AdminPrices.dc.html",
+  "AdminPricesMobile.dc.html",
+  "AdminSales.dc.html",
+  "AdminSalesMobile.dc.html",
+  "AdminSaleEdit.dc.html",
+  "AdminSaleEditMobile.dc.html",
+  "AdminBanners.dc.html",
+  "AdminBannersMobile.dc.html",
+  "AdminStores.dc.html",
+  "AdminStoresMobile.dc.html",
+  "AdminStoreEdit.dc.html",
+  "AdminStoreEditMobile.dc.html",
+  "AdminStaff.dc.html",
+  "AdminStaffMobile.dc.html",
+  "AdminOrders.dc.html",
+  "AdminOrdersMobile.dc.html",
+  "AdminActivity.dc.html",
+  "AdminActivityMobile.dc.html"
+ ],
+ "pages": [
+  {
+   "id": "page-1",
+   "name": "Page 1"
+  },
+  {
+   "id": "page-2m89c5",
+   "name": "Page 2"
+  }
+ ],
+ "title": "Mamtess Home Screen"
+}

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Verification, desktop</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500&amp;family=Montserrat:wght@500;600;700;800;900&amp;display=swap">
+<style>
+:root{--font-primary:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;--font-secondary:'Montserrat','Inter',system-ui,sans-serif}
+body{font-family:var(--font-primary);font-weight:400;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3,h4{font-family:var(--font-secondary);font-optical-sizing:auto}
+h1{font-weight:800}h2{font-weight:700}h3{font-weight:700}h4{font-weight:600}
+em,i{font-style:italic}
+button,input,select,textarea{font-family:inherit}
+::placeholder{font-style:italic;font-weight:400}
+
+body{margin:0}
+a{color:#222222;text-decoration:none}a:hover{color:#C62828}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes toast{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.rise{animation:rise .4s ease-out both}
+.toast{animation:toast .3s ease-out both}
+button{cursor:pointer;transition:transform .15s ease,background-color .2s ease,color .2s ease,border-color .2s ease}
+button:active{transform:scale(.98)}
+button:disabled{cursor:not-allowed}
+.field{display:block;width:100%;height:52px;box-sizing:border-box;padding:0 16px;border:1px solid #8A8A8A;border-radius:12px;background:#FFFFFF;font:inherit;font-size:16px;color:#222222}
+.field:focus{outline:2px solid #222222;outline-offset:1px}
+.bad{border-color:#B3261E;border-width:2px}
+textarea.field{height:84px;padding:12px 16px;resize:vertical}
+.lbl{display:block;margin-bottom:6px;font-size:14px;font-weight:600}
+.err{margin:6px 0 0;font-size:13px;color:#B3261E}
+.link{min-height:44px;padding:0 8px;border:0;background:transparent;font:inherit;font-size:14px;font-weight:600;color:#222222;text-decoration:underline}
+.link:hover{color:#C62828}
+.chip{min-height:44px;padding:0 20px;border-radius:999px;font:inherit;font-size:14px;border:1px solid #CFCFCF}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.otp:focus-within{outline:3px solid #222222;outline-offset:6px;border-radius:14px}@keyframes shimmer{0%{background-position:-300px 0}100%{background-position:300px 0}}
+.sk{background:linear-gradient(90deg,#EFEFEF 0%,#F8F8F8 50%,#EFEFEF 100%);background-size:600px 100%;border-radius:10px;animation:shimmer 1.4s linear infinite}
+@media (prefers-reduced-motion:reduce){.sk{animation:none}}
+</style>
+</helmet>
+<div style="background: #FFFFFF; color: #222222; font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 15px; line-height: 1.5; min-height: 900px; display: flex; flex-direction: column">
+<header style="border-bottom: 1px solid #EAEAEA"><div style="max-width: 1184px; margin: 0 auto; padding: 0 24px; height: 72px; display: flex; align-items: center; justify-content: space-between"><a href="Main.dc.html" style="font-size: 24px; font-weight: 700; letter-spacing: 0.1em; font-family: 'Montserrat', 'Inter', sans-serif; font-weight: 800">MAM<span style="color: #E53935">TESS</span></a><a href="Main.dc.html" style="display: flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 600"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>Back to shop</a></div></header>
+<main style="flex: 1; max-width: 560px; width: 100%; box-sizing: border-box; margin: 0 auto; padding: 40px 24px 72px"><div role="group" aria-label="Design preview: code state" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0 0 20px; padding: 8px 12px; border: 1px dashed #BDBDBD; border-radius: 12px; font-size: 12px; color: #555555"><span style="font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; font-family: 'Montserrat', 'Inter', sans-serif">Design preview</span><sc-for list="{{ modes }}" as="b" hint-placeholder-count="4"><button type="button" onClick="{{ b.pick }}" style="min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid {{ b.border }}; background: {{ b.bg }}; color: {{ b.fg }}; font: inherit; font-size: 12px; font-weight: 600">{{ b.name }}</button></sc-for></div><!--C--><div role="group" aria-label="Design preview: page state" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0 0 20px; padding: 8px 12px; border: 1px dashed #BDBDBD; border-radius: 12px; font-size: 12px; color: #555555"><span style="font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; font-family: 'Montserrat', 'Inter', sans-serif">Page state</span><sc-for list="{{ svBtns }}" as="b" hint-placeholder-count="3"><button type="button" onClick="{{ b.pick }}" aria-pressed="{{ b.on }}" style="min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid {{ b.border }}; background: {{ b.bg }}; color: {{ b.fg }}; font: inherit; font-size: 13px; font-weight: 600">{{ b.name }}</button></sc-for></div><sc-if value="{{ svOk }}" hint-placeholder-val="{{ true }}"><section style="border: 1px solid #EAEAEA; border-radius: 28px; padding: 40px; background: #FFFFFF"><sc-if value="{{ isEnter }}" hint-placeholder-val="{{ true }}"><div style="text-align: center"><span style="display: inline-flex; width: 56px; height: 56px; border-radius: 50%; background: #FDECEA; color: #C62828; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg></span><h2 style="margin: 14px 0 6px; font-size: 26px; ">Verify your account</h2><p style="margin: 0 0 18px; color: #555555">We sent a 6-digit code by {{ via }} to <strong style="color: #222222">{{ target }}</strong>.</p></div>
+<div role="group" aria-label="Send the code by" style="display: flex; justify-content: center; align-items: center; gap: 8px; margin-bottom: 20px"><span style="font-size: 14px; color: #555555">Send it by</span><sc-for list="{{ channelBtns }}" as="c" hint-placeholder-count="2"><button type="button" onClick="{{ c.pick }}" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid {{ c.border }}; background: {{ c.bg }}; color: {{ c.fg }}; font: inherit; font-weight: 600">{{ c.name }}</button></sc-for></div>
+<sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}"><div role="status" style="margin-bottom: 14px; padding: 12px 14px; border-radius: 12px; background: #E3F3E8; color: #1B6E3A; font-weight: 600; text-align: center">{{ toast }}</div></sc-if>
+<form onSubmit="{{ noop }}" novalidate><label for="dcode" style="position: absolute; width: 1px; height: 1px; overflow: hidden">6-digit verification code</label><div class="otp" style="position: relative; margin: 0 auto; max-width: 360px"><div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px" aria-hidden="true"><sc-for list="{{ cells }}" as="c" hint-placeholder-count="6"><div style="height: 60px; display: flex; align-items: center; justify-content: center; border: 2px solid {{ c.border }}; border-radius: 14px; background: {{ c.bg }}; font-size: 26px; font-weight: 600; font-family: 'Montserrat', 'Inter', sans-serif">{{ c.ch }}</div></sc-for></div><input id="dcode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" value="{{ code }}" onInput="{{ onCode }}" disabled="{{ disabled }}" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 16px; cursor: text"></div></form>
+<sc-if value="{{ isWrong }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 12px 0 0; text-align: center; color: #B3261E; font-weight: 600">{{ wrongText }}</p></sc-if>
+<sc-if value="{{ isExpired }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 12px 0 0; padding: 12px 14px; border-radius: 12px; background: #FFF1D6; color: #6B3F00; text-align: center">This code has expired. Ask for a new one.</p></sc-if>
+<sc-if value="{{ isLocked }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 12px 0 0; padding: 12px 14px; border-radius: 12px; background: #FDECEA; color: #7A1712; text-align: center">Too many wrong codes. For your safety, ask for a new code to try again.</p></sc-if>
+<p style="margin: 10px 0 0; text-align: center; font-size: 13px; color: #6B6B6B; font-style: italic">{{ hint }}</p>
+<div style="max-width: 360px; margin: 20px auto 0; display: grid; gap: 10px"><button type="button" onClick="{{ check }}" style="min-height: 54px; border: 0; border-radius: 999px; background: {{ ctaBg }}; color: {{ ctaFg }}; font: inherit; font-weight: 600; font-size: 16px">Verify</button><button type="button" onClick="{{ resend }}" style="min-height: 52px; border-radius: 999px; border: 2px solid #222222; background: {{ resendBg }}; color: {{ resendFg }}; pointer-events: {{ resendEvents }}; font: inherit; font-weight: 600">Send a new code</button><sc-if value="{{ showTimer }}" hint-placeholder-val="{{ true }}"><p style="margin: 0; text-align: center; font-size: 14px; color: #555555">{{ timerText }}</p></sc-if><p style="margin: 6px 0 0; text-align: center; font-size: 14px; color: #555555">Wrong {{ via }}? <a href="Auth.dc.html" style="font-weight: 600; text-decoration: underline">Change it</a> · <a href="#help" style="font-weight: 600; text-decoration: underline">Get help</a></p></div></sc-if>
+<sc-if value="{{ isVerified }}" hint-placeholder-val="{{ false }}"><div role="status" style="text-align: center; padding: 16px 0"><span style="display: inline-flex; width: 56px; height: 56px; border-radius: 50%; background: #E3F3E8; color: #1B6E3A; align-items: center; justify-content: center; font-size: 28px; font-family: 'Montserrat', 'Inter', sans-serif">✓</span><h2 style="margin: 12px 0 4px; font-size: 24px; ">Account verified</h2><p style="margin: 0 0 20px; color: #444444">You are all set. Welcome to Mamtess.</p><a href="Main.dc.html" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 32px; border-radius: 999px; background: #C62828; color: #FFFFFF; font-weight: 600">Start shopping</a></div></sc-if></section></sc-if><sc-if value="{{ svLoading }}" hint-placeholder-val="{{ false }}"><div role="status" aria-busy="true" aria-label="Loading" style="position: relative; padding: 8px 0 24px"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden">Loading</span><div class="sk" style="width: 260px; height: 30px; margin-bottom: 24px"></div><div style="display: flex; gap: 40px"><div style="flex: 0 0 240px; display: grid; gap: 14px; align-content: start"><div class="sk" style="height: 22px; width: 50%"></div><div class="sk" style="height: 18px"></div><div class="sk" style="height: 18px"></div><div class="sk" style="height: 18px"></div><div class="sk" style="height: 22px; width: 50%; margin-top: 10px"></div><div class="sk" style="height: 44px"></div></div><div style="flex: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px"><div><div class="sk" style="aspect-ratio: 1 / 1; border-radius: 14px"></div><div class="sk" style="height: 12px; width: 40%; margin-top: 12px"></div><div class="sk" style="height: 14px; margin-top: 8px"></div><div class="sk" style="height: 44px; border-radius: 999px; margin-top: 12px"></div></div><div><div class="sk" style="aspect-ratio: 1 / 1; border-radius: 14px"></div><div class="sk" style="height: 12px; width: 40%; margin-top: 12px"></div><div class="sk" style="height: 14px; margin-top: 8px"></div><div class="sk" style="height: 44px; border-radius: 999px; margin-top: 12px"></div></div><div><div class="sk" style="aspect-ratio: 1 / 1; border-radius: 14px"></div><div class="sk" style="height: 12px; width: 40%; margin-top: 12px"></div><div class="sk" style="height: 14px; margin-top: 8px"></div><div class="sk" style="height: 44px; border-radius: 999px; margin-top: 12px"></div></div><div><div class="sk" style="aspect-ratio: 1 / 1; border-radius: 14px"></div><div class="sk" style="height: 12px; width: 40%; margin-top: 12px"></div><div class="sk" style="height: 14px; margin-top: 8px"></div><div class="sk" style="height: 44px; border-radius: 999px; margin-top: 12px"></div></div><div><div class="sk" style="aspect-ratio: 1 / 1; border-radius: 14px"></div><div class="sk" style="height: 12px; width: 40%; margin-top: 12px"></div><div class="sk" style="height: 14px; margin-top: 8px"></div><div class="sk" style="height: 44px; border-radius: 999px; margin-top: 12px"></div></div><div><div class="sk" style="aspect-ratio: 1 / 1; border-radius: 14px"></div><div class="sk" style="height: 12px; width: 40%; margin-top: 12px"></div><div class="sk" style="height: 14px; margin-top: 8px"></div><div class="sk" style="height: 44px; border-radius: 999px; margin-top: 12px"></div></div></div></div></div></sc-if><sc-if value="{{ svError }}" hint-placeholder-val="{{ false }}"><div role="alert" style="margin: 8px 0 24px; border: 1px solid #EAEAEA; border-radius: 20px; padding: 56px 32px; text-align: center; background: #FDF3F2"><span style="display: inline-flex; width: 56px; height: 56px; border-radius: 50%; background: #FFFFFF; color: #B3261E; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 2.5 20h19z"/><path d="M12 10v4M12 17.5v.01"/></svg></span><h2 style="margin: 16px 0 6px; font-size: 20px; ">Something went wrong</h2><p style="margin: 0 auto 20px; max-width: 420px; color: #555555">We could not load this page. Check your connection and try again.</p><div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px"><button type="button" onClick="{{ svRetry }}" style="min-height: 48px; padding: 0 28px; border: 0; border-radius: 999px; background: #222222; color: #FFFFFF; font: inherit; font-weight: 600">Try again</button></div></div></sc-if><!--/C-->
+</main>
+<footer style="border-top: 1px solid #EAEAEA; padding: 20px 24px; text-align: center; font-size: 13px; color: #555555">© Mamtess · <a href="#terms" style="text-decoration: underline">Terms</a> · <a href="#privacy" style="text-decoration: underline">Privacy</a> · <a href="#help" style="text-decoration: underline">Help</a></footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+state = { code: '', attempts: 3, phase: 'enter', mode: 'waiting', channel: 'email', toast: '', wrong: false };
+svVals() {
+const v = this.state.view || 'ok';
+const btns = [['ok','Normal'],['loading','Loading'],['error','Error']].map((n) => { const on = v === n[0]; return { name: n[1], on, bg: on ? '#222222' : '#FFFFFF', fg: on ? '#FFFFFF' : '#222222', border: on ? '#222222' : '#CFCFCF', pick: () => this.setState({ view: n[0] }) }; });
+return { svBtns: btns, svOk: v === 'ok' || v === 'fail', svLoading: v === 'loading', svError: v === 'error', svEmpty: v === 'empty', svFail: v === 'fail',
+svRetry: () => { this.setState({ view: 'loading' }); setTimeout(() => this.setState({ view: 'ok' }), 1200); } };
+}
+renderVals() { return { ...this.renderVals0(), ...this.svVals() }; }
+renderVals0() {
+const s = this.state;
+const email = s.channel === 'email';
+const target = email ? 'd*****@example.com' : '0800 *** 0000';
+const locked = s.mode === 'locked' || s.attempts <= 0;
+const expired = s.mode === 'expired';
+const canResend = s.mode === 'resend' || expired || (s.mode === 'waiting' ? false : false);
+const cells = [0, 1, 2, 3, 4, 5].map((i) => { const ch = s.code[i] || ''; const active = !locked && !expired && i === Math.min(s.code.length, 5); return { ch, border: s.wrong ? '#B3261E' : active ? '#C62828' : ch ? '#222222' : '#8A8A8A', bg: s.wrong ? '#FDF3F2' : '#FFFFFF' }; });
+const onCode = (e) => {
+const val = e.target.value.replace(/\D/g, '').slice(0, 6);
+if (locked || expired) return;
+if (val.length < 6) { this.setState({ code: val, wrong: false }); return; }
+if (val === '123456') { this.setState({ code: val, phase: 'verified', wrong: false }); return; }
+const left = this.state.attempts - 1;
+this.setState({ code: val, wrong: true, attempts: left, mode: left <= 0 ? 'locked' : this.state.mode });
+};
+const modes = [['waiting', 'Waiting (0:28)'], ['resend', 'Can resend'], ['expired', 'Code expired'], ['locked', 'Too many tries']].map((m) => { const on = s.mode === m[0]; return { name: m[1], bg: on ? '#222222' : '#FFFFFF', fg: on ? '#FFFFFF' : '#222222', border: on ? '#222222' : '#CFCFCF', pick: () => this.setState({ mode: m[0], code: '', wrong: false, attempts: m[0] === 'locked' ? 0 : 3, toast: '' }) }; });
+const resendNow = canResend || locked;
+return {
+noop: (e) => e.preventDefault(), isEnter: s.phase === 'enter', isVerified: s.phase === 'verified',
+channelBtns: [['email', 'Email'], ['phone', 'Phone']].map((c) => { const on = s.channel === c[0]; return { name: c[1], bg: on ? '#222222' : '#FFFFFF', fg: on ? '#FFFFFF' : '#222222', border: on ? '#222222' : '#CFCFCF', pick: () => this.setState({ channel: c[0], code: '', wrong: false, toast: '' }) }; }),
+via: email ? 'email' : 'text message', target, cells, code: s.code, onCode, disabled: locked || expired,
+isWrong: s.wrong && !locked, wrongText: 'That code is not right. You have ' + s.attempts + (s.attempts === 1 ? ' try' : ' tries') + ' left.',
+isLocked: locked, isExpired: expired && !locked,
+timerText: s.mode === 'waiting' ? 'You can ask for a new code in 0:28.' : '',
+showTimer: s.mode === 'waiting' && !locked,
+resendEnabled: resendNow, resendBg: resendNow ? '#FFFFFF' : '#F0F0F0', resendFg: resendNow ? '#222222' : '#8A8A8A', resendEvents: resendNow ? 'auto' : 'none',
+resend: () => this.setState({ mode: 'waiting', code: '', wrong: false, attempts: 3, toast: 'We sent a new code to ' + target + '.' }),
+hasToast: !!s.toast, toast: s.toast, modes,
+hint: 'Demo: the correct code is 123456.',
+ctaBg: s.code.length === 6 && !locked && !expired ? '#C62828' : '#D9D9D9', ctaFg: s.code.length === 6 && !locked && !expired ? '#FFFFFF' : '#6B6B6B',
+check: () => onCode({ target: { value: s.code } })
+};
+}
+}
+
+</script>
+</body>
+</html>

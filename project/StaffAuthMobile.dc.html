@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Staff log in and request access, mobile</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500&amp;family=Montserrat:wght@500;600;700;800;900&amp;display=swap">
+<style>
+:root{--font-primary:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;--font-secondary:'Montserrat','Inter',system-ui,sans-serif}
+body{font-family:var(--font-primary);font-weight:400;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3,h4{font-family:var(--font-secondary);font-optical-sizing:auto}
+h1{font-weight:800}h2{font-weight:700}h3{font-weight:700}h4{font-weight:600}
+em,i{font-style:italic}
+button,input,select,textarea{font-family:inherit}
+::placeholder{font-style:italic;font-weight:400}
+
+body{margin:0}
+a{color:#222222;text-decoration:none}a:hover{color:#C62828}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes toast{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.rise{animation:rise .4s ease-out both}
+.toast{animation:toast .3s ease-out both}
+button{cursor:pointer;transition:transform .15s ease,background-color .2s ease,color .2s ease,border-color .2s ease}
+button:active{transform:scale(.98)}
+button:disabled{cursor:not-allowed}
+.field{display:block;width:100%;height:52px;box-sizing:border-box;padding:0 16px;border:1px solid #8A8A8A;border-radius:12px;background:#FFFFFF;font:inherit;font-size:16px;color:#222222}
+.field:focus{outline:2px solid #222222;outline-offset:1px}
+.bad{border-color:#B3261E;border-width:2px}
+textarea.field{height:84px;padding:12px 16px;resize:vertical}
+.lbl{display:block;margin-bottom:6px;font-size:14px;font-weight:600}
+.err{margin:6px 0 0;font-size:13px;color:#B3261E}
+.link{min-height:44px;padding:0 8px;border:0;background:transparent;font:inherit;font-size:14px;font-weight:600;color:#222222;text-decoration:underline}
+.link:hover{color:#C62828}
+.chip{min-height:44px;padding:0 20px;border-radius:999px;font:inherit;font-size:14px;border:1px solid #CFCFCF}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@keyframes shimmer{0%{background-position:-300px 0}100%{background-position:300px 0}}
+.sk{background:linear-gradient(90deg,#EFEFEF 0%,#F8F8F8 50%,#EFEFEF 100%);background-size:600px 100%;border-radius:10px;animation:shimmer 1.4s linear infinite}
+@media (prefers-reduced-motion:reduce){.sk{animation:none}}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 1500px; background: #F7F7F7; color: #222222; font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 14px; line-height: 1.5"><div style="background: #222222; color: #FFFFFF; padding: 20px 16px"><div><span style="font-size: 20px; font-weight: 700; letter-spacing: 0.1em; color: #FFFFFF; font-family: 'Montserrat', 'Inter', sans-serif; font-weight: 800">MAM<span style="color: #FF6B64">TESS</span> <span style="font-size: 12px; letter-spacing: 0.04em; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: #444444">ADMIN</span></span></div><h1 style="margin: 12px 0 4px; font-size: 24px; font-weight: 700">Run the mall from one place.</h1><p style="margin: 0; color: #E0E0E0">For Mamtess admins and store teams.</p></div><div style="padding: 20px 16px 40px"><h2 style="margin: 0 0 14px; font-size: 20px; ">Staff and admin access</h2><!--C--><div role="group" aria-label="Design preview: page state" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0 0 12px; padding: 8px 12px; border: 1px dashed #BDBDBD; border-radius: 12px; font-size: 12px; color: #555555"><span style="font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; font-family: 'Montserrat', 'Inter', sans-serif">Page state</span><sc-for list="{{ svBtns }}" as="b" hint-placeholder-count="3"><button type="button" onClick="{{ b.pick }}" aria-pressed="{{ b.on }}" style="min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid {{ b.border }}; background: {{ b.bg }}; color: {{ b.fg }}; font: inherit; font-size: 13px; font-weight: 600">{{ b.name }}</button></sc-for></div><sc-if value="{{ svOk }}" hint-placeholder-val="{{ true }}"><div role="group" aria-label="Design preview" style="display: grid; gap: 8px; margin: 0 0 16px; padding: 8px 12px; border: 1px dashed #BDBDBD; border-radius: 12px; font-size: 12px; color: #555555"><div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"><span style="font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; font-family: 'Montserrat', 'Inter', sans-serif">Log in result</span><sc-for list="{{ scen }}" as="b" hint-placeholder-count="4"><button type="button" onClick="{{ b.pick }}" aria-pressed="{{ b.on }}" style="min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid {{ b.border }}; background: {{ b.bg }}; color: {{ b.fg }}; font: inherit; font-size: 12px; font-weight: 600">{{ b.name }}</button></sc-for></div><div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"><span style="font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; font-family: 'Montserrat', 'Inter', sans-serif">Signed in as</span><sc-for list="{{ roles }}" as="b" hint-placeholder-count="4"><button type="button" onClick="{{ b.pick }}" aria-pressed="{{ b.on }}" style="min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid {{ b.border }}; background: {{ b.bg }}; color: {{ b.fg }}; font: inherit; font-size: 12px; font-weight: 600">{{ b.name }}</button></sc-for></div></div><div role="tablist" aria-label="Staff access" style="display: flex; gap: 8px; margin-bottom: 18px"><sc-for list="{{ tabs }}" as="t" hint-placeholder-count="2"><button type="button" role="tab" aria-selected="{{ t.on }}" onClick="{{ t.pick }}" style="flex: 1; min-height: 48px; border-radius: 999px; border: 2px solid {{ t.border }}; background: {{ t.bg }}; color: {{ t.fg }}; font: inherit; font-weight: 700">{{ t.name }}</button></sc-for></div><sc-if value="{{ isLogin }}" hint-placeholder-val="{{ true }}"><form onSubmit="{{ submitLogin }}" style="margin: 0" novalidate><sc-if value="{{ hasBanner }}" hint-placeholder-val="{{ false }}"><div role="alert" style="margin: 0 0 14px; padding: 12px 14px; border-radius: 12px; background: #FDECEA; color: #7A1712; font-weight: 600">{{ banner }}</div></sc-if><div style="margin-bottom: 14px"><label class="lbl" for="sa-email">Work email</label><input id="sa-email" type="email" class="{{ lEmailCls }}" value="{{ lEmail }}" onInput="{{ onLEmail }}" placeholder="name@mamtess.example" autocomplete="username" aria-describedby="sa-email-e"><sc-if value="{{ hasLEmailErr }}" hint-placeholder-val="{{ false }}"><p class="err" id="sa-email-e" role="alert">{{ lEmailErr }}</p></sc-if></div><div style="margin-bottom: 8px"><label class="lbl" for="sa-pw">Password</label><div style="position: relative"><input id="sa-pw" type="{{ pwType }}" class="{{ lPwCls }}" value="{{ lPw }}" onInput="{{ onLPw }}" autocomplete="current-password" aria-describedby="sa-pw-e" style="padding-right: 84px"><button type="button" onClick="{{ pwToggle }}" class="link" style="position: absolute; right: 4px; top: 4px; height: 44px">{{ pwToggleText }}</button></div><sc-if value="{{ hasLPwErr }}" hint-placeholder-val="{{ false }}"><p class="err" id="sa-pw-e" role="alert">{{ lPwErr }}</p></sc-if></div><div style="margin: 0 0 16px; text-align: right"><a href="RecoverMobile.dc.html" style="font-size: 14px; font-weight: 600; text-decoration: underline">Forgot password?</a></div><button type="submit" style="width: 100%; min-height: 56px; border: 0; border-radius: 999px; background: #C62828; color: #FFFFFF; font: inherit; font-weight: 700; font-size: 16px">{{ loginLabel }}</button></form></sc-if><sc-if value="{{ isRequest }}" hint-placeholder-val="{{ false }}"><form onSubmit="{{ submitReq }}" style="margin: 0" novalidate><p style="margin: 0 0 16px; color: #555555">An admin reviews every request. You can log in once it is approved.</p><div style="margin-bottom: 14px"><label class="lbl" for="sr-name">Full name</label><input id="sr-name" type="text" class="{{ rNameCls }}" value="{{ rName }}" onInput="{{ onRName }}" placeholder="" autocomplete="name" aria-describedby="sr-name-e"><sc-if value="{{ hasRNameErr }}" hint-placeholder-val="{{ false }}"><p class="err" id="sr-name-e" role="alert">{{ rNameErr }}</p></sc-if></div><div style="margin-bottom: 14px"><label class="lbl" for="sr-email">Work email</label><input id="sr-email" type="email" class="{{ rEmailCls }}" value="{{ rEmail }}" onInput="{{ onREmail }}" placeholder="name@mamtess.example" autocomplete="email" aria-describedby="sr-email-e"><sc-if value="{{ hasREmailErr }}" hint-placeholder-val="{{ false }}"><p class="err" id="sr-email-e" role="alert">{{ rEmailErr }}</p></sc-if></div><div style="margin-bottom: 14px"><label class="lbl" for="sr-phone">Phone number</label><input id="sr-phone" type="tel" class="{{ rPhoneCls }}" value="{{ rPhone }}" onInput="{{ onRPhone }}" placeholder="0800 000 0000" autocomplete="tel" aria-describedby="sr-phone-e"><sc-if value="{{ hasRPhoneErr }}" hint-placeholder-val="{{ false }}"><p class="err" id="sr-phone-e" role="alert">{{ rPhoneErr }}</p></sc-if></div><div style="margin-bottom: 14px"><label class="lbl" for="sr-store">Your store</label><select id="sr-store" class="{{ rStoreCls }}" onChange="{{ onRStore }}" aria-describedby="sr-store-e"><option value="">Choose your store</option><sc-for list="{{ storeOpts }}" as="o" hint-placeholder-count="4"><option value="{{ o.o }}" selected="{{ o.sel }}">{{ o.o }}</option></sc-for></select><sc-if value="{{ hasRStoreErr }}" hint-placeholder-val="{{ false }}"><p class="err" id="sr-store-e" role="alert">{{ rStoreErr }}</p></sc-if></div><div style="margin-bottom: 14px"><label class="lbl" for="sr-role">Role you need</label><select id="sr-role" class="{{ rRoleCls }}" onChange="{{ onRRole }}" aria-describedby="sr-role-e"><option value="">Choose a role</option><sc-for list="{{ roleOpts }}" as="o" hint-placeholder-count="4"><option value="{{ o.o }}" selected="{{ o.sel }}">{{ o.o }}</option></sc-for></select><sc-if value="{{ hasRRoleErr }}" hint-placeholder-val="{{ false }}"><p class="err" id="sr-role-e" role="alert">{{ rRoleErr }}</p></sc-if></div><div style="margin-bottom: 14px"><label class="lbl" for="sr-pw">Choose a password</label><input id="sr-pw" type="password" class="{{ rPwCls }}" value="{{ rPw }}" onInput="{{ onRPw }}" placeholder="At least 8 characters" autocomplete="new-password" aria-describedby="sr-pw-e"><sc-if value="{{ hasRPwErr }}" hint-placeholder-val="{{ false }}"><p class="err" id="sr-pw-e" role="alert">{{ rPwErr }}</p></sc-if></div><div style="margin-bottom: 16px"><label class="lbl" for="sr-note">Note to the admin (optional)</label><textarea id="sr-note" class="field" onInput="{{ onRNote }}">{{ rNote }}</textarea></div><button type="submit" style="width: 100%; min-height: 56px; border: 0; border-radius: 999px; background: #C62828; color: #FFFFFF; font: inherit; font-weight: 700; font-size: 16px">{{ reqLabel }}</button></form></sc-if><sc-if value="{{ isDone }}" hint-placeholder-val="{{ false }}"><div role="status" style="text-align: center"><span style="display: inline-flex; width: 56px; height: 56px; border-radius: 50%; background: #E3F3E8; color: #1B6E3A; align-items: center; justify-content: center; font-size: 28px; font-family: 'Montserrat', 'Inter', sans-serif">✓</span><h2 style="margin: 12px 0 4px; font-size: 24px; ">You are logged in</h2><p style="margin: 0 0 4px; color: #444444">Signed in as <strong>{{ roleName }}</strong>.</p><p style="margin: 0 0 18px; color: #555555">{{ roleText }}</p><a href="{{ roleLand }}" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; border-radius: 999px; background: #C62828; color: #FFFFFF; font-weight: 600">{{ roleGo }}</a><div><button type="button" onClick="{{ logout }}" class="link" style="margin-top: 8px">Log out</button></div></div></sc-if><sc-if value="{{ isSent }}" hint-placeholder-val="{{ false }}"><div role="status" style="text-align: center"><span style="display: inline-flex; width: 56px; height: 56px; border-radius: 50%; background: #E3F3E8; color: #1B6E3A; align-items: center; justify-content: center; font-size: 28px; font-family: 'Montserrat', 'Inter', sans-serif">✓</span><h2 style="margin: 12px 0 4px; font-size: 24px; ">Request sent</h2><p style="margin: 0 0 6px; color: #444444">A mall admin will review your request for <strong>{{ sentRole }}</strong>.</p><p style="margin: 0 0 18px; color: #555555">We will email <strong>{{ sentEmail }}</strong> once it is approved. Until then you cannot log in.</p><button type="button" onClick="{{ again }}" style="min-height: 52px; padding: 0 28px; border: 0; border-radius: 999px; background: #C62828; color: #FFFFFF; font: inherit; font-weight: 600">Back to log in</button></div></sc-if></sc-if><sc-if value="{{ svLoading }}" hint-placeholder-val="{{ false }}"><div role="status" aria-busy="true" aria-label="Loading" style="position: relative; padding: 8px 0 24px"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden">Loading</span><div style="max-width: 420px; display: grid; gap: 14px"><div class="sk" style="height: 34px; width: 60%"></div><div class="sk" style="height: 48px; border-radius: 999px"></div><div class="sk" style="height: 48px; border-radius: 12px"></div><div class="sk" style="height: 48px; border-radius: 12px"></div><div class="sk" style="height: 52px; border-radius: 999px"></div></div></div></sc-if><sc-if value="{{ svError }}" hint-placeholder-val="{{ false }}"><div role="alert" style="margin: 0 0 12px; border: 1px solid #EAEAEA; border-radius: 20px; padding: 36px 20px; text-align: center; background: #FDF3F2"><span style="display: inline-flex; width: 56px; height: 56px; border-radius: 50%; background: #FFFFFF; color: #B3261E; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 2.5 20h19z"/><path d="M12 10v4M12 17.5v.01"/></svg></span><h2 style="margin: 16px 0 6px; font-size: 20px; ">We could not load this page</h2><p style="margin: 0 auto 20px; max-width: 420px; color: #555555">Check your connection and try again. Nothing has been changed.</p><div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px"><button type="button" onClick="{{ svRetry }}" style="min-height: 48px; padding: 0 28px; border: 0; border-radius: 999px; background: #222222; color: #FFFFFF; font: inherit; font-weight: 600">Try again</button></div></div></sc-if><!--/C--><p style="margin: 20px 0 0; font-size: 13px; color: #555555; font-style: italic">Customer? <a href="Mobile.dc.html" style="text-decoration: underline">Go to the shop</a></p></div></div></x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1500}}'>
+class Component extends DCLogic {
+state = { mode: 'login', lEmail: '', lPw: '', showPw: false, lTried: false, busy: false, scen: 'ok', role: 0, done: false, banner: '',
+rName: '', rEmail: '', rPhone: '', rStore: '', rRole: '', rPw: '', rNote: '', rTried: false, sent: false };
+svVals() {
+const v = this.state.view || 'ok';
+const btns = [['ok','Normal'],['loading','Loading'],['error','Error']].map((n) => { const on = v === n[0]; return { name: n[1], on, bg: on ? '#222222' : '#FFFFFF', fg: on ? '#FFFFFF' : '#222222', border: on ? '#222222' : '#CFCFCF', pick: () => this.setState({ view: n[0] }) }; });
+return { svBtns: btns, svOk: v === 'ok' || v === 'fail', svLoading: v === 'loading', svError: v === 'error', svEmpty: v === 'empty', svFail: v === 'fail',
+svRetry: () => { this.setState({ view: 'loading' }); setTimeout(() => this.setState({ view: 'ok' }), 1200); } };
+}
+renderVals() { return { ...this.renderVals0(), ...this.svVals() }; }
+renderVals0() {
+const s = this.state;
+const ROLES = [
+{ name: 'Admin', land: 'AdminOverviewMobile.dc.html', text: 'You can manage the whole mall.', go: 'Go to the dashboard' },
+{ name: 'Store manager', land: 'AdminProductsMobile.dc.html', text: 'You can manage your own store’s products, stock and prices.', go: 'Go to my store’s products' },
+{ name: 'Store staff', land: 'StaffOrdersMobile.dc.html', text: 'You can pack and prepare your store’s orders.', go: 'Go to incoming orders' },
+{ name: 'Pickup desk staff', land: 'StaffPickupMobile.dc.html', text: 'You can check pickup codes and hand orders over.', go: 'Go to the pickup desk' }
+];
+const SCEN = [['Log in works', 'ok'], ['Wrong details', 'bad'], ['Awaiting approval', 'pending'], ['Account suspended', 'suspended']];
+const MSG = { bad: 'We could not log you in. The email or password is not right.', pending: 'Your access request is waiting for an admin to approve it. We will email you when it is done.', suspended: 'This account has been suspended. Please contact a mall admin.' };
+const STORE_OPTS = ['Mall office (admin team)', 'Fresh Basket', 'HomeCare Plus', 'Glow Corner', 'Little Steps', 'Tech Haven', 'The Daily Bakery'];
+const ROLE_OPTS = ['Admin', 'Store manager', 'Store staff', 'Pickup desk staff'];
+const emailOk = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test((v || '').trim());
+const lErr = { email: !s.lTried ? '' : !s.lEmail.trim() ? 'Enter your work email.' : !emailOk(s.lEmail) ? 'Enter a valid email, like name@example.com.' : '', pw: !s.lTried ? '' : !s.lPw ? 'Enter your password.' : '' };
+const rErr = {
+name: !s.rTried ? '' : s.rName.trim().length < 2 ? 'Enter your full name.' : '',
+email: !s.rTried ? '' : !emailOk(s.rEmail) ? 'Enter a valid work email.' : '',
+phone: !s.rTried ? '' : s.rPhone.replace(/\D/g, '').length < 10 ? 'Enter a phone number with at least 10 digits.' : '',
+store: !s.rTried ? '' : !s.rStore ? 'Choose your store, or the mall office.' : '',
+role: !s.rTried ? '' : !s.rRole ? 'Choose the role you need.' : '',
+pw: !s.rTried ? '' : s.rPw.length < 8 ? 'Use 8 or more characters.' : ''
+};
+const cls = (e) => e ? 'field bad' : 'field';
+const login = () => {
+this.setState({ lTried: true, banner: '' });
+if (!emailOk(s.lEmail) || !s.lPw) return;
+this.setState({ busy: true });
+setTimeout(() => this.setState({ busy: false, done: s.scen === 'ok', banner: s.scen === 'ok' ? '' : MSG[s.scen] }), 900);
+};
+const request = () => {
+this.setState({ rTried: true });
+const bad = s.rName.trim().length < 2 || !emailOk(s.rEmail) || s.rPhone.replace(/\D/g, '').length < 10 || !s.rStore || !s.rRole || s.rPw.length < 8;
+if (bad) return;
+this.setState({ busy: true });
+setTimeout(() => this.setState({ busy: false, sent: true }), 900);
+};
+const r = ROLES[s.role];
+return {
+noop: (e) => e.preventDefault(),
+isLogin: s.mode === 'login' && !s.done, isRequest: s.mode === 'request' && !s.sent, isDone: s.mode === 'login' && s.done, isSent: s.mode === 'request' && s.sent,
+tabs: [{ name: 'Log in', on: s.mode === 'login' }, { name: 'Request access', on: s.mode === 'request' }].map((t, i) => ({ ...t, bg: t.on ? '#222222' : '#FFFFFF', fg: t.on ? '#FFFFFF' : '#222222', border: t.on ? '#222222' : '#8A8A8A', pick: () => this.setState({ mode: i ? 'request' : 'login', banner: '' }) })),
+scen: SCEN.map(([name, v]) => ({ name, on: s.scen === v, bg: s.scen === v ? '#222222' : '#FFFFFF', fg: s.scen === v ? '#FFFFFF' : '#222222', border: s.scen === v ? '#222222' : '#BDBDBD', pick: () => this.setState({ scen: v, banner: '', done: false }) })),
+roles: ROLES.map((x, i) => ({ name: x.name, on: s.role === i, bg: s.role === i ? '#222222' : '#FFFFFF', fg: s.role === i ? '#FFFFFF' : '#222222', border: s.role === i ? '#222222' : '#BDBDBD', pick: () => this.setState({ role: i }) })),
+lEmail: s.lEmail, onLEmail: (e) => this.setState({ lEmail: e.target.value }), lPw: s.lPw, onLPw: (e) => this.setState({ lPw: e.target.value }),
+pwType: s.showPw ? 'text' : 'password', pwToggle: () => this.setState({ showPw: !this.state.showPw }), pwToggleText: s.showPw ? 'Hide' : 'Show',
+lEmailCls: cls(lErr.email), lEmailErr: lErr.email, hasLEmailErr: !!lErr.email, lPwCls: cls(lErr.pw), lPwErr: lErr.pw, hasLPwErr: !!lErr.pw,
+submitLogin: (e) => { e.preventDefault(); login(); }, loginLabel: s.busy ? 'Logging in…' : 'Log in', hasBanner: !!s.banner, banner: s.banner,
+rName: s.rName, onRName: (e) => this.setState({ rName: e.target.value }), rEmail: s.rEmail, onREmail: (e) => this.setState({ rEmail: e.target.value }), rPhone: s.rPhone, onRPhone: (e) => this.setState({ rPhone: e.target.value }),
+rStore: s.rStore, onRStore: (e) => this.setState({ rStore: e.target.value }), rRole: s.rRole, onRRole: (e) => this.setState({ rRole: e.target.value }), rPw: s.rPw, onRPw: (e) => this.setState({ rPw: e.target.value }), rNote: s.rNote, onRNote: (e) => this.setState({ rNote: e.target.value }),
+rNameCls: cls(rErr.name), rNameErr: rErr.name, hasRNameErr: !!rErr.name, rEmailCls: cls(rErr.email), rEmailErr: rErr.email, hasREmailErr: !!rErr.email, rPhoneCls: cls(rErr.phone), rPhoneErr: rErr.phone, hasRPhoneErr: !!rErr.phone,
+rStoreCls: cls(rErr.store), rStoreErr: rErr.store, hasRStoreErr: !!rErr.store, rRoleCls: cls(rErr.role), rRoleErr: rErr.role, hasRRoleErr: !!rErr.role, rPwCls: cls(rErr.pw), rPwErr: rErr.pw, hasRPwErr: !!rErr.pw,
+storeOpts: STORE_OPTS.map((o) => ({ o, sel: s.rStore === o })), roleOpts: ROLE_OPTS.map((o) => ({ o, sel: s.rRole === o })),
+submitReq: (e) => { e.preventDefault(); request(); }, reqLabel: s.busy ? 'Sending…' : 'Send request',
+roleName: r.name, roleText: r.text, roleGo: r.go, roleLand: r.land, sentEmail: s.rEmail.trim() || 'your work email', sentRole: s.rRole || 'the role you asked for',
+again: () => this.setState({ mode: 'login', sent: false, rTried: false, rName: '', rEmail: '', rPhone: '', rStore: '', rRole: '', rPw: '', rNote: '' }),
+logout: () => this.setState({ done: false, lPw: '' })
+};
+}
+}
+
+</script>
+</body>
+</html>

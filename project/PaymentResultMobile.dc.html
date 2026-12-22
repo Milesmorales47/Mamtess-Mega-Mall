@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Payment result, mobile</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500&amp;family=Montserrat:wght@500;600;700;800;900&amp;display=swap">
+<style>
+:root{--font-primary:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;--font-secondary:'Montserrat','Inter',system-ui,sans-serif}
+body{font-family:var(--font-primary);font-weight:400;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3,h4{font-family:var(--font-secondary);font-optical-sizing:auto}
+h1{font-weight:800}h2{font-weight:700}h3{font-weight:700}h4{font-weight:600}
+em,i{font-style:italic}
+button,input,select,textarea{font-family:inherit}
+::placeholder{font-style:italic;font-weight:400}
+
+body{margin:0}
+a{color:#222222;text-decoration:none}a:hover{color:#C62828}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes toast{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.rise{animation:rise .4s ease-out both}
+.toast{animation:toast .3s ease-out both}
+button{cursor:pointer;transition:transform .15s ease,background-color .2s ease,color .2s ease,border-color .2s ease}
+button:active{transform:scale(.98)}
+button:disabled{cursor:not-allowed}
+.field{display:block;width:100%;height:52px;box-sizing:border-box;padding:0 16px;border:1px solid #8A8A8A;border-radius:12px;background:#FFFFFF;font:inherit;font-size:16px;color:#222222}
+.field:focus{outline:2px solid #222222;outline-offset:1px}
+.bad{border-color:#B3261E;border-width:2px}
+textarea.field{height:84px;padding:12px 16px;resize:vertical}
+.lbl{display:block;margin-bottom:6px;font-size:14px;font-weight:600}
+.err{margin:6px 0 0;font-size:13px;color:#B3261E}
+.link{min-height:44px;padding:0 8px;border:0;background:transparent;font:inherit;font-size:14px;font-weight:600;color:#222222;text-decoration:underline}
+.link:hover{color:#C62828}
+.chip{min-height:44px;padding:0 20px;border-radius:999px;font:inherit;font-size:14px;border:1px solid #CFCFCF}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@keyframes pop{0%{transform:scale(.5);opacity:0}60%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+.pop{animation:pop .45s ease-out both}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 1500px; position: relative; display: flex; flex-direction: column; background: #FFFFFF; color: #222222; font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 15px; line-height: 1.5">
+<header style="padding: 8px 16px; display: flex; align-items: center; justify-content: space-between; min-height: 60px; border-bottom: 1px solid #EAEAEA; box-sizing: border-box">
+<a href="Main.dc.html" style="font-size: 20px; font-weight: 700; letter-spacing: 0.1em; font-family: 'Montserrat', 'Inter', sans-serif; font-weight: 800">MAM<span style="color: #E53935">TESS</span></a>
+<span style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #444444"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Secure</span></header>
+<div class="rise" style="padding: 12px 16px 32px; display: grid; gap: 16px">
+<div role="group" aria-label="Design preview" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0; padding: 8px 12px; border: 1px dashed #BDBDBD; border-radius: 12px; font-size: 12px; color: #555555"><span style="font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; font-family: 'Montserrat', 'Inter', sans-serif">Design preview</span>
+<sc-for list="{{ outs }}" as="m" hint-placeholder-count="6"><button type="button" onClick="{{ m.pick }}" aria-pressed="{{ m.on }}" style="min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid {{ m.border }}; background: {{ m.bg }}; color: {{ m.fg }}; font: inherit; font-size: 13px; font-weight: 600">{{ m.name }}</button></sc-for>
+<span aria-hidden="true" style="width: 1px; height: 24px; background: #CFCFCF"></span>
+<sc-for list="{{ modes }}" as="m" hint-placeholder-count="2"><button type="button" onClick="{{ m.pick }}" aria-pressed="{{ m.on }}" style="min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid {{ m.border }}; background: {{ m.bg }}; color: {{ m.fg }}; font: inherit; font-size: 13px; font-weight: 600">{{ m.name }}</button></sc-for></div><section aria-label="Payment result" style="border: 1px solid #EAEAEA; border-radius: 24px; padding: 24px; text-align: center">
+<div role="status" aria-live="polite">
+<span style="display: inline-flex; width: 76px; height: 76px; border-radius: 50%; background: {{ iconBg }}; color: {{ iconFg }}; align-items: center; justify-content: center"><sc-if value="{{ hasIcon }}" hint-placeholder-val="{{ true }}"><svg class="pop" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ iconPath }}"/></svg></sc-if><sc-if value="{{ isChecking }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="width: 34px; height: 34px; border-radius: 50%; border: 4px solid #D6D6D6; border-top-color: #222222; animation: spin .8s linear infinite"></span></sc-if></span>
+<h1 style="margin: 20px 0 8px; font-size: 24px; line-height: 1.2; letter-spacing: -0.02em; font-weight: 700">{{ title }}</h1>
+<p style="margin: 0 auto; max-width: 480px; color: #444444">{{ body }}</p></div>
+<sc-if value="{{ isChecking }}" hint-placeholder-val="{{ false }}"><ol aria-label="Progress" style="list-style: none; margin: 24px auto 0; padding: 16px 20px; max-width: 360px; display: grid; gap: 12px; text-align: left; border-radius: 14px; background: #F7F7F7"><sc-for list="{{ steps }}" as="p" hint-placeholder-count="3"><li style="display: flex; align-items: center; gap: 12px"><sc-if value="{{ p.done }}" hint-placeholder-val="{{ true }}"><span style="width: 22px; height: 22px; border-radius: 50%; background: #1B6E3A; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span>{{ p.t }}</sc-if><sc-if value="{{ p.now }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="width: 22px; height: 22px; border-radius: 50%; border: 3px solid #D6D6D6; border-top-color: #222222; box-sizing: border-box; animation: spin .8s linear infinite"></span><strong>{{ p.t }}</strong></sc-if><sc-if value="{{ p.next }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="width: 22px; height: 22px; border-radius: 50%; border: 2px solid #CFCFCF; box-sizing: border-box"></span><span style="color: #666666">{{ p.t }}</span></sc-if></li></sc-for></ol></sc-if>
+<sc-if value="{{ hasActs }}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-direction: column; align-items: stretch; justify-content: center; gap: 12px; margin-top: 28px">
+<sc-for list="{{ acts }}" as="a" hint-placeholder-count="2"><sc-if value="{{ a.isLink }}" hint-placeholder-val="{{ true }}"><a href="{{ a.href }}" style="display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; border-radius: 999px; border: 2px solid {{ a.border }}; background: {{ a.bg }}; color: {{ a.fg }}; font-weight: 600">{{ a.label }}</a></sc-if><sc-if value="{{ a.isBtn }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ a.onClick }}" style="min-height: 52px; padding: 0 28px; border-radius: 999px; border: 2px solid {{ a.border }}; background: {{ a.bg }}; color: {{ a.fg }}; font: inherit; font-weight: 600">{{ a.label }}</button></sc-if></sc-for></div></sc-if>
+<sc-if value="{{ isPending }}" hint-placeholder-val="{{ false }}"><p style="margin: 18px 0 0; font-size: 13px; color: #666666; font-style: italic">Taking a long time? Contact support and quote the reference below.</p></sc-if>
+</section><section aria-label="Order details" style="border: 1px solid #EAEAEA; border-radius: 20px; padding: 16px; background: #FFFFFF">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px"><h2 style="margin: 0; font-size: 18px; ">Order details</h2><span style="padding: 4px 12px; border-radius: 999px; background: {{ statusBg }}; color: {{ statusFg }}; font-size: 13px; font-weight: 700">{{ statusText }}</span></div>
+<dl style="margin: 0 0 14px; display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; font-size: 14px"><dt style="color: #555555">Reference</dt><dd style="margin: 0; text-align: right; font-weight: 600">MAM-DEMO-0001</dd><dt style="color: #555555">Date</dt><dd style="margin: 0; text-align: right">Fri 11 Dec 2026</dd><dt style="color: #555555">Payment</dt><dd style="margin: 0; text-align: right">[Payment method]</dd><dt style="color: #555555">Order</dt><dd style="margin: 0; text-align: right">{{ wayText }}</dd></dl>
+<div style="display: grid; gap: 10px; padding: 14px 0; border-top: 1px solid #EAEAEA; border-bottom: 1px solid #EAEAEA"><sc-for list="{{ items }}" as="i" hint-placeholder-count="4">
+<div style="display: flex; align-items: center; gap: 12px">
+<span style="position: relative; flex: none"><img src="{{ i.img }}" alt="{{ i.alt }}" style="display: block; width: 52px; height: 52px; border-radius: 10px; object-fit: cover"><span style="position: absolute; top: -6px; right: -6px; min-width: 20px; height: 20px; padding: 0 5px; box-sizing: border-box; border-radius: 10px; background: #222222; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{ i.qty }}</span></span>
+<span style="flex: 1; min-width: 0; font-size: 14px">{{ i.name }}</span><strong style="font-size: 14px">{{ i.line }}</strong>
+</div>
+</sc-for></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; margin-top: 14px"><span style="color: #555555">{{ amountLabel }}</span><strong style="font-size: 22px; font-family: 'Montserrat', 'Inter', sans-serif">{{ amountValue }}</strong></div>
+</section>
+</div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1500}}'>
+class Component extends DCLogic {
+state = { outcome: 'success', mode: 'delivery' };
+renderVals() {
+const s = this.state;
+const fmt = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+const delivery = s.mode === 'delivery';
+const ITEMS = [
+{ name: 'Rice, 5kg', img: '/_blob/d08f49134d982dfdeef64e3b29cd19d5', alt: 'Bag of rice', qty: 2, price: 18500 },
+{ name: 'Cooking oil, 2L', img: '/_blob/09afba83a494d6c0454f3cd8613b5383', alt: 'Bottle of cooking oil', qty: 1, price: 7800 },
+{ name: 'Laundry detergent, 2kg', img: '/_blob/bb1e43b9394770648e2980dc6fc25189', alt: 'Laundry detergent', qty: 1, price: 5500 },
+{ name: 'Diapers, pack of 48', img: '/_blob/65ac2c09b0a772f5f3a7a93a320b1b05', alt: 'Pack of diapers', qty: 2, price: 12500 }
+];
+const sub = ITEMS.reduce((a, x) => a + x.price * x.qty, 0);
+const total = sub + (delivery ? 1500 : 0);
+const items = ITEMS.map((x) => ({ name: x.name, img: x.img, alt: x.alt, qty: x.qty, line: '₦' + fmt(x.price * x.qty) }));
+const o = s.outcome;
+const when = delivery ? 'arrives within 2 hours' : 'is ready in about 45 minutes';
+const check = () => { this.setState({ outcome: 'checking' }); setTimeout(() => this.setState({ outcome: 'success' }), 1600); };
+const D = {
+checking: { title: 'Confirming your payment…', body: 'Please do not close this page or press back. This usually takes a few seconds.', icon: '', bg: '#F7F7F7', fg: '#222222', acts: [] },
+success: { title: 'Payment received', body: 'Thank you, Demo. Your order is confirmed and ' + when + '.', icon: 'M5 12l5 5 9-10', bg: '#E3F3E8', fg: '#1B6E3A', acts: [{ label: delivery ? 'View order and tracking' : 'View order and pickup code', href: 'ConfirmationMobile.dc.html', primary: true }, { label: 'Continue shopping', href: 'Main.dc.html', primary: false }] },
+pending: { title: 'We are still confirming your payment', body: 'Your bank has not confirmed yet. Please do not pay again. We keep your items for [30 minutes] and message you at [email or phone] as soon as it clears.', icon: 'M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z', bg: '#FFF1D6', fg: '#6B3F00', acts: [{ label: 'Check again', onClick: check, primary: true }, { label: 'View my orders', href: '#orders', primary: false }, { label: 'Contact support', href: '#help', primary: false }] },
+failed: { title: 'Payment failed', body: 'Your bank declined the payment. You have not been charged. Your cart and order details are saved.', icon: 'M6 6l12 12M18 6L6 18', bg: '#FDECEA', fg: '#B3261E', acts: [{ label: 'Try again', href: 'Payment.dc.html', primary: true }, { label: 'Choose another payment method', href: 'Payment.dc.html', primary: false }, { label: 'Back to review', href: 'Review.dc.html', primary: false }] },
+cancelled: { title: 'Payment cancelled', body: 'You closed the payment before it finished. You have not been charged, and your items are still in your cart.', icon: 'M5 12h14', bg: '#EFEFEF', fg: '#444444', acts: [{ label: 'Return to payment', href: 'Payment.dc.html', primary: true }, { label: 'Back to cart', href: 'Cart.dc.html', primary: false }] },
+error: { title: 'We could not check your payment', body: 'If money left your account, please do not pay again. Check again in a minute, or contact support with the reference below.', icon: 'M12 4 2.5 20h19zM12 10v4M12 17.5v.01', bg: '#FDECEA', fg: '#B3261E', acts: [{ label: 'Check again', onClick: check, primary: true }, { label: 'Contact support', href: '#help', primary: false }] }
+}[o];
+const acts = D.acts.map((a) => ({ label: a.label, href: a.href || '#', onClick: a.onClick || ((e) => { }), isLink: !a.onClick, isBtn: !!a.onClick, bg: a.primary ? '#C62828' : '#FFFFFF', fg: a.primary ? '#FFFFFF' : '#222222', border: a.primary ? '#C62828' : '#222222' }));
+const steps = [{ t: 'Payment sent', st: 'done' }, { t: 'Waiting for your bank', st: 'now' }, { t: 'Confirming your order', st: 'next' }].map((x) => ({ t: x.t, done: x.st === 'done', now: x.st === 'now', next: x.st === 'next' }));
+const OUTS = [['checking', 'Checking'], ['success', 'Success'], ['pending', 'Pending'], ['failed', 'Failed'], ['cancelled', 'Cancelled'], ['error', 'Error']].map((n) => { const on = o === n[0]; return { name: n[1], on, bg: on ? '#222222' : '#FFFFFF', fg: on ? '#FFFFFF' : '#222222', border: on ? '#222222' : '#CFCFCF', pick: () => this.setState({ outcome: n[0] }) }; });
+const MODES = [['delivery', 'Delivery'], ['pickup', 'Collection']].map((n) => { const on = s.mode === n[0]; return { name: n[1], on, bg: on ? '#222222' : '#FFFFFF', fg: on ? '#FFFFFF' : '#222222', border: on ? '#222222' : '#CFCFCF', pick: () => this.setState({ mode: n[0] }) }; });
+const charged = o === 'success';
+return {
+outs: OUTS, modes: MODES, title: D.title, body: D.body, iconBg: D.bg, iconFg: D.fg, iconPath: D.icon, hasIcon: !!D.icon, isChecking: o === 'checking', notChecking: o !== 'checking', isPending: o === 'pending', acts, hasActs: acts.length > 0, steps,
+items, total: '₦' + fmt(total), amountLabel: charged ? 'Amount paid' : (o === 'pending' || o === 'checking' ? 'Amount to be confirmed' : 'Amount charged'), amountValue: charged || o === 'pending' || o === 'checking' ? '₦' + fmt(total) : '₦0',
+statusText: { checking: 'Checking', success: 'Paid', pending: 'Pending', failed: 'Not paid', cancelled: 'Not paid', error: 'Unknown' }[o], statusBg: { checking: '#EFEFEF', success: '#E3F3E8', pending: '#FFF1D6', failed: '#FDECEA', cancelled: '#EFEFEF', error: '#FDECEA' }[o], statusFg: { checking: '#444444', success: '#1B6E3A', pending: '#6B3F00', failed: '#B3261E', cancelled: '#444444', error: '#B3261E' }[o],
+wayText: delivery ? 'Home delivery · within 2 hours' : 'Collect at Mamtess · ready in about 45 minutes', itemWord: ITEMS.reduce((a, x) => a + x.qty, 0) + ' items'
+};
+}
+}
+
+</script>
+</body>
+</html>

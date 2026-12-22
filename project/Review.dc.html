@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Review order, desktop</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500&amp;family=Montserrat:wght@500;600;700;800;900&amp;display=swap">
+<style>
+:root{--font-primary:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;--font-secondary:'Montserrat','Inter',system-ui,sans-serif}
+body{font-family:var(--font-primary);font-weight:400;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3,h4{font-family:var(--font-secondary);font-optical-sizing:auto}
+h1{font-weight:800}h2{font-weight:700}h3{font-weight:700}h4{font-weight:600}
+em,i{font-style:italic}
+button,input,select,textarea{font-family:inherit}
+::placeholder{font-style:italic;font-weight:400}
+
+body{margin:0}
+a{color:#222222;text-decoration:none}a:hover{color:#C62828}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes toast{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.rise{animation:rise .4s ease-out both}
+.toast{animation:toast .3s ease-out both}
+button{cursor:pointer;transition:transform .15s ease,background-color .2s ease,color .2s ease,border-color .2s ease}
+button:active{transform:scale(.98)}
+button:disabled{cursor:not-allowed}
+.field{display:block;width:100%;height:52px;box-sizing:border-box;padding:0 16px;border:1px solid #8A8A8A;border-radius:12px;background:#FFFFFF;font:inherit;font-size:16px;color:#222222}
+.field:focus{outline:2px solid #222222;outline-offset:1px}
+.bad{border-color:#B3261E;border-width:2px}
+textarea.field{height:84px;padding:12px 16px;resize:vertical}
+.lbl{display:block;margin-bottom:6px;font-size:14px;font-weight:600}
+.err{margin:6px 0 0;font-size:13px;color:#B3261E}
+.link{min-height:44px;padding:0 8px;border:0;background:transparent;font:inherit;font-size:14px;font-weight:600;color:#222222;text-decoration:underline}
+.link:hover{color:#C62828}
+.chip{min-height:44px;padding:0 20px;border-radius:999px;font:inherit;font-size:14px;border:1px solid #CFCFCF}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@keyframes shimmer{0%{background-position:-300px 0}100%{background-position:300px 0}}
+.sk{background:linear-gradient(90deg,#EFEFEF 0%,#F8F8F8 50%,#EFEFEF 100%);background-size:600px 100%;border-radius:10px;animation:shimmer 1.4s linear infinite}
+@media (prefers-reduced-motion:reduce){.sk{animation:none}}
+</style>
+</helmet>
+<div style="background: #FFFFFF; color: #222222; font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 15px; line-height: 1.5">
+<header style="border-bottom: 1px solid #EAEAEA"><div style="max-width: 1184px; margin: 0 auto; padding: 18px 24px; display: flex; align-items: center; justify-content: space-between">
+<a href="Main.dc.html" style="font-size: 24px; font-weight: 700; letter-spacing: 0.1em; font-family: 'Montserrat', 'Inter', sans-serif; font-weight: 800">MAM<span style="color: #E53935">TESS</span></a>
+<span style="display: flex; align-items: center; gap: 8px; font-weight: 500; color: #444444"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Secure checkout</span>
+<a href="Payment.dc.html" style="display: flex; align-items: center; gap: 6px; padding: 10px 0; font-weight: 600; text-decoration: underline"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>Back</a>
+</div></header>
+<main style="max-width: 1184px; margin: 0 auto; padding: 0 24px 72px">
+<ol aria-label="Checkout steps" style="list-style: none; margin: 0; padding: 28px 0 32px; display: flex; align-items: center; justify-content: center; gap: 14px; font-weight: 500"><li style="display: flex; align-items: center; gap: 10px; color: #444444"><span style="width: 30px; height: 30px; border-radius: 50%; background: #222222; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg></span>{{ stepLabel }}</li><li aria-hidden="true" style="width: 56px; height: 2px; background: #222222"></li><li style="display: flex; align-items: center; gap: 10px; color: #444444"><span style="width: 30px; height: 30px; border-radius: 50%; background: #222222; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg></span>Payment</li><li aria-hidden="true" style="width: 56px; height: 2px; background: #222222"></li><li aria-current="step" style="display: flex; align-items: center; gap: 10px; font-weight: 700"><span style="width: 30px; height: 30px; border-radius: 50%; background: #C62828; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 14px">3</span>Review and place order</li></ol>
+<div role="group" aria-label="Design preview: page state" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 16px 0 20px; padding: 8px 12px; border: 1px dashed #BDBDBD; border-radius: 12px; font-size: 12px; color: #555555"><span style="font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; font-family: 'Montserrat', 'Inter', sans-serif">Page state</span><sc-for list="{{ svBtns }}" as="b" hint-placeholder-count="3"><button type="button" onClick="{{ b.pick }}" aria-pressed="{{ b.on }}" style="min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid {{ b.border }}; background: {{ b.bg }}; color: {{ b.fg }}; font: inherit; font-size: 13px; font-weight: 600">{{ b.name }}</button></sc-for></div><sc-if value="{{ svFail }}" hint-placeholder-val="{{ false }}"><div role="alert" style="display: flex; gap: 12px; margin: 0 0 20px; padding: 14px 16px; border-radius: 14px; background: #FDECEA; color: #7A1712"><span style="flex: none; margin-top: 1px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 2.5 20h19z"/><path d="M12 10v4M12 17.5v.01"/></svg></span><span style="flex: 1"><strong>We could not place your order</strong><br>You have not been charged. Check your connection and try again.</span><button type="button" onClick="{{ svRetry }}" style="flex: none; align-self: center; min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: #7A1712; color: #FFFFFF; font: inherit; font-weight: 600">Try again</button></div></sc-if><sc-if value="{{ svOk }}" hint-placeholder-val="{{ true }}"><div class="rise" style="display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 48px; align-items: start">
+<div>
+<h1 style="margin: 0 0 6px; font-size: 32px; line-height: 1.15; letter-spacing: -0.02em; font-weight: 700">Review your order</h1>
+<p style="margin: 0 0 20px; color: #555555">Check everything, then place your order.</p>
+<div role="group" aria-label="Design preview" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; padding: 8px 12px; border: 1px dashed #BDBDBD; border-radius: 12px; font-size: 12px; color: #555555"><span style="font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; font-family: 'Montserrat', 'Inter', sans-serif">Design preview</span>
+<sc-for list="{{ modes }}" as="m" hint-placeholder-count="3"><button type="button" onClick="{{ m.pick }}" aria-pressed="{{ m.on }}" style="min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid {{ m.border }}; background: {{ m.bg }}; color: {{ m.fg }}; font: inherit; font-size: 13px; font-weight: 600">{{ m.name }}</button></sc-for></div><sc-if value="{{ stockIssue }}" hint-placeholder-val="{{ false }}"><div role="alert" style="display: flex; gap: 12px; margin-bottom: 20px; padding: 14px 16px; border-radius: 14px; background: #FFF1D6; color: #6B3F00"><span style="flex: none; margin-top: 1px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 2.5 20h19z"></path><path d="M12 10v4M12 17.5v.01"></path></svg></span><span><strong>One item sold out while you were checking out.</strong><br>Laundry detergent, 2kg is no longer available. Remove it to place your order. Your total updates.</span></div></sc-if><section aria-labelledby="dfu" style="margin-bottom: 20px; border: 1px solid #EAEAEA; border-radius: 18px; padding: 24px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px"><h2 id="dfu" style="margin: 0; display: flex; align-items: center; gap: 10px; font-size: 20px; "><sc-if value="{{ isDelivery }}" hint-placeholder-val="{{ true }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2"></path></svg></sc-if><sc-if value="{{ notDelivery }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"></path><circle cx="12" cy="9" r="2.5"></circle></svg></sc-if>{{ fuTitle }}</h2><a href="{{ changeFu }}" aria-label="{{ fuChangeLabel }}" style="display: flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: underline">Change</a></div>
+<ul style="margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; color: #333333"><sc-for list="{{ fu }}" as="l" hint-placeholder-count="4"><li>{{ l.t }}</li></sc-for></ul>
+<sc-if value="{{ notDelivery }}" hint-placeholder-val="{{ false }}"><p style="margin: 12px 0 0; padding: 10px 14px; border-radius: 10px; background: #F7F7F7; font-size: 14px; color: #444444">You get a pickup code after you pay. Bring it with your ID.</p></sc-if>
+</section><section aria-labelledby="dit" style="margin-bottom: 20px; border: 1px solid #EAEAEA; border-radius: 18px; padding: 24px 24px 8px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 4px"><h2 id="dit" style="margin: 0; font-size: 20px; ">Your items <span style="font-weight: 400; color: #666666">({{ itemCount }})</span></h2><a href="Cart.dc.html" style="display: flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: underline">Edit cart</a></div>
+<p style="margin: 0 0 6px; font-size: 14px; color: #555555">Items from different stores come together in one delivery or pickup.</p>
+<sc-for list="{{ groups }}" as="g" hint-placeholder-count="3">
+<div style="padding: 10px 0 4px"><h3 style="margin: 0; display: flex; align-items: baseline; gap: 8px; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: #666666">{{ g.store }}<span style="font-weight: 400; letter-spacing: 0; text-transform: none">{{ g.countText }}</span></h3>
+<sc-for list="{{ g.rows }}" as="r" hint-placeholder-count="2">
+<div style="display: flex; align-items: center; gap: 14px; padding: 12px 0; border-top: 1px solid #EAEAEA">
+<img src="{{ r.img }}" alt="{{ r.alt }}" style="flex: none; display: block; width: 64px; height: 64px; border-radius: 12px; object-fit: cover; opacity: {{ r.op }}; filter: {{ r.imgFilter }}">
+<div style="flex: 1; min-width: 0"><strong style="display: block; font-size: 15px">{{ r.name }}</strong><span style="display: block; font-size: 13px; color: #666666">{{ r.brand }} · {{ r.unit }}</span>
+<sc-if value="{{ r.out }}" hint-placeholder-val="{{ false }}"><span style="display: block; margin-top: 4px; font-size: 13px; font-weight: 700; color: #6B3F00">Sold out</span></sc-if></div>
+<div style="flex: none; display: flex; flex-direction: column; align-items: flex-end"><strong style="font-size: 15px; opacity: {{ r.op }}">{{ r.line }}</strong>
+<sc-if value="{{ r.out }}" hint-placeholder-val="{{ false }}"><button type="button" class="link" onClick="{{ r.remove }}" aria-label="{{ r.removeLabel }}">Remove</button></sc-if></div>
+</div>
+</sc-for></div>
+</sc-for>
+</section><section aria-labelledby="dpay" style="margin-bottom: 20px; border: 1px solid #EAEAEA; border-radius: 18px; padding: 24px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px"><h2 id="dpay" style="margin: 0; display: flex; align-items: center; gap: 10px; font-size: 20px; "><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"></rect><path d="M3 10h18"></path></svg>Payment</h2><a href="Payment.dc.html" aria-label="Change payment method" style="display: flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: underline">Change</a></div>
+<p style="margin: 0; color: #333333">[Payment method chosen in step 2]</p>
+<p style="margin: 4px 0 0; font-size: 13px; color: #666666; font-style: italic">The payment screen comes next. Payment methods appear here once Mamtess confirms its payment provider.</p>
+</section><section aria-labelledby="dsb" style="margin-bottom: 0px; border: 1px solid #EAEAEA; border-radius: 18px; padding: 24px">
+<h2 id="dsb" style="margin: 0 0 4px; font-size: 20px; ">If an item runs out</h2>
+<p style="margin: 0 0 14px; font-size: 14px; color: #555555">Stock can change while we pack. Tell us what to do.</p>
+<div role="group" aria-label="If an item runs out" style="display: grid; gap: 10px">
+<sc-for list="{{ substs }}" as="o" hint-placeholder-count="3"><button type="button" onClick="{{ o.pick }}" aria-pressed="{{ o.on }}" style="display: flex; align-items: center; gap: 12px; min-height: 64px; box-sizing: border-box; width: 100%; padding: 10px 16px; border: 2px solid {{ o.border }}; border-radius: 14px; background: {{ o.bg }}; color: #222222; font: inherit; text-align: left"><span aria-hidden="true" style="flex: none; width: 22px; height: 22px; border-radius: 50%; border: 2px solid {{ o.dot }}; display: flex; align-items: center; justify-content: center"><span style="width: 10px; height: 10px; border-radius: 50%; background: {{ o.dotFill }}"></span></span><span><strong style="display: block">{{ o.title }}</strong><span style="font-size: 13px; color: #555555">{{ o.note }}</span></span></button></sc-for></div>
+</section>
+</div>
+<aside aria-label="Order total" style="position: sticky; top: 24px; border: 1px solid #EAEAEA; border-radius: 20px; padding: 24px; background: #FFFFFF">
+<h2 style="margin: 0 0 16px; font-size: 20px; ">Total cost</h2>
+<form onSubmit="{{ applyCode }}" novalidate="" style="margin: 0 0 16px"><label class="lbl" for="dpc">Promo code</label>
+<div style="display: flex; gap: 8px"><input id="dpc" class="field" type="text" placeholder="Try WELCOME10" autocomplete="off" value="{{ code }}" onInput="{{ onCode }}" style="height: 48px"><button type="submit" style="flex: none; min-height: 48px; padding: 0 20px; border: 1px solid #222222; border-radius: 12px; background: #FFFFFF; color: #222222; font: inherit; font-weight: 600">Apply</button></div>
+<sc-if value="{{ hasCodeMsg }}" hint-placeholder-val="{{ false }}"><p role="status" style="margin: 6px 0 0; font-size: 13px; font-weight: 600; color: {{ codeColor }}; font-style: italic">{{ codeMsg }}</p></sc-if></form><dl style="margin: 0; display: grid; grid-template-columns: 1fr auto; gap: 8px 12px"><dt style="color: #555555">Subtotal ({{ itemCount }} {{ itemWord }})</dt><dd style="margin: 0; text-align: right">{{ subtotal }}</dd>
+<sc-if value="{{ hasDiscount }}" hint-placeholder-val="{{ false }}"><dt style="color: #1B6E3A">Promo WELCOME10</dt><dd style="margin: 0; text-align: right; color: #1B6E3A">{{ discount }}</dd></sc-if>
+<dt style="color: #555555">{{ feeLabel }}</dt><dd style="margin: 0; text-align: right; font-weight: 600; color: {{ feeColor }}">{{ fee }}</dd></dl>
+<div style="display: flex; justify-content: space-between; align-items: baseline; margin-top: 14px; padding-top: 14px; border-top: 1px solid #EAEAEA"><strong style="font-size: 18px">Total to pay</strong><strong style="font-size: 24px; font-family: 'Montserrat', 'Inter', sans-serif">{{ total }}</strong></div>
+<p style="margin: 4px 0 0; font-size: 12px; color: #666666; font-style: italic">Includes VAT where it applies.</p><div style="margin: 18px 0 0"><label style="display: flex; align-items: flex-start; gap: 12px; min-height: 44px; cursor: pointer"><input type="checkbox" checked="{{ terms }}" onChange="{{ toggleTerms }}" aria-describedby="dte" style="flex: none; width: 22px; height: 22px; margin-top: 1px; accent-color: #C62828"><span style="font-size: 14px">I agree to the <a href="#terms" style="text-decoration: underline">Terms of use</a> and the <a href="#returns" style="text-decoration: underline">Returns and refunds policy</a>.</span></label>
+<sc-if value="{{ termsErr }}" hint-placeholder-val="{{ false }}"><p id="dte" class="err" role="alert">Please agree to the terms to place your order.</p></sc-if></div><div style="margin-top: 14px"><button type="button" onClick="{{ placeOrder }}" aria-disabled="{{ blocked }}" style="display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 56px; border: 0; border-radius: 999px; background: {{ ctaBg }}; color: {{ ctaFg }}; font: inherit; font-size: 16px; font-weight: 700; cursor: {{ ctaCursor }}"><sc-if value="{{ placing }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="width: 18px; height: 18px; border-radius: 50%; border: 3px solid rgba(255,255,255,.4); border-top-color: #FFFFFF; animation: spin .8s linear infinite"></span></sc-if><sc-if value="{{ notPlacing }}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></sc-if>{{ ctaText }}</button><sc-if value="{{ blocked }}" hint-placeholder-val="{{ false }}"><p role="status" style="margin: 10px 0 0; font-size: 13px; color: #6B3F00; font-style: italic">Remove the sold-out item to place your order.</p></sc-if></div>
+<p style="margin: 14px 0 0; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 13px; color: #555555; font-style: italic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Secure payment</p>
+</aside>
+</div>
+</sc-if><sc-if value="{{ svLoading }}" hint-placeholder-val="{{ false }}"><div role="status" aria-busy="true" aria-label="Loading" style="position: relative; padding: 8px 0 24px"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden">Loading</span><div style="display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 48px; align-items: start"><div style="display: grid; gap: 20px"><div class="sk" style="height: 36px; width: 320px"></div><div class="sk" style="height: 150px; border-radius: 18px"></div><div class="sk" style="height: 150px; border-radius: 18px"></div><div class="sk" style="height: 150px; border-radius: 18px"></div></div><div style="border: 1px solid #EAEAEA; border-radius: 20px; padding: 24px; display: grid; gap: 14px"><div class="sk" style="height: 24px; width: 50%"></div><div class="sk" style="height: 52px"></div><div class="sk" style="height: 52px"></div><div class="sk" style="height: 18px"></div><div class="sk" style="height: 18px"></div><div class="sk" style="height: 56px; border-radius: 999px"></div></div></div></div></sc-if><sc-if value="{{ svError }}" hint-placeholder-val="{{ false }}"><div role="alert" style="margin: 8px 0 24px; border: 1px solid #EAEAEA; border-radius: 20px; padding: 56px 32px; text-align: center; background: #FDF3F2"><span style="display: inline-flex; width: 56px; height: 56px; border-radius: 50%; background: #FFFFFF; color: #B3261E; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 2.5 20h19z"/><path d="M12 10v4M12 17.5v.01"/></svg></span><h2 style="margin: 16px 0 6px; font-size: 20px; ">We could not load your order summary</h2><p style="margin: 0 auto 20px; max-width: 420px; color: #555555">Nothing has been charged. Check your connection and try again.</p><div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px"><button type="button" onClick="{{ svRetry }}" style="min-height: 48px; padding: 0 28px; border: 0; border-radius: 999px; background: #222222; color: #FFFFFF; font: inherit; font-weight: 600">Try again</button></div></div></sc-if><sc-if value="{{ svEmpty }}" hint-placeholder-val="{{ false }}"><div role="alert" style="margin: 8px 0 24px; border: 1px solid #EAEAEA; border-radius: 20px; padding: 56px 32px; text-align: center; background: #F7F7F7"><span style="display: inline-flex; width: 56px; height: 56px; border-radius: 50%; background: #FFFFFF; color: #555555; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg></span><h2 style="margin: 16px 0 6px; font-size: 20px; ">Your cart is empty</h2><p style="margin: 0 auto 20px; max-width: 420px; color: #555555">There is nothing to review yet. Add something from the mall to start an order.</p><div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px"><a href="Cart.dc.html" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 28px; border-radius: 999px; background: #C62828; color: #FFFFFF; font-weight: 600">Go to the cart</a></div></div></sc-if></main>
+<sc-if value="{{ showToast }}" hint-placeholder-val="{{ false }}"><div class="toast" role="status" style="position: fixed; left: 50%; bottom: 28px; z-index: 10; display: flex; align-items: center; gap: 12px; padding: 6px 6px 6px 20px; border-radius: 999px; background: #222222; color: #FFFFFF; box-shadow: 0 10px 28px rgba(0,0,0,.25)">{{ toastText }}<a href="PaymentResult.dc.html" style="display: flex; align-items: center; min-height: 44px; color: #FFFFFF; font-weight: 700; text-decoration: underline">Continue</a><button type="button" onClick="{{ closeToast }}" style="min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: #FFFFFF; color: #222222; font: inherit; font-weight: 700">OK</button></div></sc-if>
+<footer style="border-top: 1px solid #EAEAEA"><div style="max-width: 1184px; margin: 0 auto; padding: 20px 24px 28px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; color: #666666; font-size: 13px"><span>© Mamtess. All rights reserved.</span><span style="display: flex; gap: 20px"><a href="#help" style="color: #666666; text-decoration: underline">Help and FAQs</a><a href="#returns" style="color: #666666; text-decoration: underline">Returns and refunds</a><a href="#privacy" style="color: #666666; text-decoration: underline">Privacy and terms</a></span></div></footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1800}}'>
+class Component extends DCLogic {
+state = { mode: 'delivery', terms: false, tried: false, placing: false, placed: false, subst: 'similar', issue: false, removed: false, code: '', applied: false, codeMsg: '', codeOk: true };
+svVals() {
+const v = this.state.view || 'ok';
+const btns = [['ok','Normal'],['loading','Loading'],['error','Error'],['empty','Empty'],['fail','Order error']].map((n) => { const on = v === n[0]; return { name: n[1], on, bg: on ? '#222222' : '#FFFFFF', fg: on ? '#FFFFFF' : '#222222', border: on ? '#222222' : '#CFCFCF', pick: () => this.setState({ view: n[0] }) }; });
+return { svBtns: btns, svOk: v === 'ok' || v === 'fail', svLoading: v === 'loading', svError: v === 'error', svEmpty: v === 'empty', svFail: v === 'fail',
+svRetry: () => { this.setState({ view: 'loading' }); setTimeout(() => this.setState({ view: 'ok' }), 1200); } };
+}
+renderVals() { return { ...this.renderVals0(), ...this.svVals() }; }
+renderVals0() {
+const s = this.state;
+const fmt = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+const ALL = [
+{ id: 'rice', store: 'Fresh Basket', name: 'Rice, 5kg', brand: 'Sunvale', img: '/_blob/d08f49134d982dfdeef64e3b29cd19d5', alt: 'Bag of rice', qty: 2, price: 18500 },
+{ id: 'oil', store: 'Fresh Basket', name: 'Cooking oil, 2L', brand: 'Pure Drop', img: '/_blob/09afba83a494d6c0454f3cd8613b5383', alt: 'Bottle of cooking oil', qty: 1, price: 7800 },
+{ id: 'det', store: 'HomeCare Plus', name: 'Laundry detergent, 2kg', brand: 'BrightWash', img: '/_blob/bb1e43b9394770648e2980dc6fc25189', alt: 'Laundry detergent', qty: 1, price: 5500 },
+{ id: 'dia', store: 'Little Steps', name: 'Diapers, pack of 48', brand: 'Tiny Tots', img: '/_blob/65ac2c09b0a772f5f3a7a93a320b1b05', alt: 'Pack of diapers', qty: 2, price: 12500 }
+];
+const out = (x) => x.id === 'det' && s.issue && !s.removed;
+const gone = (x) => x.id === 'det' && s.removed;
+const live = ALL.filter((x) => !gone(x));
+const counted = live.filter((x) => !out(x));
+const sub = counted.reduce((a, x) => a + x.price * x.qty, 0);
+const itemCount = counted.reduce((a, x) => a + x.qty, 0);
+const discount = s.applied ? Math.round(sub * 0.1) : 0;
+const delivery = s.mode === 'delivery';
+const fee = delivery ? 1500 : 0;
+const total = sub - discount + fee;
+const stores = [];
+live.forEach((x) => { if (stores.indexOf(x.store) < 0) stores.push(x.store); });
+const groups = stores.map((st) => {
+const rows = live.filter((x) => x.store === st).map((x) => {
+const o = out(x);
+return { img: x.img, alt: x.alt, name: x.name, brand: x.brand, unit: '₦' + fmt(x.price) + ' × ' + x.qty, out: o, op: o ? '0.55' : '1', imgFilter: o ? 'grayscale(1)' : 'none', line: o ? 'Unavailable' : '₦' + fmt(x.price * x.qty), remove: () => this.setState({ removed: true }), removeLabel: 'Remove ' + x.name + ' from the order' };
+});
+return { store: st, countText: rows.length + (rows.length === 1 ? ' product' : ' products'), rows };
+});
+const stockIssue = s.issue && !s.removed;
+const lines = delivery
+? ['Home: 12 Demo Street, Nearby area 1', 'Demo Customer · 0800 000 0000', 'Today, Fri 11 Dec · Within 2 hours', 'Hand it to me. Note: Blue gate, ring the bell twice']
+: ['Level 1, near the main entrance', '[Mall street address]', 'Today, Fri 11 Dec · Ready in about 45 minutes', 'Collected by Demo Customer · 0800 000 0000'];
+const fu = lines.map((t) => ({ t }));
+const modes = [['delivery', 'Delivery'], ['pickup', 'Collection'], ['issue', 'Item sold out']].map((m) => {
+const on = m[0] === 'issue' ? s.issue : (!s.issue && s.mode === m[0]);
+return { name: m[1], on, bg: on ? '#222222' : '#FFFFFF', fg: on ? '#FFFFFF' : '#222222', border: on ? '#222222' : '#CFCFCF',
+pick: () => m[0] === 'issue' ? this.setState({ issue: true, removed: false, placed: false }) : this.setState({ mode: m[0], issue: false, removed: false, placed: false }) };
+});
+const SUBS = [['similar', 'Replace it with something similar', 'The store picks a close match.'], ['refund', 'Refund that item', 'Only that item is refunded.'], ['call', 'Call me first', 'We contact you before packing.']];
+const substs = SUBS.map((o) => { const on = s.subst === o[0]; return { title: o[1], note: o[2], on, bg: on ? '#FDF3F2' : '#FFFFFF', border: on ? '#C62828' : '#EAEAEA', dot: on ? '#C62828' : '#8A8A8A', dotFill: on ? '#C62828' : 'transparent', pick: () => this.setState({ subst: o[0] }) }; });
+const termsErr = s.tried && !s.terms;
+const blocked = stockIssue;
+const applyCode = (e) => {
+if (e && e.preventDefault) e.preventDefault();
+const c = this.state.code.trim().toUpperCase();
+if (c === 'WELCOME10') this.setState({ applied: true, codeOk: true, codeMsg: 'WELCOME10 applied: 10% off your items.' });
+else this.setState({ applied: false, codeOk: false, codeMsg: c ? 'That code is not valid in this demo. Try WELCOME10.' : 'Enter a code first.' });
+};
+const placeOrder = (e) => {
+if (e && e.preventDefault) e.preventDefault();
+if (blocked || this.state.placing) return;
+if (!this.state.terms) { this.setState({ tried: true }); return; }
+this.setState({ placing: true });
+setTimeout(() => this.setState({ placing: false, placed: true }), 1400);
+};
+return {
+isDelivery: delivery, notDelivery: !delivery, fuTitle: delivery ? 'Home delivery' : 'Collect at Mamtess', fu, changeFu: delivery ? 'Address.dc.html' : 'Pickup.dc.html', changeFuMobile: delivery ? 'AddressMobile.dc.html' : 'PickupMobile.dc.html', fuChangeLabel: delivery ? 'Change delivery details' : 'Change pickup details',
+stepLabel: delivery ? 'Delivery details' : 'Pickup details', stepShort: delivery ? 'Delivery' : 'Pickup',
+modes, groups, substs, stockIssue, noIssue: !stockIssue,
+itemCount, itemWord: itemCount === 1 ? 'item' : 'items', subtotal: '₦' + fmt(sub), hasDiscount: s.applied, discount: '-₦' + fmt(discount), feeLabel: delivery ? 'Delivery fee' : 'Collection', fee: delivery ? '₦1,500' : 'Free', feeColor: delivery ? '#222222' : '#1B6E3A', total: '₦' + fmt(total),
+code: s.code, onCode: (e) => this.setState({ code: e.target.value }), applyCode, codeMsg: s.codeMsg, hasCodeMsg: !!s.codeMsg, codeColor: s.codeOk ? '#1B6E3A' : '#B3261E', clearCode: () => this.setState({ applied: false, code: '', codeMsg: '' }),
+terms: s.terms, toggleTerms: () => this.setState({ terms: !this.state.terms }), termsErr,
+placeOrder, placing: s.placing, notPlacing: !s.placing, blocked,
+ctaBg: blocked ? '#D9D9D9' : '#C62828', ctaFg: blocked ? '#6B6B6B' : '#FFFFFF', ctaCursor: blocked ? 'not-allowed' : 'pointer',
+ctaText: s.placing ? 'Placing your order…' : 'Place order · ₦' + fmt(total),
+showToast: s.placed, closeToast: () => this.setState({ placed: false }),
+toastText: 'Order placed. Next, your payment is confirmed.'
+};
+}
+}
+
+</script>
+</body>
+</html>

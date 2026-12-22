@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mamtess design system</title>
+<meta name="claude:search" content="Design system for Mamtess, a digital shopping mall with click and collect and home delivery. Shows the real red and white colour tokens with measured contrast, Inter and Montserrat type scale, radii, shadows, components such as buttons, fields, tags, stock states and product cards, loading, empty and error states, motion, and accessibility rules, plus gaps to fix before build.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@600;700;800;900&display=swap">
+<style>
+/* Layout concept: a quiet reference sheet. Chrome follows the viewer's theme; every product swatch and component preview sits on a fixed white stage, because the Mamtess shop itself is red and white. */
+:root {
+  --bg: #FFFFFF; --surface: #F7F7F7; --fg: #222222; --muted: #555555; --line: #EAEAEA; --accent: #C62828; --accent-ink: #FFFFFF;
+  --good-bg: #E3F3E8; --good-fg: #1B6E3A; --warn-bg: #FFF1D6; --warn-fg: #6B3F00; --bad-bg: #FDECEA; --bad-fg: #A61F1F;
+  --font-primary: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-secondary: 'Montserrat', 'Inter', system-ui, sans-serif;
+  /* Mamtess product tokens, constant in both themes */
+  --p-red-brand: #E53935; --p-red-action: #C62828; --p-ink: #222222; --p-ink-2: #555555; --p-line: #EAEAEA; --p-line-strong: #CFCFCF;
+  --p-fill: #EFEFEF; --p-page: #F7F7F7; --p-white: #FFFFFF; --p-red-tint: #FDF3F2;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #141414; --surface: #1D1D1D; --fg: #F2F2F2; --muted: #B4B4B4; --line: #333333; --accent: #FF7A75; --accent-ink: #141414;
+  --good-bg: #17351F; --good-fg: #8FD5A6; --warn-bg: #3A2C0B; --warn-fg: #F3C877; --bad-bg: #3D1C1A; --bad-fg: #FFA8A3; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #141414; --surface: #1D1D1D; --fg: #F2F2F2; --muted: #B4B4B4; --line: #333333; --accent: #FF7A75; --accent-ink: #141414;
+  --good-bg: #17351F; --good-fg: #8FD5A6; --warn-bg: #3A2C0B; --warn-fg: #F3C877; --bad-bg: #3D1C1A; --bad-fg: #FFA8A3; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-primary); font-size: 15px; line-height: 1.6; padding-block: 0; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); font-variant-numeric: tabular-nums; }
+.wrap { max-width: 1040px; margin: 0 auto; }
+h1, h2, h3, h4 { font-family: var(--font-secondary); text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+h1 { font-weight: 800; font-size: clamp(30px, 5vw, 46px); line-height: 1.1; }
+h2 { font-weight: 700; font-size: 26px; line-height: 1.2; }
+h3 { font-weight: 700; font-size: 17px; }
+p { margin: 0; }
+a { color: var(--accent); }
+code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+header.top { padding-block: 40px 24px; display: grid; gap: 16px; }
+.logo { font-family: var(--font-secondary); font-weight: 800; letter-spacing: .02em; font-size: 15px; }
+.logo b { color: var(--accent); font-weight: 800; }
+.lead { font-weight: 300; font-size: 18px; color: var(--muted); max-width: 62ch; }
+nav.jump { position: sticky; top: env(safe-area-inset-top, 0px); background: var(--bg); border-block: 1px solid var(--line); display: flex; gap: 6px; overflow-x: auto; padding: 8px 0; z-index: 5; }
+nav.jump a { text-decoration: none; color: var(--muted); font-size: 13px; font-weight: 500; padding: 6px 12px; border-radius: 999px; white-space: nowrap; }
+nav.jump a:hover { background: var(--surface); color: var(--fg); }
+section { padding-block: 44px 8px; display: grid; gap: 20px; scroll-margin-top: 56px; }
+section > .intro { color: var(--muted); max-width: 68ch; }
+.label { font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; color: var(--muted); }
+.grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+.panel { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); padding: 16px; display: grid; gap: 10px; min-width: 0; }
+.stage { background: #FFFFFF; color: #222222; border: 1px solid #EAEAEA; border-radius: 14px; padding: 20px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; min-width: 0; }
+.stage.col { display: grid; align-items: start; }
+.sw { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: var(--bg); min-width: 0; }
+.sw i { display: block; height: 72px; border-bottom: 1px solid rgba(0,0,0,.08); }
+.sw div { padding: 10px 12px; display: grid; gap: 2px; }
+.sw b { font-size: 13.5px; font-weight: 600; }
+.sw span { font-size: 12.5px; color: var(--muted); }
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; min-width: 560px; }
+th { text-align: left; font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; background: var(--surface); }
+th, td { padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+tr:last-child td { border-bottom: 0; }
+.pill { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.pill.ok { background: var(--good-bg); color: var(--good-fg); }
+.pill.mid { background: var(--warn-bg); color: var(--warn-fg); }
+.pill.no { background: var(--bad-bg); color: var(--bad-fg); }
+.chip { display: inline-flex; width: 64px; height: 30px; align-items: center; justify-content: center; border-radius: 8px; font-weight: 700; font-size: 14px; border: 1px solid rgba(0,0,0,.1); }
+/* product components (values read from the screens) */
+.btn { font-family: var(--font-primary); font-size: 14px; font-weight: 600; border: 0; border-radius: 999px; padding: 14px 28px; min-height: 44px; cursor: pointer; transition: transform .15s ease, background .15s ease; }
+.btn.primary { background: #C62828; color: #FFFFFF; }
+.btn.primary:hover { background: #B02020; transform: translateY(-1px); }
+.btn.outline { background: #FFFFFF; color: #222222; border: 1px solid #CFCFCF; }
+.btn.outline:hover { border-color: #222222; }
+.btn.disabled { background: #E6E6E6; color: #6B6B6B; cursor: not-allowed; }
+.btn.small { padding: 10px 18px; font-size: 13px; }
+.btn.added { background: #1B6E3A; color: #FFFFFF; }
+.field { display: grid; gap: 6px; width: 240px; max-width: 100%; }
+.field label { font-size: 13px; font-weight: 600; }
+.field input { height: 52px; padding: 0 16px; border: 1px solid #CFCFCF; border-radius: 12px; font: 400 15px var(--font-primary); color: #222222; background: #FFFFFF; width: 100%; }
+.field input::placeholder { color: #6B6B6B; font-style: italic; }
+.field.err input { border-color: #B3261E; }
+.field small { font-size: 12.5px; color: #A61F1F; font-style: italic; }
+.tag { display: inline-flex; align-items: center; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+.tag.good { background: #E3F3E8; color: #1B6E3A; } .tag.warn { background: #FFF1D6; color: #6B3F00; } .tag.bad { background: #FDECEA; color: #A61F1F; } .tag.neutral { background: #EFEFEF; color: #444444; }
+.card { width: 200px; border: 1px solid #EAEAEA; border-radius: 16px; overflow: hidden; background: #FFFFFF; transition: transform .2s ease, box-shadow .2s ease; display: grid; }
+.card:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(34,34,34,.06); }
+.card .ph { aspect-ratio: 1; background: linear-gradient(135deg, #F7F7F7, #EFEFEF); display: grid; place-items: center; color: #6B6B6B; font-size: 12px; font-style: italic; position: relative; }
+.card .ph .tag { position: absolute; top: 10px; left: 10px; }
+.card.sold .ph { background: linear-gradient(135deg, #E6E6E6, #DADADA); color: #555555; }
+.card .bd { padding: 12px 14px 14px; display: grid; gap: 4px; }
+.card .store { font-size: 12px; color: #555555; } .card .nm { font-size: 14px; font-weight: 600; } .card .pr { font-family: var(--font-secondary); font-weight: 700; font-size: 16px; }
+.steps { display: flex; gap: 8px; align-items: center; font-size: 13px; flex-wrap: wrap; }
+.steps span { display: inline-flex; align-items: center; gap: 8px; color: #555555; }
+.steps b { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: #EFEFEF; font-size: 12.5px; color: #444444; }
+.steps .done b { background: #1B6E3A; color: #FFFFFF; } .steps .now b { background: #C62828; color: #FFFFFF; } .steps .now { color: #222222; font-weight: 600; }
+.skel { border-radius: 12px; background: linear-gradient(90deg, #EFEFEF 0%, #F8F8F8 50%, #EFEFEF 100%); background-size: 200% 100%; animation: shimmer 1.3s linear infinite; }
+.toast { background: #222222; color: #FFFFFF; border-radius: 14px; padding: 12px 18px; font-size: 14px; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+.strip { border: 1px dashed #BDBDBD; border-radius: 12px; padding: 8px 12px; font-size: 12.5px; color: #555555; background: #F8F8F8; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.strip b { color: #222222; } .strip i { font-style: normal; padding: 4px 10px; border-radius: 999px; background: #FFFFFF; border: 1px solid #CFCFCF; }
+.strip i.on { background: #222222; color: #FFFFFF; border-color: #222222; }
+.notice { background: #FDF3F2; color: #C62828; border-radius: 14px; padding: 12px 16px; font-size: 14px; font-weight: 500; }
+.empty { text-align: center; display: grid; gap: 8px; justify-items: center; padding: 8px 12px; }
+.empty .ic { width: 52px; height: 52px; border-radius: 50%; background: #EFEFEF; display: grid; place-items: center; color: #555555; font-size: 22px; }
+.radius { width: 86px; height: 64px; background: #EFEFEF; border: 1px solid #CFCFCF; display: grid; place-items: center; font-size: 12px; color: #444444; }
+.shadow { width: 150px; height: 80px; background: #FFFFFF; border-radius: 16px; display: grid; place-items: center; font-size: 12px; color: #555555; text-align: center; padding: 8px; }
+.type-row { display: grid; grid-template-columns: 150px 1fr; gap: 16px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.type-row:last-child { border-bottom: 0; }
+.type-row .meta { font-size: 12.5px; color: var(--muted); }
+.type-row .meta b { display: block; color: var(--fg); font-weight: 600; font-size: 13px; }
+pre { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; overflow-x: auto; font-size: 12.5px; line-height: 1.55; }
+button.copy { font: 600 13px var(--font-primary); border: 1px solid var(--line); background: var(--bg); color: var(--fg); border-radius: 999px; padding: 8px 16px; cursor: pointer; justify-self: start; }
+.gap { border-left: 3px solid var(--accent); padding: 4px 0 4px 14px; display: grid; gap: 2px; }
+.gap b { font-weight: 600; }
+.gap span { color: var(--muted); font-size: 14px; }
+footer { padding-block: 40px 48px; color: var(--muted); font-size: 13px; }
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes pop { 0% { transform: scale(.9); } 60% { transform: scale(1.06); } 100% { transform: scale(1); } }
+.demo-rise { animation: rise .6s ease both; }
+@media (max-width: 560px) { .type-row { grid-template-columns: 1fr; gap: 4px; } }
+@media (prefers-reduced-motion: reduce) { .skel, .demo-rise, .btn, .card { animation: none !important; transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="logo">MAM<b>TESS</b> <span style="font-weight:500;color:var(--muted)">· design system</span></div>
+    <h1>Mamtess design system</h1>
+    <p class="lead">The colours, type, components and states used across the 40 Mamtess screens, read from the screens themselves. Where the screens disagree with each other, this page says so.</p>
+  </header>
+  <nav class="jump" aria-label="Sections">
+    <a href="#colour">Colour</a><a href="#type">Type</a><a href="#shape">Shape and space</a><a href="#components">Components</a><a href="#states">States</a><a href="#motion">Motion</a><a href="#access">Accessibility</a><a href="#tokens">Tokens</a><a href="#gaps">Gaps to fix</a>
+  </nav>
+
+  <section id="colour">
+    <h2>Colour</h2>
+    <p class="intro">Red and white, with warm-neutral greys. The brand red #E53935 is for the logo and navigation underline. Buttons and red text use the darker #C62828, because white on #E53935 does not reach the 4.5:1 AA contrast.</p>
+    <div class="label">Brand</div>
+    <div class="grid">
+      <div class="sw"><i style="background:#E53935"></i><div><b>Brand red</b><span class="mono">#E53935</span><span>Logo "TESS", nav underline. Not for text or buttons.</span></div></div>
+      <div class="sw"><i style="background:#C62828"></i><div><b>Action red</b><span class="mono">#C62828</span><span>Buttons, links, key prices, active states.</span></div></div>
+      <div class="sw"><i style="background:#FDF3F2"></i><div><b>Red tint</b><span class="mono">#FDF3F2</span><span>Notice bands, highlighted rows. Text on it is #C62828.</span></div></div>
+    </div>
+    <div class="label">Neutrals</div>
+    <div class="grid">
+      <div class="sw"><i style="background:#222222"></i><div><b>Ink</b><span class="mono">#222222</span><span>Headings, body text, dark toasts.</span></div></div>
+      <div class="sw"><i style="background:#555555"></i><div><b>Ink 2</b><span class="mono">#555555</span><span>Secondary text, store names, captions.</span></div></div>
+      <div class="sw"><i style="background:#CFCFCF"></i><div><b>Line strong</b><span class="mono">#CFCFCF</span><span>Field and outline-button borders.</span></div></div>
+      <div class="sw"><i style="background:#EAEAEA"></i><div><b>Line</b><span class="mono">#EAEAEA</span><span>Card borders and dividers.</span></div></div>
+      <div class="sw"><i style="background:#EFEFEF"></i><div><b>Fill</b><span class="mono">#EFEFEF</span><span>Skeletons, neutral tags, icon circles.</span></div></div>
+      <div class="sw"><i style="background:#F7F7F7"></i><div><b>Page grey</b><span class="mono">#F7F7F7</span><span>Section bands and staff screens.</span></div></div>
+      <div class="sw"><i style="background:#FFFFFF"></i><div><b>White</b><span class="mono">#FFFFFF</span><span>Page and card surfaces.</span></div></div>
+    </div>
+    <div class="label">Status</div>
+    <div class="grid">
+      <div class="sw"><i style="background:#E3F3E8"></i><div><b>Success</b><span class="mono">#1B6E3A on #E3F3E8</span><span>Paid, verified, ready, done steps.</span></div></div>
+      <div class="sw"><i style="background:#FFF1D6"></i><div><b>Warning</b><span class="mono">#6B3F00 on #FFF1D6</span><span>Few left, packing, waiting.</span></div></div>
+      <div class="sw"><i style="background:#FDECEA"></i><div><b>Error</b><span class="mono">#A61F1F on #FDECEA</span><span>Failed, cancelled, field errors.</span></div></div>
+    </div>
+    <div class="label">Measured contrast</div>
+    <div class="tbl"><table><thead><tr><th>Sample</th><th>Text on background</th><th>Ratio</th><th>Result</th></tr></thead><tbody id="contrast"></tbody></table></div>
+    <p class="intro">Ratios are calculated on this page from the hex values. AA needs 4.5:1 for normal text and 3:1 for large text (24 px, or 19 px bold) and icons.</p>
+  </section>
+
+  <section id="type">
+    <h2>Type</h2>
+    <p class="intro">Inter is the primary face for reading and controls. Montserrat is the secondary face for headings, the logo, section labels and large figures. Both load from Google Fonts, so they need a network connection.</p>
+    <div class="panel" style="padding: 8px 20px">
+      <div class="type-row"><div class="meta"><b>Hero display</b>Montserrat 900 · 54 px</div><div style="font-family:var(--font-secondary);font-weight:900;font-size:clamp(32px,6vw,54px);line-height:1.05">Shop every store</div></div>
+      <div class="type-row"><div class="meta"><b>Page title (h1)</b>Montserrat 800 · 38 px</div><div style="font-family:var(--font-secondary);font-weight:800;font-size:clamp(26px,4vw,38px);line-height:1.1">Your cart</div></div>
+      <div class="type-row"><div class="meta"><b>Section (h2, h3)</b>Montserrat 700 · 24 and 20 px</div><div style="font-family:var(--font-secondary);font-weight:700;font-size:24px">Delivery address and slot</div></div>
+      <div class="type-row"><div class="meta"><b>Small heading (h4)</b>Montserrat 600 · 18 px</div><div style="font-family:var(--font-secondary);font-weight:600;font-size:18px">Collect at Mamtess</div></div>
+      <div class="type-row"><div class="meta"><b>Lead</b>Inter 300 · 17 to 18 px</div><div style="font-weight:300;font-size:18px">Collect from the pickup desk or get it delivered, in one order.</div></div>
+      <div class="type-row"><div class="meta"><b>Body</b>Inter 400 · 14 to 16 px</div><div style="font-size:15px">Items from different stores come together in one pickup or delivery.</div></div>
+      <div class="type-row"><div class="meta"><b>Control</b>Inter 600 · 13 to 14 px</div><div style="font-weight:600;font-size:14px">Add to cart · Continue to payment</div></div>
+      <div class="type-row"><div class="meta"><b>Caption and note</b>Inter 400 italic · 12 to 13 px</div><div style="font-style:italic;font-size:13px;color:var(--muted)">Demo content. Replace before launch.</div></div>
+      <div class="type-row"><div class="meta"><b>Label</b>Montserrat 700 · 12 px, uppercase</div><div style="font-family:var(--font-secondary);font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)">New this week</div></div>
+      <div class="type-row"><div class="meta"><b>Price and total</b>Montserrat 700 · 16 to 26 px</div><div style="font-family:var(--font-secondary);font-weight:700;font-size:26px">₦18,500</div></div>
+    </div>
+    <p class="intro">Digits use tabular figures, so prices and totals line up in columns. Weights in use: 300, 400, 500, 600, 700, 800 and 900; italic only for notes, hints and placeholders.</p>
+  </section>
+
+  <section id="shape">
+    <h2>Shape, elevation and space</h2>
+    <p class="intro">Controls and tags are pills. Cards are rounded 14 to 20 px. Shadows are used only for things that float above the page.</p>
+    <div class="label">Corner radius</div>
+    <div class="stage" style="gap:20px;align-items:flex-end">
+      <div style="display:grid;gap:6px;justify-items:center"><div class="radius" style="border-radius:999px;width:110px">pill</div><span style="font-size:12px">999 · buttons, chips, tags</span></div>
+      <div style="display:grid;gap:6px;justify-items:center"><div class="radius" style="border-radius:12px">12</div><span style="font-size:12px">12 · fields</span></div>
+      <div style="display:grid;gap:6px;justify-items:center"><div class="radius" style="border-radius:16px">16</div><span style="font-size:12px">14 to 16 · cards</span></div>
+      <div style="display:grid;gap:6px;justify-items:center"><div class="radius" style="border-radius:20px">20</div><span style="font-size:12px">18 to 20 · panels</span></div>
+      <div style="display:grid;gap:6px;justify-items:center"><div class="radius" style="border-radius:28px">28</div><span style="font-size:12px">24 to 28 · hero, banners</span></div>
+    </div>
+    <div class="label">Elevation</div>
+    <div class="stage" style="background:#F7F7F7;gap:24px">
+      <div class="shadow" style="box-shadow:0 12px 32px rgba(34,34,34,.06)">Card hover<br><span class="mono">0 12px 32px / .06</span></div>
+      <div class="shadow" style="box-shadow:0 -6px 16px rgba(34,34,34,.06);border-radius:16px 16px 0 0">Mobile bottom bar<br><span class="mono">0 -6px 16px / .06</span></div>
+      <div class="shadow" style="box-shadow:0 8px 24px rgba(0,0,0,.25);background:#222222;color:#FFFFFF">Toast and modal<br><span class="mono">0 8px 24px / .25</span></div>
+    </div>
+    <div class="label">Space and layout</div>
+    <div class="panel">
+      <p>An 8 px grid; common gaps are 8, 12, 16, 24 and 32 px. Desktop screens are designed at 1280 px wide and mobile at 390 px. Controls are 44 to 52 px tall: buttons 44 to 48, fields 52. Page gutters are at least 16 px on mobile.</p>
+    </div>
+  </section>
+
+  <section id="components">
+    <h2>Components</h2>
+    <p class="intro">Each preview uses the same values as the screens. Hover and click the buttons and the product card.</p>
+    <div class="label">Buttons</div>
+    <div class="stage">
+      <button class="btn primary" type="button">Continue to payment</button>
+      <button class="btn outline" type="button">Back to cart</button>
+      <button class="btn disabled" type="button" aria-disabled="true">Continue to payment</button>
+      <button class="btn primary small" type="button" id="addDemo">Add to cart</button>
+      <span style="font-size:12.5px;color:#555555;font-style:italic">Disabled buttons sit above a line saying what is missing.</span>
+    </div>
+    <div class="label">Fields</div>
+    <div class="stage" style="align-items:flex-start">
+      <div class="field"><label for="f1">Phone number</label><input id="f1" placeholder="0800 000 0000"></div>
+      <div class="field err"><label for="f2">Email</label><input id="f2" value="name@" aria-invalid="true"><small>Enter a valid email, like name@example.com.</small></div>
+    </div>
+    <div class="label">Tags and stock</div>
+    <div class="stage">
+      <span class="tag good">Paid</span><span class="tag warn">Only 3 left</span><span class="tag bad">Failed</span><span class="tag neutral">Sold out</span><span class="tag warn">Being packed</span><span class="tag good">Ready for pickup</span>
+    </div>
+    <div class="label">Product card, three stock states</div>
+    <div class="stage" style="align-items:flex-start">
+      <div class="card"><div class="ph">photo</div><div class="bd"><span class="store">Fresh Basket</span><span class="nm">Rice, 5kg</span><span class="pr">₦18,500</span><button class="btn primary small" type="button" style="margin-top:6px">Add to cart</button></div></div>
+      <div class="card"><div class="ph"><span class="tag warn">Only 3 left</span>photo</div><div class="bd"><span class="store">Fresh Basket</span><span class="nm">Cooking oil, 2L</span><span class="pr">₦7,800</span><button class="btn primary small" type="button" style="margin-top:6px">Add to cart</button></div></div>
+      <div class="card sold"><div class="ph"><span class="tag neutral" style="background:#FFFFFF">Sold out</span>photo</div><div class="bd"><span class="store">Fresh Basket</span><span class="nm">Tomato paste, 400g</span><span class="pr">₦1,200</span><button class="btn outline small" type="button" style="margin-top:6px">Notify me when back</button></div></div>
+    </div>
+    <div class="label">Checkout steps</div>
+    <div class="stage">
+      <div class="steps"><span class="done"><b>✓</b>Pickup or delivery</span><span>›</span><span class="now"><b>2</b>Payment</span><span>›</span><span><b>3</b>Review and place order</span></div>
+    </div>
+    <div class="label">Notice, toast and review strip</div>
+    <div class="stage col">
+      <div class="notice">Log in or create an account to check out. Your cart is saved.</div>
+      <div><span class="toast">Added to cart</span></div>
+      <div class="strip"><b>Page state</b> <i class="on">Normal</i><i>Loading</i><i>Error</i><i>Empty</i> <span>Review-only strip. It is not part of the product.</span></div>
+    </div>
+  </section>
+
+  <section id="states">
+    <h2>States</h2>
+    <p class="intro">Every screen has loading, empty and error states, and forms add field errors and disabled actions. Stock is always said in words, never by colour alone.</p>
+    <div class="grid">
+      <div class="panel"><h3>Loading</h3><div class="stage col" style="padding:14px"><div class="skel" style="height:90px"></div><div class="skel" style="height:14px;width:70%"></div><div class="skel" style="height:14px;width:45%"></div></div><span style="font-size:13px;color:var(--muted)">Grey shapes that match the real layout, with a slow shimmer.</span></div>
+      <div class="panel"><h3>Empty</h3><div class="stage" style="justify-content:center"><div class="empty"><div class="ic">○</div><b style="font-family:var(--font-secondary)">You have no orders yet</b><span style="font-size:13px;color:#555555">When you place an order it shows up here.</span><button class="btn primary small" type="button">Start shopping</button></div></div><span style="font-size:13px;color:var(--muted)">What is missing, and one clear next action.</span></div>
+      <div class="panel"><h3>Error</h3><div class="stage" style="justify-content:center"><div class="empty"><div class="ic" style="background:#FDECEA;color:#A61F1F">!</div><b style="font-family:var(--font-secondary)">We could not load this order</b><span style="font-size:13px;color:#555555">Your order is safe. Check your connection and try again.</span><button class="btn outline small" type="button">Try again</button></div></div><span style="font-size:13px;color:var(--muted)">Plain words, whether their data is safe, and a retry.</span></div>
+    </div>
+  </section>
+
+  <section id="motion">
+    <h2>Motion</h2>
+    <p class="intro">Motion is subtle and short. Everything stops for people who ask their device to reduce motion.</p>
+    <div class="tbl"><table><thead><tr><th>Name</th><th>Where</th><th>What it does</th></tr></thead><tbody>
+      <tr><td><b>rise</b></td><td>Hero, cards on scroll</td><td>Fades in while moving up 12 px</td></tr>
+      <tr><td><b>shimmer</b></td><td>Loading placeholders</td><td>A light band slides across grey shapes, about 1.3 s</td></tr>
+      <tr><td><b>pop</b></td><td>Cart count, confirmations</td><td>A quick scale up and back</td></tr>
+      <tr><td><b>toast</b></td><td>Added to cart, saved</td><td>Slides in, then leaves after a moment</td></tr>
+      <tr><td><b>hover lift</b></td><td>Cards, buttons (desktop)</td><td>Moves up 1 to 3 px and gains a soft shadow</td></tr>
+      <tr><td><b>parallax</b></td><td>Landing page only</td><td>Hero picture, shapes and sale banner drift as you scroll</td></tr>
+    </tbody></table></div>
+    <div class="stage"><div class="card demo-rise" style="width:220px"><div class="bd"><span class="nm">Rise on load</span><span class="store">Reload the page to see it.</span></div></div></div>
+  </section>
+
+  <section id="access">
+    <h2>Accessibility rules</h2>
+    <div class="grid">
+      <div class="panel"><h3>Contrast</h3><p>Text meets WCAG 2.2 AA. White on action red #C62828 is the button pairing. Brand red #E53935 is never used for text or buttons.</p></div>
+      <div class="panel"><h3>Targets</h3><p>Buttons and fields are 44 to 52 px tall. Small chips and text links should be raised to 44 px of tap area when built.</p></div>
+      <div class="panel"><h3>Not by colour alone</h3><p>Stock, order status and errors always carry words: "Only 3 left", "Sold out", "Overdue by 5 min".</p></div>
+      <div class="panel"><h3>Forms</h3><p>Errors show under the field after it is left, and the field is marked invalid. Disabled actions say what is missing.</p></div>
+      <div class="panel"><h3>Motion</h3><p>All animation and parallax switch off under reduced-motion settings.</p></div>
+    </div>
+  </section>
+
+  <section id="tokens">
+    <h2>Tokens to build from</h2>
+    <p class="intro">The screens repeat these values as inline styles. A real build should define them once. Names are suggestions.</p>
+    <pre id="tokenCode">:root {
+  /* brand */
+  --mt-red-brand: #E53935;   /* logo, nav underline only */
+  --mt-red-action: #C62828;  /* buttons, links, key text */
+  --mt-red-tint: #FDF3F2;
+  /* neutrals */
+  --mt-ink: #222222;
+  --mt-ink-2: #555555;
+  --mt-line-strong: #CFCFCF;
+  --mt-line: #EAEAEA;
+  --mt-fill: #EFEFEF;
+  --mt-page: #F7F7F7;
+  --mt-white: #FFFFFF;
+  /* status */
+  --mt-good: #1B6E3A;  --mt-good-bg: #E3F3E8;
+  --mt-warn: #6B3F00;  --mt-warn-bg: #FFF1D6;
+  --mt-bad: #A61F1F;   --mt-bad-bg: #FDECEA;
+  /* type */
+  --mt-font-primary: 'Inter', system-ui, sans-serif;
+  --mt-font-secondary: 'Montserrat', 'Inter', sans-serif;
+  /* shape */
+  --mt-radius-pill: 999px; --mt-radius-field: 12px; --mt-radius-card: 16px; --mt-radius-panel: 20px; --mt-radius-hero: 28px;
+  /* elevation */
+  --mt-shadow-card: 0 12px 32px rgba(34,34,34,.06);
+  --mt-shadow-bar: 0 -6px 16px rgba(34,34,34,.06);
+  --mt-shadow-float: 0 8px 24px rgba(0,0,0,.25);
+}</pre>
+    <button class="copy" type="button" id="copyTokens">Copy tokens</button>
+  </section>
+
+  <section id="gaps">
+    <h2>Gaps to fix before build</h2>
+    <p class="intro">Found while reading the screens for this page. None blocks the prototype, but each should be settled when the system is built.</p>
+    <div class="gap"><b>Six reds are in use</b><span>#E53935, #C62828, #B3261E, #A61F1F, #8F1C14 and #7A1712. Settle on the brand red, the action red, and one error red.</span></div>
+    <div class="gap"><b>Many greys</b><span>#444444, #555555, #666666, #6B6B6B and #8A8A8A all appear as text or icon colours. Consolidate to Ink 2 plus one disabled grey.</span></div>
+    <div class="gap"><b>Light grey text may fail AA</b><span>#8A8A8A on white is in the table above. Where it is used for placeholders or small text, darken it.</span></div>
+    <div class="gap"><b>No visible keyboard focus style</b><span>I found no focus-visible rule in the home screen. Add a 2 px ring in action red with a 2 px offset to every control.</span></div>
+    <div class="gap"><b>Tokens are repeated as inline styles</b><span>Every screen carries its own copy of the values. Define them once, as in the token block above.</span></div>
+    <div class="gap"><b>Fonts need a network</b><span>Inter and Montserrat load from Google Fonts. Self-host them for a production site if offline or privacy needs apply.</span></div>
+    <div class="gap"><b>No dark theme</b><span>The shop is designed in light only. This page's own chrome switches theme; the product tokens do not.</span></div>
+  </section>
+
+  <footer>Read from the Mamtess screens as built. Demo content only; see the developer handoff for what is still to be decided.</footer>
+</div>
+
+<script>
+(function () {
+  function lin(c) { c /= 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }
+  function lum(h) { var n = parseInt(h.slice(1), 16); return 0.2126 * lin(n >> 16 & 255) + 0.7152 * lin(n >> 8 & 255) + 0.0722 * lin(n & 255); }
+  function ratio(a, b) { var x = lum(a), y = lum(b), hi = Math.max(x, y), lo = Math.min(x, y); return (hi + 0.05) / (lo + 0.05); }
+  var rows = [
+    ['#222222', '#FFFFFF', 'Ink on white'], ['#555555', '#FFFFFF', 'Ink 2 on white'], ['#FFFFFF', '#C62828', 'White on action red (buttons)'],
+    ['#C62828', '#FFFFFF', 'Action red text on white'], ['#C62828', '#FDF3F2', 'Action red on red tint'], ['#FFFFFF', '#E53935', 'White on brand red'],
+    ['#E53935', '#FFFFFF', 'Brand red on white'], ['#1B6E3A', '#E3F3E8', 'Success tag'], ['#6B3F00', '#FFF1D6', 'Warning tag'],
+    ['#A61F1F', '#FDECEA', 'Error tag'], ['#444444', '#EFEFEF', 'Neutral tag'], ['#6B6B6B', '#E6E6E6', 'Disabled button text'], ['#8A8A8A', '#FFFFFF', 'Light grey on white']
+  ];
+  var tb = document.getElementById('contrast'), html = '';
+  rows.forEach(function (r) {
+    var q = ratio(r[0], r[1]), cls = q >= 4.5 ? 'ok' : q >= 3 ? 'mid' : 'no', txt = q >= 4.5 ? 'Passes AA' : q >= 3 ? 'Large text and icons only' : 'Fails';
+    html += '<tr><td><span class="chip" style="color:' + r[0] + ';background:' + r[1] + '">Aa</span></td><td>' + r[2] + '<br><span class="mono" style="color:var(--muted)">' + r[0] + ' on ' + r[1] + '</span></td><td><b>' + q.toFixed(2) + ':1</b></td><td><span class="pill ' + cls + '">' + txt + '</span></td></tr>';
+  });
+  tb.innerHTML = html;
+  var add = document.getElementById('addDemo');
+  add.addEventListener('click', function () {
+    add.textContent = '✓ Added'; add.classList.add('added');
+    setTimeout(function () { add.textContent = 'Add to cart'; add.classList.remove('added'); }, 1600);
+  });
+  var cp = document.getElementById('copyTokens'), code = document.getElementById('tokenCode');
+  cp.addEventListener('click', function () {
+    var done = function () { cp.textContent = '✓ Copied'; setTimeout(function () { cp.textContent = 'Copy tokens'; }, 1600); };
+    try { navigator.clipboard.writeText(code.textContent).then(done, sel); } catch (e) { sel(); }
+    function sel() { var r = document.createRange(); r.selectNodeContents(code); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); cp.textContent = 'Press copy now'; }
+  });
+})();
+</script>

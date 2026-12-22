@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Order history, mobile</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500&amp;family=Montserrat:wght@500;600;700;800;900&amp;display=swap">
+<style>
+:root{--font-primary:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;--font-secondary:'Montserrat','Inter',system-ui,sans-serif}
+body{font-family:var(--font-primary);font-weight:400;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3,h4{font-family:var(--font-secondary);font-optical-sizing:auto}
+h1{font-weight:800}h2{font-weight:700}h3{font-weight:700}h4{font-weight:600}
+em,i{font-style:italic}
+button,input,select,textarea{font-family:inherit}
+::placeholder{font-style:italic;font-weight:400}
+
+body{margin:0}
+a{color:#222222;text-decoration:none}a:hover{color:#C62828}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes toast{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.rise{animation:rise .4s ease-out both}
+.toast{animation:toast .3s ease-out both}
+button{cursor:pointer;transition:transform .15s ease,background-color .2s ease,color .2s ease,border-color .2s ease}
+button:active{transform:scale(.98)}
+button:disabled{cursor:not-allowed}
+.field{display:block;width:100%;height:52px;box-sizing:border-box;padding:0 16px;border:1px solid #8A8A8A;border-radius:12px;background:#FFFFFF;font:inherit;font-size:16px;color:#222222}
+.field:focus{outline:2px solid #222222;outline-offset:1px}
+.bad{border-color:#B3261E;border-width:2px}
+textarea.field{height:84px;padding:12px 16px;resize:vertical}
+.lbl{display:block;margin-bottom:6px;font-size:14px;font-weight:600}
+.err{margin:6px 0 0;font-size:13px;color:#B3261E}
+.link{min-height:44px;padding:0 8px;border:0;background:transparent;font:inherit;font-size:14px;font-weight:600;color:#222222;text-decoration:underline}
+.link:hover{color:#C62828}
+.chip{min-height:44px;padding:0 20px;border-radius:999px;font:inherit;font-size:14px;border:1px solid #CFCFCF}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@keyframes shimmer{0%{background-position:-300px 0}100%{background-position:300px 0}}
+.sk{background:linear-gradient(90deg,#EFEFEF 0%,#F8F8F8 50%,#EFEFEF 100%);background-size:600px 100%;border-radius:10px;animation:shimmer 1.4s linear infinite}
+@media (prefers-reduced-motion:reduce){.sk{animation:none}}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 2300px; display: flex; flex-direction: column; background: #FFFFFF; color: #222222; font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 14px; line-height: 1.5">
+<header style="padding: 8px 8px 8px 4px; display: flex; align-items: center; gap: 2px; border-bottom: 1px solid #EAEAEA">
+<a href="Main.dc.html" aria-label="Back to home" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></a>
+<h1 style="margin: 0; flex: 1; font-size: 19px; font-weight: 700">My orders</h1>
+<a href="CartMobile.dc.html" aria-label="Cart" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg></a></header>
+<div style="padding: 14px 16px 24px"><!--C--><div role="group" aria-label="Design preview: page state" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 12px 16px; padding: 8px 12px; border: 1px dashed #BDBDBD; border-radius: 12px; font-size: 12px; color: #555555"><span style="font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; font-family: 'Montserrat', 'Inter', sans-serif">Page state</span><sc-for list="{{ svBtns }}" as="b" hint-placeholder-count="3"><button type="button" onClick="{{ b.pick }}" aria-pressed="{{ b.on }}" style="min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid {{ b.border }}; background: {{ b.bg }}; color: {{ b.fg }}; font: inherit; font-size: 13px; font-weight: 600">{{ b.name }}</button></sc-for></div><sc-if value="{{ svOk }}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-direction: column; gap: 14px; margin-bottom: 18px">
+<form role="search" onSubmit="{{ noop }}" style="display: flex; align-items: center; gap: 10px; margin: 0; height: 48px; box-sizing: border-box; padding: 0 18px; border: 1px solid #8A8A8A; border-radius: 999px; "><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><label for="mq" style="position: absolute; width: 1px; height: 1px; overflow: hidden">Search your orders</label><input id="mq" type="search" placeholder="Search by order number or product" value="{{ q }}" onInput="{{ onQ }}" style="flex: 1; min-width: 0; height: 36px; border: 0; background: transparent; font: inherit; font-size: 16px"></form>
+<div role="group" aria-label="Filter orders" style="display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 0 16px;"><sc-for list="{{ chips }}" as="c" hint-placeholder-count="4"><button type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="flex: none; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid {{ c.border }}; background: {{ c.bg }}; color: {{ c.fg }}; font: inherit; font-weight: 600">{{ c.name }}</button></sc-for></div></div>
+<p style="margin: 0 0 14px; color: #555555" aria-live="polite"><strong style="color: #222222">{{ resultText }}</strong></p><div style="display: grid; gap: 14px"><sc-for list="{{ orders }}" as="o" hint-placeholder-count="4">
+<article class="rise" style="border: 1px solid #EAEAEA; border-radius: 20px; padding: 16px; background: #FFFFFF">
+<div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px"><div><strong style="display: block; font-size: 16px">{{ o.ref }}</strong><span style="font-size: 14px; color: #555555">Placed {{ o.date }} · {{ o.way }}</span></div><span style="flex: none; padding: 4px 12px; border-radius: 999px; background: {{ o.sBg }}; color: {{ o.sFg }}; font-size: 13px; font-weight: 700">{{ o.status }}</span></div>
+<div style="display: flex; align-items: center; gap: 12px; margin: 16px 0 12px"><div style="display: flex; gap: 8px; flex: 1; min-width: 0; overflow: hidden"><sc-for list="{{ o.thumbs }}" as="t" hint-placeholder-count="3"><img src="{{ t.img }}" alt="{{ t.alt }}" style="flex: none; display: block; width: 52px; height: 52px; border-radius: 12px; object-fit: cover; border: 1px solid #EAEAEA"></sc-for></div><div style="flex: none; text-align: right"><strong style="display: block; font-size: 18px">{{ o.total }}</strong><span style="font-size: 13px; color: #555555">{{ o.countText }}</span></div></div>
+<p style="margin: 0 0 14px; font-size: 14px; color: #444444">{{ o.note }}</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+<sc-if value="{{ o.isTrack }}" hint-placeholder-val="{{ false }}"><a href="{{ o.href }}" style="display: flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px; background: #C62828; color: #FFFFFF; font-weight: 600">{{ o.primaryLabel }}</a></sc-if>
+<sc-if value="{{ o.isBuy }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ o.buy }}" style="min-height: 48px; padding: 0 24px; border: 0; border-radius: 999px; background: {{ o.buyBg }}; color: #FFFFFF; font: inherit; font-weight: 600">{{ o.buyLabel }}</button></sc-if>
+<a href="OrderDetailMobile.dc.html" aria-label="{{ o.detailLabel }}" style="display: flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px; border: 2px solid #222222; font-weight: 600">View details</a>
+<sc-if value="{{ o.hasReturn }}" hint-placeholder-val="{{ false }}"><a href="ReturnsMobile.dc.html" style="display: flex; align-items: center; min-height: 48px; padding: 0 8px; font-weight: 600; text-decoration: underline">Return an item</a></sc-if></div>
+</article></sc-for><sc-if value="{{ none }}" hint-placeholder-val="{{ false }}"><div style="border: 1px dashed #CFCFCF; border-radius: 20px; padding: 40px 24px; text-align: center"><strong style="display: block; font-size: 18px">No orders match</strong><p style="margin: 6px 0 16px; color: #555555">Try a different order number or product name, or choose another filter.</p><button type="button" onClick="{{ clearAll }}" style="min-height: 48px; padding: 0 28px; border: 0; border-radius: 999px; background: #222222; color: #FFFFFF; font: inherit; font-weight: 600">Clear search and filters</button></div></sc-if></div></sc-if><sc-if value="{{ svLoading }}" hint-placeholder-val="{{ false }}"><div aria-busy="true" aria-label="Loading your orders" style="display: grid; gap: 14px"><div style="border: 1px solid #EAEAEA; border-radius: 20px; padding: 16px; display: grid; gap: 12px"><div style="display: flex; justify-content: space-between"><div class="sk" style="height: 18px; width: 40%"></div><div class="sk" style="height: 24px; width: 80px; border-radius: 999px"></div></div><div style="display: flex; gap: 8px"><div class="sk" style="width: 52px; height: 52px; border-radius: 12px"></div><div class="sk" style="width: 52px; height: 52px; border-radius: 12px"></div><div class="sk" style="width: 52px; height: 52px; border-radius: 12px"></div></div><div class="sk" style="height: 14px; width: 70%"></div><div class="sk" style="height: 48px; border-radius: 999px"></div></div><div style="border: 1px solid #EAEAEA; border-radius: 20px; padding: 16px; display: grid; gap: 12px"><div style="display: flex; justify-content: space-between"><div class="sk" style="height: 18px; width: 40%"></div><div class="sk" style="height: 24px; width: 80px; border-radius: 999px"></div></div><div style="display: flex; gap: 8px"><div class="sk" style="width: 52px; height: 52px; border-radius: 12px"></div><div class="sk" style="width: 52px; height: 52px; border-radius: 12px"></div><div class="sk" style="width: 52px; height: 52px; border-radius: 12px"></div></div><div class="sk" style="height: 14px; width: 70%"></div><div class="sk" style="height: 48px; border-radius: 999px"></div></div><div style="border: 1px solid #EAEAEA; border-radius: 20px; padding: 16px; display: grid; gap: 12px"><div style="display: flex; justify-content: space-between"><div class="sk" style="height: 18px; width: 40%"></div><div class="sk" style="height: 24px; width: 80px; border-radius: 999px"></div></div><div style="display: flex; gap: 8px"><div class="sk" style="width: 52px; height: 52px; border-radius: 12px"></div><div class="sk" style="width: 52px; height: 52px; border-radius: 12px"></div><div class="sk" style="width: 52px; height: 52px; border-radius: 12px"></div></div><div class="sk" style="height: 14px; width: 70%"></div><div class="sk" style="height: 48px; border-radius: 999px"></div></div></div></sc-if><sc-if value="{{ svError }}" hint-placeholder-val="{{ false }}"><div role="alert" style="margin: 12px 16px; border: 1px solid #EAEAEA; border-radius: 20px; padding: 36px 20px; text-align: center; background: #FDF3F2"><span style="display: inline-flex; width: 56px; height: 56px; border-radius: 50%; background: #FFFFFF; color: #B3261E; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 2.5 20h19z"/><path d="M12 10v4M12 17.5v.01"/></svg></span><h2 style="margin: 16px 0 6px; font-size: 20px; ">We could not load your orders</h2><p style="margin: 0 auto 20px; max-width: 420px; color: #555555">Check your connection and try again. Your orders are safe.</p><div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px"><button type="button" onClick="{{ svRetry }}" style="min-height: 48px; padding: 0 28px; border: 0; border-radius: 999px; background: #222222; color: #FFFFFF; font: inherit; font-weight: 600">Try again</button></div></div></sc-if><sc-if value="{{ svEmpty }}" hint-placeholder-val="{{ false }}"><div role="alert" style="margin: 12px 16px; border: 1px solid #EAEAEA; border-radius: 20px; padding: 36px 20px; text-align: center; background: #F7F7F7"><span style="display: inline-flex; width: 56px; height: 56px; border-radius: 50%; background: #FFFFFF; color: #555555; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg></span><h2 style="margin: 16px 0 6px; font-size: 20px; ">You have no orders yet</h2><p style="margin: 0 auto 20px; max-width: 420px; color: #555555">When you place an order it appears here, so you can track it and buy again.</p><div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px"><a href="Mobile.dc.html" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 28px; border-radius: 999px; background: #C62828; color: #FFFFFF; font-weight: 600">Start shopping</a></div></div></sc-if><!--/C--></div>
+<nav aria-label="Main" style="margin-top: auto; border-top: 1px solid #EAEAEA; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); font-size: 12px; font-weight: 600">
+<a href="Main.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 0 14px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"></path></svg>Home</a>
+<a href="CategoriesMobile.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 0 14px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"></path></svg>Categories</a>
+<a href="CartMobile.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 0 14px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2"></path></svg>Cart</a>
+<a href="Orders.dc.html" aria-current="page" style="color: #C62828; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 0 14px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg>Account</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":2300}}'>
+class Component extends DCLogic {
+state = { filter: 'all', q: '', added: {} };
+svVals() {
+const v = this.state.view || 'ok';
+const btns = [['ok','Normal'],['loading','Loading'],['error','Error'],['empty','Empty']].map((n) => { const on = v === n[0]; return { name: n[1], on, bg: on ? '#222222' : '#FFFFFF', fg: on ? '#FFFFFF' : '#222222', border: on ? '#222222' : '#CFCFCF', pick: () => this.setState({ view: n[0] }) }; });
+return { svBtns: btns, svOk: v === 'ok' || v === 'fail', svLoading: v === 'loading', svError: v === 'error', svEmpty: v === 'empty', svFail: v === 'fail',
+svRetry: () => { this.setState({ view: 'loading' }); setTimeout(() => this.setState({ view: 'ok' }), 1200); } };
+}
+renderVals() { return { ...this.renderVals0(), ...this.svVals() }; }
+renderVals0() {
+const s = this.state;
+const fmt = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+const I = {
+rice: ['Rice, 5kg', '/_blob/d08f49134d982dfdeef64e3b29cd19d5'], oil: ['Cooking oil, 2L', '/_blob/09afba83a494d6c0454f3cd8613b5383'], det: ['Laundry detergent, 2kg', '/_blob/bb1e43b9394770648e2980dc6fc25189'], dia: ['Diapers, pack of 48', '/_blob/65ac2c09b0a772f5f3a7a93a320b1b05'],
+milk: ['Fresh milk, 1L', '/_blob/4d82da97848552dc44e5e1933c73d2a1'], bread: ['Sliced bread, 600g', '/_blob/686aa51561aad6448ae93fa0a085ec35'], eggs: ['Eggs, tray of 30', '/_blob/0f4d5ba62c3cfcc8f33408894c1e083e'],
+head: ['Wireless headphones', '/_blob/076686986838b5a37833165981dfe917'], bank: ['Power bank, 20,000mAh', '/_blob/c6ed35a4d977243157315bfddea7c5df'], tom: ['Tomato paste, 400g', '/_blob/a252c2193c2d323b87c6dd9f35d77e44']
+};
+const ORDERS = [
+{ ref: 'MAM-DEMO-0001', date: '11 Dec 2026', group: 'progress', status: 'Being packed', way: 'Collect at Mamtess', items: ['rice', 'oil', 'det', 'dia'], count: 6, total: 75300, note: 'Ready in about 45 minutes. Pickup code MAM‑4729.', primary: 'Track order', href: 'OrderDetailMobile.dc.html' },
+{ ref: 'MAM-DEMO-0002', date: '2 Dec 2026', group: 'done', status: 'Delivered', way: 'Home delivery', items: ['milk', 'bread', 'eggs'], count: 3, total: 10100, note: 'Delivered on 2 Dec, 4:20 pm.', primary: 'Buy again' },
+{ ref: 'MAM-DEMO-0003', date: '20 Nov 2026', group: 'done', status: 'Collected', way: 'Collect at Mamtess', items: ['head', 'bank'], count: 2, total: 39000, note: 'Collected on 20 Nov, 1:10 pm.', primary: 'Buy again' },
+{ ref: 'MAM-DEMO-0004', date: '8 Nov 2026', group: 'cancelled', status: 'Cancelled', way: 'Home delivery', items: ['tom'], count: 1, total: 2400, note: 'You cancelled this order. ₦2,400 was refunded.', primary: 'Buy again' }
+];
+const TONE = { progress: ['#FFF1D6', '#6B3F00'], done: ['#E3F3E8', '#1B6E3A'], cancelled: ['#EFEFEF', '#444444'] };
+const q = s.q.trim().toLowerCase();
+const match = (o) => !q || o.ref.toLowerCase().includes(q) || o.items.some((k) => I[k][0].toLowerCase().includes(q));
+const inGroup = (o) => s.filter === 'all' || o.group === s.filter;
+const shown = ORDERS.filter((o) => match(o) && inGroup(o));
+const orders = shown.map((o) => {
+const added = !!s.added[o.ref];
+const isTrack = o.primary === 'Track order';
+return {
+ref: o.ref, date: o.date, status: o.status, sBg: TONE[o.group][0], sFg: TONE[o.group][1], way: o.way, note: o.note, countText: o.count + (o.count === 1 ? ' item' : ' items'), total: '₦' + fmt(o.total),
+thumbs: o.items.map((k) => ({ img: I[k][1], alt: I[k][0] })),
+isTrack, isBuy: !isTrack, href: o.href || '#', primaryLabel: o.primary,
+buyLabel: added ? '✓ Added to cart' : 'Buy again', buyBg: added ? '#222222' : '#C62828',
+buy: () => this.setState({ added: { ...this.state.added, [o.ref]: true } }),
+detailLabel: 'View details for order ' + o.ref, hasReturn: o.status === 'Collected' || o.status === 'Delivered'
+};
+});
+const count = (g) => ORDERS.filter((o) => g === 'all' || o.group === g).length;
+const chips = [['all', 'All'], ['progress', 'In progress'], ['done', 'Completed'], ['cancelled', 'Cancelled']].map((c) => { const on = s.filter === c[0]; return { name: c[1] + ' (' + count(c[0]) + ')', on, bg: on ? '#222222' : '#FFFFFF', fg: on ? '#FFFFFF' : '#222222', border: on ? '#222222' : '#CFCFCF', pick: () => this.setState({ filter: c[0] }) }; });
+return { noop: (e) => e.preventDefault(), orders, none: orders.length === 0, hasOrders: orders.length > 0, chips, q: s.q, onQ: (e) => this.setState({ q: e.target.value }), clearAll: () => this.setState({ q: '', filter: 'all' }), resultText: orders.length + (orders.length === 1 ? ' order' : ' orders') };
+}
+}
+
+</script>
+</body>
+</html>

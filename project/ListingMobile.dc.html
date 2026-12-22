@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Groceries, mobile</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500&amp;family=Montserrat:wght@500;600;700;800;900&amp;display=swap">
+<style>
+:root{--font-primary:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;--font-secondary:'Montserrat','Inter',system-ui,sans-serif}
+body{font-family:var(--font-primary);font-weight:400;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3,h4{font-family:var(--font-secondary);font-optical-sizing:auto}
+h1{font-weight:800}h2{font-weight:700}h3{font-weight:700}h4{font-weight:600}
+em,i{font-style:italic}
+button,input,select,textarea{font-family:inherit}
+::placeholder{font-style:italic;font-weight:400}
+
+body{margin:0}
+a{color:#222222;text-decoration:none}a:hover{color:#C62828}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
+@keyframes drop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.badge{animation:pop .35s ease-out}
+.panel{animation:drop .25s ease-out}
+.tap{transition:transform .15s ease}
+.tap:active{transform:scale(.96)}
+button{cursor:pointer}
+.heart{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;color:#222222}
+.opt{display:flex;align-items:center;gap:12px;min-height:44px}
+.opt input{width:20px;height:20px;accent-color:#C62828;margin:0}
+.scroller{scrollbar-width:none}
+.scroller::-webkit-scrollbar{display:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@keyframes shimmer{0%{background-position:-300px 0}100%{background-position:300px 0}}
+.sk{background:linear-gradient(90deg,#EFEFEF 0%,#F8F8F8 50%,#EFEFEF 100%);background-size:600px 100%;border-radius:10px;animation:shimmer 1.4s linear infinite}
+@media (prefers-reduced-motion:reduce){.sk{animation:none}}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 3300px; display: flex; flex-direction: column; background: #FFFFFF; color: #222222; font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 14px; line-height: 1.5">
+
+<header style="padding: 8px 8px 8px 4px; display: flex; align-items: center; gap: 2px; border-bottom: 1px solid #EAEAEA">
+<a href="Main.dc.html" aria-label="Back to home" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"></path></svg></a>
+<h1 style="margin: 0; flex: 1; font-size: 19px; font-weight: 700">Groceries</h1>
+<a href="#search" aria-label="Search" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></a>
+<a href="CartMobile.dc.html" aria-label="Cart" style="position: relative; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2"></path></svg><sc-if value="{{ hasItems }}" hint-placeholder-val="{{ false }}"><span class="badge" style="position: absolute; top: 4px; right: 2px; min-width: 18px; height: 18px; border-radius: 9px; background: #C62828; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{ count }}</span></sc-if></a>
+</header><div role="group" aria-label="Design preview: page state" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 12px 16px; padding: 8px 12px; border: 1px dashed #BDBDBD; border-radius: 12px; font-size: 12px; color: #555555"><span style="font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; font-family: 'Montserrat', 'Inter', sans-serif">Page state</span><sc-for list="{{ svBtns }}" as="b" hint-placeholder-count="3"><button type="button" onClick="{{ b.pick }}" aria-pressed="{{ b.on }}" style="min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid {{ b.border }}; background: {{ b.bg }}; color: {{ b.fg }}; font: inherit; font-size: 13px; font-weight: 600">{{ b.name }}</button></sc-for></div><sc-if value="{{ svOk }}" hint-placeholder-val="{{ true }}">
+
+<nav aria-label="Breadcrumb" style="padding: 10px 16px 0; font-size: 13px; color: #666666; display: flex; gap: 6px"><a href="Main.dc.html" style="text-decoration: underline; padding: 4px 0">Home</a><span aria-hidden="true">/</span><span aria-current="page" style="color: #222222; font-weight: 600; padding: 4px 0">Groceries</span></nav>
+
+<div role="group" aria-label="Subcategories" class="scroller" style="display: flex; gap: 8px; overflow-x: auto; padding: 10px 16px 14px">
+<sc-for list="{{ chips }}" as="chip" hint-placeholder-count="6">
+<button class="tap" type="button" onClick="{{ chip.pick }}" aria-pressed="{{ chip.on }}" style="flex: none; height: 44px; padding: 0 18px; border-radius: 999px; font: inherit; font-weight: 600; border: 1px solid {{ chip.border }}; background: {{ chip.bg }}; color: {{ chip.fg }}">{{ chip.name }}</button>
+</sc-for>
+</div>
+
+<div style="display: flex; align-items: center; gap: 10px; padding: 8px 16px; border-top: 1px solid #EAEAEA; border-bottom: 1px solid #EAEAEA">
+<button class="tap" type="button" onClick="{{ toggleFilter }}" aria-expanded="{{ filterOpen }}" style="height: 44px; padding: 0 18px; border: 1px solid #222222; border-radius: 999px; background: #FFFFFF; color: #222222; font: inherit; font-weight: 600; display: flex; align-items: center; gap: 8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"></path></svg>Filters</button>
+<label for="msort" style="position: absolute; width: 1px; height: 1px; overflow: hidden">Sort by</label>
+<select id="msort" style="flex: 1; min-width: 0; height: 44px; padding: 0 12px; border: 1px solid #8A8A8A; border-radius: 999px; background: #FFFFFF; font: inherit">
+<option>Recommended</option><option>Popularity</option><option>Price: low to high</option><option>Price: high to low</option><option>Newest</option><option>Highest rated</option>
+</select>
+</div>
+
+<sc-if value="{{ filterOpen }}" hint-placeholder-val="{{ false }}">
+<section class="panel" aria-label="Filters" style="padding: 8px 16px 20px; background: #F7F7F7; border-bottom: 1px solid #EAEAEA">
+<fieldset style="margin: 0; padding: 8px 0; border: 0"><legend style="padding: 0; font-weight: 700; float: left; width: 100%">Get it by</legend>
+<label class="opt" style="clear: both"><input type="checkbox">Click and collect</label>
+<label class="opt"><input type="checkbox">Home delivery</label></fieldset>
+<fieldset style="margin: 0; padding: 8px 0; border: 0; border-top: 1px solid #EAEAEA"><legend style="padding: 0; font-weight: 700; float: left; width: 100%">Availability</legend>
+<label class="opt" style="clear: both"><input type="checkbox" checked="{{ inStockOnly }}" onChange="{{ toggleStock }}">In stock only</label></fieldset>
+<fieldset style="margin: 0; padding: 8px 0; border: 0; border-top: 1px solid #EAEAEA"><legend style="padding: 0; font-weight: 700; float: left; width: 100%; margin-bottom: 6px">Price (₦)</legend>
+<div style="clear: both; display: flex; align-items: center; gap: 8px">
+<label for="mmin" style="position: absolute; width: 1px; height: 1px; overflow: hidden">Minimum price</label>
+<input id="mmin" type="number" placeholder="Min" style="width: 100%; min-width: 0; height: 44px; box-sizing: border-box; padding: 0 12px; border: 1px solid #8A8A8A; border-radius: 8px; font: inherit; font-size: 16px">
+<span aria-hidden="true">–</span>
+<label for="mmax" style="position: absolute; width: 1px; height: 1px; overflow: hidden">Maximum price</label>
+<input id="mmax" type="number" placeholder="Max" style="width: 100%; min-width: 0; height: 44px; box-sizing: border-box; padding: 0 12px; border: 1px solid #8A8A8A; border-radius: 8px; font: inherit; font-size: 16px">
+</div></fieldset>
+<div style="display: flex; gap: 10px; margin-top: 8px">
+<button class="tap" type="button" onClick="{{ clearAll }}" style="flex: 1; height: 48px; border: 1px solid #222222; border-radius: 999px; background: #FFFFFF; color: #222222; font: inherit; font-weight: 600">Clear all</button>
+<button class="tap" type="button" onClick="{{ toggleFilter }}" style="flex: 1; height: 48px; border: 0; border-radius: 999px; background: #C62828; color: #FFFFFF; font: inherit; font-weight: 600">Show {{ resultCount }} products</button>
+</div>
+</section>
+</sc-if>
+
+<p style="margin: 0; padding: 14px 16px 8px; color: #555555" aria-live="polite"><strong style="color: #222222">{{ resultCount }}</strong> products</p>
+
+<sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}">
+<div style="margin: 8px 16px; border: 1px dashed #CFCFCF; border-radius: 16px; padding: 32px 20px; text-align: center">
+<strong style="display: block; font-size: 16px">Nothing matches these filters</strong>
+<p style="margin: 6px 0 16px; color: #555555">Try removing a filter or choosing another subcategory.</p>
+<button class="tap" type="button" onClick="{{ clearAll }}" style="height: 44px; padding: 0 24px; border: 0; border-radius: 999px; background: #C62828; color: #FFFFFF; font: inherit; font-weight: 600">Clear all filters</button>
+</div>
+</sc-if>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; padding: 4px 16px 0">
+<sc-for list="{{ products }}" as="p" hint-placeholder-count="12">
+<article style="display: flex; flex-direction: column; gap: 4px">
+<div style="position: relative">
+<img src="{{ p.img }}" alt="{{ p.alt }}" style="display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 12px; opacity: {{ p.imgOpacity }}; filter: {{ p.imgFilter }}">
+<sc-if value="{{ p.showBadge }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; left: 8px; bottom: 8px; background: {{ p.badgeBg }}; color: {{ p.badgeFg }}; font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 999px">{{ p.badge }}</span></sc-if>
+<button class="heart" type="button" onClick="{{ p.toggleSave }}" aria-label="{{ p.saveLabel }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="{{ p.heartFill }}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"></path></svg></button>
+</div>
+<span style="margin-top: 4px; font-size: 12px; font-weight: 700; text-transform: uppercase; font-family: 'Montserrat', 'Inter', sans-serif">{{ p.store }}</span>
+<a href="ProductDetailMobile.dc.html" style="color: #555555">{{ p.name }}</a>
+<strong>₦{{ p.price }}</strong>
+<button class="tap" type="button" onClick="{{ p.add }}" aria-label="{{ p.addLabel }}" style="margin-top: 4px; height: 44px; border: 1px solid #222222; border-radius: 999px; background: {{ p.btnBg }}; color: {{ p.btnFg }}; font: inherit; font-weight: 600">{{ p.label }}</button>
+</article>
+</sc-for>
+</div>
+
+<div style="display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 36px 16px 32px">
+<p style="margin: 0; color: #555555">Showing <strong style="color: #222222">{{ resultCount }}</strong> of 124</p>
+<span style="width: 180px; height: 4px; border-radius: 2px; background: #EAEAEA; overflow: hidden"><span style="display: block; width: 30%; height: 100%; background: #222222"></span></span>
+<button class="tap" type="button" style="align-self: stretch; height: 48px; border: 1px solid #222222; border-radius: 999px; background: #FFFFFF; color: #222222; font: inherit; font-weight: 600">Load more</button>
+</div>
+
+</sc-if><sc-if value="{{ svLoading }}" hint-placeholder-val="{{ false }}"><div role="status" aria-busy="true" aria-label="Loading" style="position: relative; padding: 8px 0 24px"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden">Loading</span><div style="padding: 0 16px"><div class="sk" style="width: 160px; height: 24px; margin-bottom: 16px"></div><div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px 12px"><div><div class="sk" style="aspect-ratio: 1 / 1; border-radius: 14px"></div><div class="sk" style="height: 12px; width: 40%; margin-top: 12px"></div><div class="sk" style="height: 14px; margin-top: 8px"></div><div class="sk" style="height: 44px; border-radius: 999px; margin-top: 12px"></div></div><div><div class="sk" style="aspect-ratio: 1 / 1; border-radius: 14px"></div><div class="sk" style="height: 12px; width: 40%; margin-top: 12px"></div><div class="sk" style="height: 14px; margin-top: 8px"></div><div class="sk" style="height: 44px; border-radius: 999px; margin-top: 12px"></div></div><div><div class="sk" style="aspect-ratio: 1 / 1; border-radius: 14px"></div><div class="sk" style="height: 12px; width: 40%; margin-top: 12px"></div><div class="sk" style="height: 14px; margin-top: 8px"></div><div class="sk" style="height: 44px; border-radius: 999px; margin-top: 12px"></div></div><div><div class="sk" style="aspect-ratio: 1 / 1; border-radius: 14px"></div><div class="sk" style="height: 12px; width: 40%; margin-top: 12px"></div><div class="sk" style="height: 14px; margin-top: 8px"></div><div class="sk" style="height: 44px; border-radius: 999px; margin-top: 12px"></div></div><div><div class="sk" style="aspect-ratio: 1 / 1; border-radius: 14px"></div><div class="sk" style="height: 12px; width: 40%; margin-top: 12px"></div><div class="sk" style="height: 14px; margin-top: 8px"></div><div class="sk" style="height: 44px; border-radius: 999px; margin-top: 12px"></div></div><div><div class="sk" style="aspect-ratio: 1 / 1; border-radius: 14px"></div><div class="sk" style="height: 12px; width: 40%; margin-top: 12px"></div><div class="sk" style="height: 14px; margin-top: 8px"></div><div class="sk" style="height: 44px; border-radius: 999px; margin-top: 12px"></div></div></div></div></div></sc-if><sc-if value="{{ svError }}" hint-placeholder-val="{{ false }}"><div role="alert" style="margin: 12px 16px; border: 1px solid #EAEAEA; border-radius: 20px; padding: 36px 20px; text-align: center; background: #FDF3F2"><span style="display: inline-flex; width: 56px; height: 56px; border-radius: 50%; background: #FFFFFF; color: #B3261E; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 2.5 20h19z"/><path d="M12 10v4M12 17.5v.01"/></svg></span><h2 style="margin: 16px 0 6px; font-size: 20px; ">We could not load Groceries</h2><p style="margin: 0 auto 20px; max-width: 420px; color: #555555">Check your connection and try again. Your cart is safe.</p><div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px"><button type="button" onClick="{{ svRetry }}" style="min-height: 48px; padding: 0 28px; border: 0; border-radius: 999px; background: #222222; color: #FFFFFF; font: inherit; font-weight: 600">Try again</button></div></div></sc-if><nav aria-label="Main" style="margin-top: auto; border-top: 1px solid #EAEAEA; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); font-size: 12px; font-weight: 600">
+<a href="Main.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 0 14px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"></path></svg>Home</a>
+<a href="CategoriesMobile.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 0 14px; color: #C62828"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"></path></svg>Categories</a>
+<a href="CartMobile.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 0 14px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2"></path></svg>Cart</a>
+<a href="AuthMobile.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 0 14px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg>Account</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":3300}}'>
+class Component extends DCLogic {
+state = { added: {}, saved: {}, notify: {}, sub: 'All', inStockOnly: false, filterOpen: false };
+svVals() {
+const v = this.state.view || 'ok';
+const btns = [['ok','Normal'],['loading','Loading'],['error','Error']].map((n) => { const on = v === n[0]; return { name: n[1], on, bg: on ? '#222222' : '#FFFFFF', fg: on ? '#FFFFFF' : '#222222', border: on ? '#222222' : '#CFCFCF', pick: () => this.setState({ view: n[0] }) }; });
+return { svBtns: btns, svOk: v === 'ok' || v === 'fail', svLoading: v === 'loading', svError: v === 'error', svEmpty: v === 'empty', svFail: v === 'fail',
+svRetry: () => { this.setState({ view: 'loading' }); setTimeout(() => this.setState({ view: 'ok' }), 1200); } };
+}
+renderVals() { return { ...this.renderVals0(), ...this.svVals() }; }
+renderVals0() {
+const PRICE = { rice: '18,500', milk: '2,300', bread: '1,800', oil: '7,800', eggs: '4,500', apples: '3,200', tomato: '900', cereal: '4,200', juice: '2,600', pasta: '1,500', biscuits: '1,200', tea: '2,400', detergent: '5,500', spray: '2,800', tissue: '2,000', lotion: '4,800', shampoo: '3,900', toothpaste: '1,600', paste: '1,600', facecream: '6,500', cream: '6,500', diapers: '12,500', bottle: '3,500', phone: '185,000', headphones: '24,000', powerbank: '15,000', bank: '15,000' };
+const STORE = { rice: 'Fresh Basket', milk: 'Fresh Basket', bread: 'The Daily Bakery', oil: 'Fresh Basket', eggs: 'Fresh Basket', apples: 'Green Market', tomato: 'Fresh Basket', cereal: 'Fresh Basket', juice: 'Fresh Basket', pasta: 'Fresh Basket', biscuits: 'Fresh Basket', tea: 'Fresh Basket', detergent: 'HomeCare Plus', spray: 'HomeCare Plus', tissue: 'HomeCare Plus', lotion: 'Glow Corner', shampoo: 'Glow Corner', toothpaste: 'Glow Corner', paste: 'Glow Corner', facecream: 'Glow Corner', cream: 'Glow Corner', diapers: 'Little Steps', bottle: 'Little Steps', phone: 'Tech Haven', headphones: 'Tech Haven', powerbank: 'Tech Haven', bank: 'Tech Haven' };
+const { added, saved, notify, sub, inStockOnly, filterOpen } = this.state;
+const all = [
+{ id: 'rice', s: 'Packaged foods', name: 'Rice, 5kg', img: '/_blob/d08f49134d982dfdeef64e3b29cd19d5', alt: 'Bag of rice' },
+{ id: 'milk', s: 'Dairy and eggs', name: 'Fresh milk, 1L', img: '/_blob/4d82da97848552dc44e5e1933c73d2a1', alt: 'Carton of milk' },
+{ id: 'bread', s: 'Bakery', name: 'Sliced bread, 600g', img: '/_blob/686aa51561aad6448ae93fa0a085ec35', alt: 'Loaf of bread' },
+{ id: 'oil', s: 'Packaged foods', name: 'Cooking oil, 2L', img: '/_blob/09afba83a494d6c0454f3cd8613b5383', alt: 'Bottle of cooking oil' },
+{ id: 'eggs', s: 'Dairy and eggs', name: 'Eggs, tray of 30', img: '/_blob/0f4d5ba62c3cfcc8f33408894c1e083e', alt: 'Tray of eggs' },
+{ id: 'apples', s: 'Fruit and veg', name: 'Apples, 1kg', img: '/_blob/c2e0f4acb1a5d023ef6a66f92798447f', alt: 'Bag of apples' },
+{ id: 'tomato', s: 'Packaged foods', name: 'Tomato paste, 400g', img: '/_blob/a252c2193c2d323b87c6dd9f35d77e44', alt: 'Tin of tomato paste' },
+{ id: 'cereal', s: 'Packaged foods', name: 'Breakfast cereal, 500g', img: '/_blob/e288795cd978a5768a48501fda703429', alt: 'Box of breakfast cereal' },
+{ id: 'juice', s: 'Snacks and drinks', name: 'Orange juice, 1L', img: '/_blob/846315bed4830fbbd7335c2e2afa56d8', alt: 'Carton of orange juice' },
+{ id: 'pasta', s: 'Packaged foods', name: 'Spaghetti, 500g', img: '/_blob/22008adcdd32f983fa539055c3c58b8c', alt: 'Pack of spaghetti' },
+{ id: 'biscuits', s: 'Snacks and drinks', name: 'Biscuits, 200g', img: '/_blob/4a8cd19720e2c64e7bd53fba25084698', alt: 'Pack of biscuits' },
+{ id: 'tea', s: 'Snacks and drinks', name: 'Tea bags, 50 bags', img: '/_blob/54f35b94e8c9960f815141e52b8b9b38', alt: 'Box of tea bags' }
+];
+const stock = { tomato: 0, milk: 2, eggs: 4 };
+const stockInfo = (id) => {
+const n = stock[id];
+if (n === 0) return { out: true, low: false, text: 'Sold out', bg: '#222222', fg: '#FFFFFF' };
+if (n !== undefined && n <= 5) return { out: false, low: true, text: 'Only ' + n + ' left', bg: '#FFF1D6', fg: '#6B3F00' };
+return { out: false, low: false, text: '', bg: '#FFFFFF', fg: '#222222' };
+};
+let shown = sub === 'All' ? all : all.filter((x) => x.s === sub);
+if (inStockOnly) shown = shown.filter((x) => stock[x.id] !== 0);
+const products = shown.map((x) => {
+const si = stockInfo(x.id);
+const isAdded = !!added[x.id];
+const told = !!notify[x.id];
+const isSaved = !!saved[x.id];
+const dark = si.out ? told : isAdded;
+return {
+name: x.name, price: PRICE[x.id], store: STORE[x.id], img: x.img, alt: x.alt,
+label: si.out ? (told ? '✓ We will notify you' : 'Notify me') : (isAdded ? '✓ Added' : '+ Add to cart'),
+btnBg: dark ? '#222222' : '#FFFFFF', btnFg: dark ? '#FFFFFF' : '#222222',
+addLabel: si.out ? 'Notify me when ' + x.alt.toLowerCase() + ' is back' : 'Add ' + x.alt.toLowerCase() + ' to cart',
+add: si.out ? () => this.setState({ notify: { ...this.state.notify, [x.id]: true } }) : () => this.setState({ added: { ...this.state.added, [x.id]: true } }),
+showBadge: si.out || si.low, badge: si.text, badgeBg: si.bg, badgeFg: si.fg,
+imgOpacity: si.out ? '0.5' : '1', imgFilter: si.out ? 'grayscale(1)' : 'none',
+heartFill: isSaved ? '#C62828' : 'none',
+saveLabel: (isSaved ? 'Remove from saved: ' : 'Save for later: ') + x.alt,
+toggleSave: () => this.setState({ saved: { ...this.state.saved, [x.id]: !this.state.saved[x.id] } })
+};
+});
+const names = ['All', 'Packaged foods', 'Dairy and eggs', 'Bakery', 'Fruit and veg', 'Snacks and drinks'];
+const chips = names.map((n) => {
+const on = n === sub;
+return { name: n, on, bg: on ? '#222222' : '#FFFFFF', fg: on ? '#FFFFFF' : '#222222', border: on ? '#222222' : '#CFCFCF', pick: () => this.setState({ sub: n }) };
+});
+const count = Object.keys(added).length;
+return {
+products, chips, count, hasItems: count > 0,
+resultCount: products.length, isEmpty: products.length === 0, inStockOnly, filterOpen,
+toggleFilter: () => this.setState({ filterOpen: !this.state.filterOpen }),
+toggleStock: () => this.setState({ inStockOnly: !this.state.inStockOnly }),
+clearAll: () => this.setState({ sub: 'All', inStockOnly: false })
+};
+}
+}
+</script>
+</body>
+</html>

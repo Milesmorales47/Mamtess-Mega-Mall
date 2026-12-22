@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Product details, mobile</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500&amp;family=Montserrat:wght@500;600;700;800;900&amp;display=swap">
+<style>
+:root{--font-primary:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;--font-secondary:'Montserrat','Inter',system-ui,sans-serif}
+body{font-family:var(--font-primary);font-weight:400;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3,h4{font-family:var(--font-secondary);font-optical-sizing:auto}
+h1{font-weight:800}h2{font-weight:700}h3{font-weight:700}h4{font-weight:600}
+em,i{font-style:italic}
+button,input,select,textarea{font-family:inherit}
+::placeholder{font-style:italic;font-weight:400}
+
+body{margin:0}
+a{color:#222222;text-decoration:none}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
+.rise{animation:rise .4s ease-out both}
+.badge{animation:pop .35s ease-out}
+button{cursor:pointer;transition:transform .15s ease,background-color .2s ease,color .2s ease,border-color .2s ease}
+button:active{transform:scale(.97)}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:1px solid #CFCFCF;border-radius:999px;background:#FFFFFF;color:#222222;font:inherit;font-size:14px;flex:none}
+.hscroll{display:flex;gap:10px;overflow-x:auto;padding:0 16px;scrollbar-width:none}
+.hscroll::-webkit-scrollbar{display:none}
+.acc{width:100%;min-height:56px;display:flex;align-items:center;justify-content:space-between;border:0;border-top:1px solid #EAEAEA;background:transparent;font:inherit;font-size:16px;font-weight:600;color:#222222;text-align:left;padding:0}
+.chev{transition:transform .25s ease}
+.step{width:44px;height:44px;border:0;background:transparent;font:inherit;font-size:20px;color:#222222}
+.step:disabled{color:#B5B5B5}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@keyframes shimmer{0%{background-position:-300px 0}100%{background-position:300px 0}}
+.sk{background:linear-gradient(90deg,#EFEFEF 0%,#F8F8F8 50%,#EFEFEF 100%);background-size:600px 100%;border-radius:10px;animation:shimmer 1.4s linear infinite}
+@media (prefers-reduced-motion:reduce){.sk{animation:none}}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 2300px; position: relative; background: #FFFFFF; color: #222222; font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 14px; line-height: 1.5">
+
+<header style="padding: 8px 8px 8px 4px; display: flex; align-items: center; gap: 2px; border-bottom: 1px solid #EAEAEA">
+<a href="ListingMobile.dc.html" aria-label="Back to Groceries" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"></path></svg></a>
+<span style="flex: 1; font-size: 14px; color: #666666; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Groceries / Packaged foods</span>
+<a href="SearchMobile.dc.html" aria-label="Search" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></a>
+<a href="CartMobile.dc.html" aria-label="Cart" style="position: relative; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2"></path></svg><sc-if value="{{ hasItems }}" hint-placeholder-val="{{ false }}"><span class="badge" style="position: absolute; top: 4px; right: 2px; min-width: 18px; height: 18px; padding: 0 5px; box-sizing: border-box; border-radius: 9px; background: #C62828; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{ cartCount }}</span></sc-if></a>
+</header>
+
+<div style="margin: 10px 16px 0; padding: 6px 10px; border: 1px dashed #BDBDBD; border-radius: 12px; background: #FAFAFA; font-size: 12px; color: #555555">
+<strong style="color: #222222">Design preview</strong> Stock state:
+<div style="display: flex; gap: 6px; margin-top: 4px">
+<button type="button" onClick="{{ setIn }}" aria-pressed="{{ inOn }}" style="min-height: 44px; padding: 0 12px; border: 1px solid #CFCFCF; border-radius: 999px; font: inherit; font-size: 13px; background: {{ inBg }}; color: {{ inFg }}">In stock</button>
+<button type="button" onClick="{{ setLow }}" aria-pressed="{{ lowOn }}" style="min-height: 44px; padding: 0 12px; border: 1px solid #CFCFCF; border-radius: 999px; font: inherit; font-size: 13px; background: {{ lowBg }}; color: {{ lowFg }}">Few left</button>
+<button type="button" onClick="{{ setOut }}" aria-pressed="{{ outOn }}" style="min-height: 44px; padding: 0 12px; border: 1px solid #CFCFCF; border-radius: 999px; font: inherit; font-size: 13px; background: {{ outBg }}; color: {{ outFg }}">Sold out</button>
+</div>
+</div>
+
+<div role="group" aria-label="Design preview: page state" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 12px 16px; padding: 8px 12px; border: 1px dashed #BDBDBD; border-radius: 12px; font-size: 12px; color: #555555"><span style="font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; font-family: 'Montserrat', 'Inter', sans-serif">Page state</span><sc-for list="{{ svBtns }}" as="b" hint-placeholder-count="3"><button type="button" onClick="{{ b.pick }}" aria-pressed="{{ b.on }}" style="min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid {{ b.border }}; background: {{ b.bg }}; color: {{ b.fg }}; font: inherit; font-size: 13px; font-weight: 600">{{ b.name }}</button></sc-for></div><sc-if value="{{ svOk }}" hint-placeholder-val="{{ true }}"><div class="rise" style="padding-top: 12px">
+<div style="position: relative; margin: 0 16px; overflow: hidden; border-radius: 20px; background: #F6F1EC">
+<img src="{{ img }}" alt="Bottle of cooking oil" style="display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; transform: scale({{ main.scale }}); transform-origin: {{ main.origin }}; transition: transform .5s ease; opacity: {{ imgOpacity }}; filter: {{ imgFilter }}">
+<sc-if value="{{ showBadge }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; left: 12px; bottom: 12px; background: {{ badgeBg }}; color: {{ badgeFg }}; font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px">{{ badgeText }}</span></sc-if>
+<button type="button" onClick="{{ toggleSave }}" aria-label="{{ saveLabel }}" aria-pressed="{{ isSaved }}" style="position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255,255,255,.92); color: #222222; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="{{ heartFill }}" stroke="{{ heartStroke }}" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"></path></svg></button>
+</div>
+<div class="hscroll" style="padding-top: 12px">
+<sc-for list="{{ thumbs }}" as="t" hint-placeholder-count="4">
+<button type="button" onClick="{{ t.pick }}" aria-label="{{ t.label }}" aria-current="{{ t.on }}" style="flex: none; width: 64px; height: 64px; padding: 0; border: 2px solid {{ t.border }}; border-radius: 12px; overflow: hidden; background: #F7F7F7"><img src="{{ img }}" alt="" style="width: 100%; height: 100%; object-fit: cover; transform: scale({{ t.scale }}); transform-origin: {{ t.origin }}; opacity: {{ imgOpacity }}; filter: {{ imgFilter }}"></button>
+</sc-for>
+</div>
+<p style="margin: 6px 16px 0; font-size: 12px; color: #666666; font-style: italic">Demo illustrations</p>
+
+<section aria-label="Product information" style="padding: 16px 16px 0">
+<a href="#store" style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; font-family: 'Montserrat', 'Inter', sans-serif">Fresh Basket</a>
+<h1 style="margin: 4px 0 2px; font-size: 26px; line-height: 1.15; letter-spacing: -0.02em; font-weight: 700">Cooking oil, {{ sizeName }}</h1>
+<p style="margin: 0; color: #666666">Pure Drop · SKU {{ sku }}</p>
+<div style="display: flex; align-items: baseline; gap: 10px; margin: 14px 0 2px"><strong style="font-size: 26px; font-family: 'Montserrat', 'Inter', sans-serif">₦{{ price }}</strong><span style="color: #666666">{{ unitPrice }}</span></div>
+<p style="margin: 0 0 16px; font-size: 12px; color: #666666; font-style: italic">Price includes VAT where it applies. Delivery fee is shown at checkout.</p>
+
+<div role="status" style="display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 12px; background: {{ stockBg }}; color: {{ stockFg }}; font-weight: 600; margin-bottom: 20px">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="{{ stockIcon }}"></path></svg>{{ stockText }}
+</div>
+
+<fieldset style="border: 0; padding: 0; margin: 0 0 20px">
+<legend style="padding: 0; margin-bottom: 8px; font-weight: 600">Size: <span style="font-weight: 400; color: #555555">{{ sizeName }}</span></legend>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ sizes }}" as="s" hint-placeholder-count="3"><button type="button" class="pill" onClick="{{ s.pick }}" aria-pressed="{{ s.on }}" style="background: {{ s.bg }}; color: {{ s.fg }}; border-color: {{ s.border }}">{{ s.name }}</button></sc-for>
+</div>
+</fieldset>
+
+<fieldset style="border: 0; padding: 0; margin: 0 0 20px">
+<legend style="padding: 0; margin-bottom: 8px; font-weight: 600">How do you want it?</legend>
+<div style="display: grid; gap: 10px">
+<sc-for list="{{ ways }}" as="w" hint-placeholder-count="2">
+<button type="button" onClick="{{ w.pick }}" aria-pressed="{{ w.on }}" style="display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; box-sizing: border-box; padding: 10px 14px; border: 2px solid {{ w.border }}; border-radius: 14px; background: {{ w.bg }}; font: inherit; color: #222222; text-align: left">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="{{ w.icon }}"></path></svg>
+<span style="flex: 1; min-width: 0"><strong style="display: block">{{ w.title }}</strong><span style="font-size: 12px; color: #555555">{{ w.note }}</span></span>
+<span aria-hidden="true" style="flex: none; width: 22px; height: 22px; border-radius: 50%; border: 2px solid {{ w.dot }}; display: flex; align-items: center; justify-content: center"><span style="width: 10px; height: 10px; border-radius: 50%; background: {{ w.dotFill }}"></span></span>
+</button>
+</sc-for>
+</div>
+</fieldset>
+
+<sc-if value="{{ canBuy }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px">
+<span style="font-weight: 600">Quantity</span>
+<div role="group" aria-label="Quantity" style="display: flex; align-items: center; border: 1px solid #8A8A8A; border-radius: 999px; height: 48px; box-sizing: border-box">
+<button type="button" class="step" onClick="{{ dec }}" disabled="{{ decOff }}" aria-label="Decrease quantity">−</button>
+<span aria-live="polite" style="min-width: 36px; text-align: center; font-weight: 600">{{ qty }}</span>
+<button type="button" class="step" onClick="{{ inc }}" disabled="{{ incOff }}" aria-label="Increase quantity">+</button>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ showLimit }}" hint-placeholder-val="{{ false }}"><p style="margin: 0 0 8px; font-size: 12px; color: #6B3F00; font-style: italic">You have reached the {{ stockN }} available.</p></sc-if>
+
+<ul style="list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 10px; color: #444444">
+<li style="display: flex; gap: 10px; align-items: flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C62828" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 2px"><path d="M4 10v10h16V10M3 10l2-6h14l2 6zM10 20v-5h4v5"></path></svg>Sold by Fresh Basket at Mamtess, Level 1, Shop 12</li>
+<li style="display: flex; gap: 10px; align-items: flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C62828" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 2px"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7zM7 19a1.5 1.5 0 1 0 0-.1zM17 19a1.5 1.5 0 1 0 0-.1z"></path></svg>One order, one pickup or delivery, even from several stores</li>
+<li style="display: flex; gap: 10px; align-items: flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C62828" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 2px"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"></path></svg>[Returns and refunds policy summary]</li>
+</ul>
+
+<div style="margin-top: 24px">
+<sc-for list="{{ accs }}" as="a" hint-placeholder-count="3">
+<div>
+<button type="button" class="acc" onClick="{{ a.toggle }}" aria-expanded="{{ a.open }}">{{ a.title }}<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: rotate({{ a.rotate }})"><path d="m6 9 6 6 6-6"></path></svg></button>
+<sc-if value="{{ a.open }}" hint-placeholder-val="{{ false }}"><div style="padding: 0 0 16px; color: #444444">{{ a.body }}</div></sc-if>
+</div>
+</sc-for>
+<div style="border-top: 1px solid #EAEAEA"></div>
+</div>
+</section>
+
+<section aria-labelledby="rel" style="padding: 32px 0 120px">
+<h2 id="rel" style="margin: 0 16px 14px; font-size: 20px; ">You might also need</h2>
+<div class="hscroll">
+<sc-for list="{{ related }}" as="p" hint-placeholder-count="4">
+<article style="flex: none; width: 150px; display: flex; flex-direction: column; gap: 3px">
+<img src="{{ p.img }}" alt="{{ p.alt }}" style="display: block; width: 150px; height: 150px; border-radius: 12px; object-fit: cover">
+<span style="margin-top: 6px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; font-family: 'Montserrat', 'Inter', sans-serif">{{ p.store }}</span>
+<a href="ProductDetailMobile.dc.html" style="color: #555555">{{ p.name }}</a>
+<strong style="font-size: 16px">₦{{ p.price }}</strong>
+<button type="button" onClick="{{ p.add }}" style="margin-top: 6px; min-height: 44px; border: 1px solid #222222; border-radius: 999px; background: {{ p.bg }}; color: {{ p.fg }}; font: inherit; font-weight: 600; font-size: 13px">{{ p.label }}</button>
+</article>
+</sc-for>
+</div>
+</section>
+</div>
+
+</sc-if><sc-if value="{{ svLoading }}" hint-placeholder-val="{{ false }}"><div role="status" aria-busy="true" aria-label="Loading" style="position: relative; padding: 8px 0 24px"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden">Loading</span><div class="sk" style="aspect-ratio: 1 / 1; border-radius: 0"></div><div style="padding: 16px; display: grid; gap: 14px"><div class="sk" style="height: 14px; width: 30%"></div><div class="sk" style="height: 30px"></div><div class="sk" style="height: 26px; width: 40%"></div><div class="sk" style="height: 56px; border-radius: 12px"></div><div class="sk" style="height: 90px; border-radius: 14px"></div></div></div></sc-if><sc-if value="{{ svError }}" hint-placeholder-val="{{ false }}"><div role="alert" style="margin: 12px 16px; border: 1px solid #EAEAEA; border-radius: 20px; padding: 36px 20px; text-align: center; background: #FDF3F2"><span style="display: inline-flex; width: 56px; height: 56px; border-radius: 50%; background: #FFFFFF; color: #B3261E; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 2.5 20h19z"/><path d="M12 10v4M12 17.5v.01"/></svg></span><h2 style="margin: 16px 0 6px; font-size: 20px; ">This product is not available</h2><p style="margin: 0 auto 20px; max-width: 420px; color: #555555">It may have been removed, or the link is wrong. Browse Groceries to find something similar.</p><div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px"><button type="button" onClick="{{ svRetry }}" style="min-height: 48px; padding: 0 28px; border: 0; border-radius: 999px; background: #222222; color: #FFFFFF; font: inherit; font-weight: 600">Try again</button></div></div></sc-if><div style="position: sticky; bottom: 0; background: #FFFFFF; border-top: 1px solid #EAEAEA; padding: 10px 16px 14px; box-shadow: 0 -6px 16px rgba(34,34,34,.06)">
+<sc-if value="{{ showAdded }}" hint-placeholder-val="{{ false }}"><p role="status" style="margin: 0 0 8px; display: flex; justify-content: space-between; padding: 8px 12px; border-radius: 10px; background: #F1F8F1; color: #1E5B25; font-weight: 600; font-size: 13px; font-style: italic">{{ qty }} added to your cart <a href="CartMobile.dc.html" style="color: #1E5B25; text-decoration: underline">View cart</a></p></sc-if>
+<div style="display: flex; align-items: center; gap: 12px">
+<div style="flex: none"><span style="display: block; font-size: 12px; color: #666666">Total</span><strong style="font-size: 18px">₦{{ total }}</strong></div>
+<button type="button" onClick="{{ cta }}" style="flex: 1; min-height: 52px; border: 0; border-radius: 999px; background: {{ ctaBg }}; color: {{ ctaFg }}; font: inherit; font-size: 16px; font-weight: 600">{{ ctaLabel }}</button>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":2300}}'>
+class Component extends DCLogic {
+state = { stock: 'in', qty: 1, size: 2, way: 'collect', img: 0, saved: false, added: false, cartCount: 0, notified: false, open: 'desc', rel: {} };
+svVals() {
+const v = this.state.view || 'ok';
+const btns = [['ok','Normal'],['loading','Loading'],['error','Error']].map((n) => { const on = v === n[0]; return { name: n[1], on, bg: on ? '#222222' : '#FFFFFF', fg: on ? '#FFFFFF' : '#222222', border: on ? '#222222' : '#CFCFCF', pick: () => this.setState({ view: n[0] }) }; });
+return { svBtns: btns, svOk: v === 'ok' || v === 'fail', svLoading: v === 'loading', svError: v === 'error', svEmpty: v === 'empty', svFail: v === 'fail',
+svRetry: () => { this.setState({ view: 'loading' }); setTimeout(() => this.setState({ view: 'ok' }), 1200); } };
+}
+renderVals() { return { ...this.renderVals0(), ...this.svVals() }; }
+renderVals0() {
+const { stock, qty, size, way, img, saved, added, cartCount, notified, open, rel } = this.state;
+const IMG = '/_blob/09afba83a494d6c0454f3cd8613b5383';
+const crops = [{ scale: 1, origin: '50% 50%' }, { scale: 1.7, origin: '30% 25%' }, { scale: 1.7, origin: '70% 60%' }, { scale: 1.5, origin: '50% 95%' }];
+const n = stock === 'low' ? 3 : (stock === 'out' ? 0 : 99);
+const out = stock === 'out', low = stock === 'low';
+const sizeNames = ['1L', '2L', '5L'];
+const PR = [4200, 7800, 18000], UNIT = ['₦4,200 per litre', '₦3,900 per litre', '₦3,600 per litre'], SKU = ['001', '002', '003'];
+const fmt = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+const q = Math.min(qty, n || 1);
+const tab = (on) => ({ bg: on ? '#222222' : '#FFFFFF', fg: on ? '#FFFFFF' : '#222222' });
+const tIn = tab(stock === 'in'), tLow = tab(low), tOut = tab(out);
+const set = (s) => () => this.setState({ stock: s, qty: 1, added: false, notified: false });
+const thumbs = crops.map((c, i) => ({ scale: c.scale, origin: c.origin, on: i === img ? 'true' : 'false', border: i === img ? '#222222' : '#EAEAEA', label: 'Show image ' + (i + 1) + ' of 4', pick: () => this.setState({ img: i }) }));
+const sizes = sizeNames.map((s, i) => { const on = i === size - 1; return { name: s, on, bg: on ? '#222222' : '#FFFFFF', fg: on ? '#FFFFFF' : '#222222', border: on ? '#222222' : '#CFCFCF', pick: () => this.setState({ size: i + 1 }) }; });
+const wayDefs = [
+{ id: 'collect', title: 'Collect at Mamtess', note: out ? 'Not available while sold out' : 'Ready in about 45 minutes. Free.', icon: 'M4 10v10h16V10M3 10l2-6h14l2 6zM10 20v-5h4v5' },
+{ id: 'delivery', title: 'Home delivery', note: out ? 'Not available while sold out' : 'Arrives within 2 hours. Fee at checkout.', icon: 'M3 7h11v9H3zM14 10h4l3 3v3h-7zM7 19a1.5 1.5 0 1 0 0-.1zM17 19a1.5 1.5 0 1 0 0-.1z' }
+];
+const ways = wayDefs.map((w) => { const on = w.id === way && !out; return { title: w.title, note: w.note, icon: w.icon, on, bg: on ? '#FDF3F2' : '#FFFFFF', border: on ? '#C62828' : '#EAEAEA', dot: on ? '#C62828' : '#8A8A8A', dotFill: on ? '#C62828' : 'transparent', pick: () => { if (!out) this.setState({ way: w.id }); } }; });
+const accDefs = [
+{ id: 'desc', title: 'Description', body: 'Refined vegetable cooking oil for frying, sautéing and baking. Light taste and a clear golden colour.' },
+{ id: 'details', title: 'Product details', body: 'Brand: Pure Drop · Sizes: 1L, 2L, 5L bottles · Ingredients: 100% refined vegetable oil · Made in Nigeria · Store in a cool, dry place and see the bottle for the best-before date.' },
+{ id: 'ship', title: 'Collection, delivery and returns', body: 'Collect at the Mamtess pickup desk, Level 1, 9am to 8pm daily. Home delivery to nearby areas, with the fee shown at checkout. [Returns and refunds policy]' }
+];
+const accs = accDefs.map((a) => { const o = open === a.id; return { title: a.title, body: a.body, open: o, rotate: o ? '180deg' : '0deg', toggle: () => this.setState({ open: o ? '' : a.id }) }; });
+const REL = [
+{ id: 'rice', price: '18,500', store: 'Fresh Basket', name: 'Rice, 5kg', img: '/_blob/d08f49134d982dfdeef64e3b29cd19d5', alt: 'Bag of rice' },
+{ id: 'tomato', price: '900', store: 'Fresh Basket', name: 'Tomato paste, 400g', img: '/_blob/a252c2193c2d323b87c6dd9f35d77e44', alt: 'Tin of tomato paste' },
+{ id: 'pasta', price: '1,500', store: 'Fresh Basket', name: 'Spaghetti, 500g', img: '/_blob/22008adcdd32f983fa539055c3c58b8c', alt: 'Pack of spaghetti' },
+{ id: 'tea', price: '2,400', store: 'Fresh Basket', name: 'Tea bags, 50 bags', img: '/_blob/54f35b94e8c9960f815141e52b8b9b38', alt: 'Box of tea bags' }
+];
+const related = REL.map((p) => { const on = !!rel[p.id]; return { name: p.name, price: p.price, store: p.store, img: p.img, alt: p.alt, label: on ? '✓ Added' : '+ Add to cart', bg: on ? '#222222' : '#FFFFFF', fg: on ? '#FFFFFF' : '#222222', add: () => this.setState({ rel: { ...this.state.rel, [p.id]: true }, cartCount: this.state.cartCount + 1 }) }; });
+const dark = out ? notified : added;
+return {
+cartCount, hasItems: cartCount > 0,
+img: IMG, thumbs, main: crops[img], imgOpacity: out ? '0.5' : '1', imgFilter: out ? 'grayscale(1)' : 'none',
+showBadge: out || low, badgeText: out ? 'Sold out' : 'Only ' + n + ' left', badgeBg: out ? '#222222' : '#FFF1D6', badgeFg: out ? '#FFFFFF' : '#6B3F00',
+sizeName: sizeNames[size - 1], sizes, ways,
+price: fmt(PR[size - 1]), total: fmt(PR[size - 1] * q), unitPrice: UNIT[size - 1], sku: SKU[size - 1],
+stockBg: out ? '#F1F1F1' : (low ? '#FFF1D6' : '#F1F8F1'), stockFg: out ? '#222222' : (low ? '#6B3F00' : '#1E5B25'),
+stockText: out ? 'Sold out. We can tell you when it is back.' : (low ? 'Only ' + n + ' left. Order soon.' : 'In stock'),
+stockIcon: out ? 'M6 6l12 12M18 6 6 18' : (low ? 'M12 8v5M12 17h.01M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z' : 'M5 12l5 5 9-10'),
+setIn: set('in'), setLow: set('low'), setOut: set('out'),
+inOn: stock === 'in', lowOn: low, outOn: out, inBg: tIn.bg, inFg: tIn.fg, lowBg: tLow.bg, lowFg: tLow.fg, outBg: tOut.bg, outFg: tOut.fg,
+canBuy: !out, qty: q, stockN: n,
+dec: () => this.setState({ qty: Math.max(1, q - 1), added: false }), decOff: q <= 1,
+inc: () => this.setState({ qty: q + 1, added: false }), incOff: q >= n,
+showLimit: low && q >= n && !out, showAdded: added && !out,
+ctaLabel: out ? (notified ? '✓ We will notify you' : 'Notify me when back') : (added ? '✓ Added to cart' : '+ Add to cart'),
+ctaBg: dark ? '#222222' : '#C62828', ctaFg: '#FFFFFF',
+cta: out ? () => this.setState({ notified: true }) : () => this.setState({ added: true, cartCount: this.state.cartCount + (added ? 0 : q) }),
+isSaved: saved, saveLabel: saved ? 'Remove from saved' : 'Save for later', heartFill: saved ? '#C62828' : 'none', heartStroke: saved ? '#C62828' : 'currentColor',
+toggleSave: () => this.setState({ saved: !this.state.saved }),
+accs, related
+};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Staff confirm stock and pack, desktop</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500&amp;family=Montserrat:wght@500;600;700;800;900&amp;display=swap">
+<style>
+:root{--font-primary:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;--font-secondary:'Montserrat','Inter',system-ui,sans-serif}
+body{font-family:var(--font-primary);font-weight:400;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3,h4{font-family:var(--font-secondary);font-optical-sizing:auto}
+h1{font-weight:800}h2{font-weight:700}h3{font-weight:700}h4{font-weight:600}
+em,i{font-style:italic}
+button,input,select,textarea{font-family:inherit}
+::placeholder{font-style:italic;font-weight:400}
+
+body{margin:0}
+a{color:#222222;text-decoration:none}a:hover{color:#C62828}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes toast{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.rise{animation:rise .4s ease-out both}
+.toast{animation:toast .3s ease-out both}
+button{cursor:pointer;transition:transform .15s ease,background-color .2s ease,color .2s ease,border-color .2s ease}
+button:active{transform:scale(.98)}
+button:disabled{cursor:not-allowed}
+.field{display:block;width:100%;height:52px;box-sizing:border-box;padding:0 16px;border:1px solid #8A8A8A;border-radius:12px;background:#FFFFFF;font:inherit;font-size:16px;color:#222222}
+.field:focus{outline:2px solid #222222;outline-offset:1px}
+.bad{border-color:#B3261E;border-width:2px}
+textarea.field{height:84px;padding:12px 16px;resize:vertical}
+.lbl{display:block;margin-bottom:6px;font-size:14px;font-weight:600}
+.err{margin:6px 0 0;font-size:13px;color:#B3261E}
+.link{min-height:44px;padding:0 8px;border:0;background:transparent;font:inherit;font-size:14px;font-weight:600;color:#222222;text-decoration:underline}
+.link:hover{color:#C62828}
+.chip{min-height:44px;padding:0 20px;border-radius:999px;font:inherit;font-size:14px;border:1px solid #CFCFCF}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@keyframes shimmer{0%{background-position:-300px 0}100%{background-position:300px 0}}
+.sk{background:linear-gradient(90deg,#EFEFEF 0%,#F8F8F8 50%,#EFEFEF 100%);background-size:600px 100%;border-radius:10px;animation:shimmer 1.4s linear infinite}
+@media (prefers-reduced-motion:reduce){.sk{animation:none}}
+</style>
+</helmet>
+<div style="background: #F7F7F7; color: #222222; font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 15px; line-height: 1.5; min-height: 900px">
+<header style="background: #222222; color: #FFFFFF"><div style="max-width: 1184px; margin: 0 auto; padding: 0 24px; min-height: 72px; display: flex; align-items: center; gap: 28px; flex-wrap: wrap"><span style="font-size: 22px; font-weight: 700; letter-spacing: 0.1em; font-family: 'Montserrat', 'Inter', sans-serif; font-weight: 800">MAM<span style="color: #FF6B64">TESS</span> <span style="font-size: 12px; letter-spacing: 0.04em; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: #444444">STAFF</span></span><nav aria-label="Staff" style="display: flex; gap: 6px; flex: 1"><a href="StaffOrders.dc.html" aria-current="page" style="display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; background: #FFFFFF; color: #222222; font-weight: 600"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5zM3 7.5l9 4.5 9-4.5M12 12v9"/></svg>Incoming orders</a><a href="StaffPickup.dc.html"  style="display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; color: #FFFFFF; font-weight: 600"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM8 9h8M8 13h5"/></svg>Pickup desk</a></nav><span style="padding: 4px 14px; border-radius: 999px; background: #444444; font-size: 14px">Store: Fresh Basket</span><span style="font-size: 14px">Demo Staff · <a href="StaffAuth.dc.html" style="color: #FFFFFF; text-decoration: underline">Log out</a></span></div></header>
+<main style="max-width: 1184px; margin: 0 auto; padding: 20px 24px 72px"><a href="StaffOrders.dc.html" style="display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 600"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>Incoming orders</a><div style="margin: 4px 0 20px"><div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap"><h1 style="margin: 0; font-size: 30px; font-weight: 700">Pack order MAM-DEMO-0001</h1><span style="padding: 2px 12px; border-radius: 999px; background: #FFF1D6; color: #6B3F00; font-size: 13px; font-weight: 700">New</span><span style="padding: 2px 12px; border-radius: 999px; background: #F2F2F2; font-size: 13px; font-weight: 600">Collection</span></div></div><!--C--><div role="group" aria-label="Design preview: page state" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0 0 20px; padding: 8px 12px; border: 1px dashed #BDBDBD; border-radius: 12px; font-size: 12px; color: #555555"><span style="font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; font-family: 'Montserrat', 'Inter', sans-serif">Page state</span><sc-for list="{{ svBtns }}" as="b" hint-placeholder-count="3"><button type="button" onClick="{{ b.pick }}" aria-pressed="{{ b.on }}" style="min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid {{ b.border }}; background: {{ b.bg }}; color: {{ b.fg }}; font: inherit; font-size: 13px; font-weight: 600">{{ b.name }}</button></sc-for></div><sc-if value="{{ svOk }}" hint-placeholder-val="{{ true }}"><sc-if value="{{ view }}" hint-placeholder-val="{{ true }}"><div style="display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 28px; align-items: start"><div><p style="margin: 0 0 12px; color: #555555">Check each item on the shelf, then tell us what you found.</p><div style="display: grid; gap: 14px"><sc-for list="{{ items }}" as="it" hint-placeholder-count="2"><section style="border: 1px solid #EAEAEA; border-radius: 20px; padding: 20px; background: #FFFFFF"><div style="display: flex; gap: 14px; align-items: center"><img src="{{ it.img }}" alt="" style="flex: none; width: 80px; height: 80px; border-radius: 14px; object-fit: cover; border: 1px solid #EAEAEA"><div style="flex: 1; min-width: 0"><strong style="display: block; font-size: 18px">{{ it.name }}</strong><span style="font-size: 14px; color: #555555">{{ it.meta }}</span><div style="margin-top: 4px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center"><span style="font-weight: 700">{{ it.need }}</span><span style="padding: 2px 10px; border-radius: 999px; background: {{ it.stBg }}; color: {{ it.stFg }}; font-size: 12px; font-weight: 700">{{ it.status }}</span></div></div></div>
+<div role="group" aria-label="Result for {{ it.name }}" style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px"><sc-for list="{{ it.modes }}" as="m" hint-placeholder-count="3"><button type="button" onClick="{{ m.pick }}" aria-pressed="{{ m.on }}" style="flex: 1 1 140px; min-height: 52px; padding: 0 16px; border-radius: 14px; border: 2px solid {{ m.border }}; background: {{ m.bg }}; color: {{ m.fg }}; font: inherit; font-weight: 600">{{ m.text }}</button></sc-for></div>
+<sc-if value="{{ it.isPartial }}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; gap: 12px; margin-top: 12px"><button type="button" onClick="{{ it.dec }}" aria-label="{{ it.decLabel }}" style="width: 52px; height: 52px; border-radius: 14px; border: 2px solid #222222; background: #FFFFFF; font-size: 22px; font-family: 'Montserrat', 'Inter', sans-serif">−</button><strong style="min-width: 110px; text-align: center" aria-live="polite">{{ it.foundText }}</strong><button type="button" onClick="{{ it.inc }}" aria-label="{{ it.incLabel }}" style="width: 52px; height: 52px; border-radius: 14px; border: 2px solid #222222; background: #FFFFFF; font-size: 22px; font-family: 'Montserrat', 'Inter', sans-serif">+</button></div></sc-if>
+<sc-if value="{{ it.needsSub }}" hint-placeholder-val="{{ false }}"><div style="margin-top: 14px; padding: 14px; border-radius: 14px; background: #FFF6F0"><strong>{{ it.shortText }}</strong><div style="display: grid; gap: 8px; margin-top: 10px"><sc-for list="{{ it.subBtns }}" as="b" hint-placeholder-count="2"><button type="button" onClick="{{ b.pick }}" aria-pressed="{{ b.on }}" style="display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 16px; border-radius: 14px; border: 2px solid {{ b.border }}; background: {{ b.bg }}; font: inherit; text-align: left"><span aria-hidden="true">{{ b.mark }}</span>{{ b.text }}</button></sc-for></div></div></sc-if></section></sc-for></div></div><div style="position: sticky; top: 16px"><section style="border: 1px solid #EAEAEA; border-radius: 20px; padding: 20px; background: #FFFFFF"><h2 style="margin: 0 0 12px; font-size: 18px; ">Order details</h2><dl style="margin: 0 0 16px; display: grid; gap: 10px"><div><dt style="font-size: 13px; color: #555555">Customer</dt><dd style="margin: 0; font-weight: 600">Demo C.</dd></div><div><dt style="font-size: 13px; color: #555555">Handover</dt><dd style="margin: 0; font-weight: 600">Collection · ready by 10:50 am</dd></div><div><dt style="font-size: 13px; color: #555555">Your items</dt><dd style="margin: 0; font-weight: 600">3 of 6 (other stores pack the rest)</dd></div><div><dt style="font-size: 13px; color: #555555">Customer note</dt><dd style="margin: 0; font-weight: 600">None</dd></div></dl><div style="padding-top: 14px; border-top: 1px solid #EAEAEA"><strong>{{ progress }}</strong><div style="height: 8px; border-radius: 4px; background: #E3E3E3; margin: 8px 0 14px; overflow: hidden"><div style="height: 100%; width: {{ pct }}; background: #1B6E3A; transition: width .3s"></div></div><button type="button" onClick="{{ pack }}" style="width: 100%; min-height: 56px; border: 0; border-radius: 999px; background: {{ ctaBg }}; color: {{ ctaFg }}; pointer-events: {{ ctaEvents }}; font: inherit; font-weight: 700; font-size: 16px">{{ ctaLabel }}</button><sc-if value="{{ hasHint }}" hint-placeholder-val="{{ true }}"><p style="margin: 8px 0 0; font-size: 13px; color: #555555; font-style: italic">{{ hint }}</p></sc-if></div></section></div></div></sc-if><sc-if value="{{ done }}" hint-placeholder-val="{{ false }}"><div role="status" style="border: 1px solid #EAEAEA; border-radius: 20px; padding: 40px 24px; text-align: center; background: #FFFFFF"><span style="display: inline-flex; width: 56px; height: 56px; border-radius: 50%; background: #E3F3E8; color: #1B6E3A; align-items: center; justify-content: center; font-size: 28px; font-family: 'Montserrat', 'Inter', sans-serif">✓</span><h2 style="margin: 12px 0 4px; font-size: 24px; ">Order MAM-DEMO-0001 packed</h2><p style="margin: 0 0 6px; color: #444444">{{ packedText }}. Put them in the bag and attach the label below.</p><div style="display: inline-block; margin: 10px 0; padding: 12px 24px; border: 2px dashed #222222; border-radius: 12px; font-weight: 700; letter-spacing: 0.04em">MAM-DEMO-0001 · Fresh Basket · Bag 1 of 1</div><sc-if value="{{ hasShort }}" hint-placeholder-val="{{ false }}"><p style="margin: 6px 0 0; padding: 12px 14px; border-radius: 12px; background: #FFF1D6; color: #6B3F00">{{ shortText2 }}</p></sc-if><div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 20px"><a href="StaffOrders.dc.html" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; border-radius: 999px; background: #C62828; color: #FFFFFF; font-weight: 600">Back to incoming orders</a><button type="button" onClick="{{ again }}" style="min-height: 52px; padding: 0 24px; border-radius: 999px; border: 2px solid #222222; background: #FFFFFF; font: inherit; font-weight: 600">Undo</button></div></div></sc-if></sc-if><sc-if value="{{ svLoading }}" hint-placeholder-val="{{ false }}"><div role="status" aria-busy="true" aria-label="Loading" style="position: relative; padding: 8px 0 24px"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden">Loading</span><div style="display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 48px; align-items: start"><div style="display: grid; gap: 20px"><div class="sk" style="height: 36px; width: 320px"></div><div class="sk" style="height: 150px; border-radius: 18px"></div><div class="sk" style="height: 150px; border-radius: 18px"></div><div class="sk" style="height: 150px; border-radius: 18px"></div></div><div style="border: 1px solid #EAEAEA; border-radius: 20px; padding: 24px; display: grid; gap: 14px"><div class="sk" style="height: 24px; width: 50%"></div><div class="sk" style="height: 52px"></div><div class="sk" style="height: 52px"></div><div class="sk" style="height: 18px"></div><div class="sk" style="height: 18px"></div><div class="sk" style="height: 56px; border-radius: 999px"></div></div></div></div></sc-if><sc-if value="{{ svError }}" hint-placeholder-val="{{ false }}"><div role="alert" style="margin: 8px 0 24px; border: 1px solid #EAEAEA; border-radius: 20px; padding: 56px 32px; text-align: center; background: #FDF3F2"><span style="display: inline-flex; width: 56px; height: 56px; border-radius: 50%; background: #FFFFFF; color: #B3261E; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 2.5 20h19z"/><path d="M12 10v4M12 17.5v.01"/></svg></span><h2 style="margin: 16px 0 6px; font-size: 20px; ">We could not load this order</h2><p style="margin: 0 auto 20px; max-width: 420px; color: #555555">Check your connection and try again. Nothing you marked has been lost.</p><div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px"><button type="button" onClick="{{ svRetry }}" style="min-height: 48px; padding: 0 28px; border: 0; border-radius: 999px; background: #222222; color: #FFFFFF; font: inherit; font-weight: 600">Try again</button></div></div></sc-if><sc-if value="{{ svEmpty }}" hint-placeholder-val="{{ false }}"><div role="alert" style="margin: 8px 0 24px; border: 1px solid #EAEAEA; border-radius: 20px; padding: 56px 32px; text-align: center; background: #F7F7F7"><span style="display: inline-flex; width: 56px; height: 56px; border-radius: 50%; background: #FFFFFF; color: #555555; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg></span><h2 style="margin: 16px 0 6px; font-size: 20px; ">This order was cancelled</h2><p style="margin: 0 auto 20px; max-width: 420px; color: #555555">The customer cancelled before packing finished, so there is nothing to pack.</p><div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px"><a href="StaffOrders.dc.html" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 28px; border-radius: 999px; background: #C62828; color: #FFFFFF; font-weight: 600">Back to incoming orders</a></div></div></sc-if><!--/C--></main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+state = { res: {}, done: false, busy: false };
+svVals() {
+const v = this.state.view || 'ok';
+const btns = [['ok','Normal'],['loading','Loading'],['error','Error'],['empty','Empty']].map((n) => { const on = v === n[0]; return { name: n[1], on, bg: on ? '#222222' : '#FFFFFF', fg: on ? '#FFFFFF' : '#222222', border: on ? '#222222' : '#CFCFCF', pick: () => this.setState({ view: n[0] }) }; });
+return { svBtns: btns, svOk: v === 'ok' || v === 'fail', svLoading: v === 'loading', svError: v === 'error', svEmpty: v === 'empty', svFail: v === 'fail',
+svRetry: () => { this.setState({ view: 'loading' }); setTimeout(() => this.setState({ view: 'ok' }), 1200); } };
+}
+renderVals() { return { ...this.renderVals0(), ...this.svVals() }; }
+renderVals0() {
+const s = this.state;
+const fmt = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+const IT = [
+{ id: 'rice', name: 'Rice, 5kg', brand: 'Golden Grain', need: 2, shelf: 'Aisle A, shelf 3', img: '/_blob/d08f49134d982dfdeef64e3b29cd19d5', sub: { name: 'Long Grain rice, 5kg', price: 17900 }, price: 18500 },
+{ id: 'oil', name: 'Cooking oil, 2L', brand: 'Pure Drop', need: 1, shelf: 'Aisle B, shelf 1', img: '/_blob/09afba83a494d6c0454f3cd8613b5383', sub: { name: 'Sunrise cooking oil, 2L', price: 8200 }, price: 7800 }
+];
+const set = (id, patch) => this.setState({ res: { ...this.state.res, [id]: { ...(this.state.res[id] || {}), ...patch } } });
+let decided = 0, shortCount = 0, packedCount = 0;
+const items = IT.map((i) => {
+const r = s.res[i.id] || {};
+const mode = r.mode || '';
+const found = mode === 'full' ? i.need : mode === 'partial' ? (r.found || 1) : 0;
+const short = mode ? i.need - found : 0;
+if (mode) decided++;
+packedCount += found; shortCount += short;
+const btn = (m, text) => { const on = mode === m; return { text, on, bg: on ? '#222222' : '#FFFFFF', fg: on ? '#FFFFFF' : '#222222', border: on ? '#222222' : '#8A8A8A', pick: () => set(i.id, { mode: m, found: m === 'partial' ? Math.max(1, i.need - 1) : 0, sub: m === 'full' ? '' : (this.state.res[i.id] || {}).sub }) }; };
+const subOn = r.sub === 'sub', noneOn = r.sub === 'none';
+return {
+img: i.img, name: i.name, meta: i.brand + ' · ' + i.shelf, need: 'Needed: ' + i.need, hasPartial: i.need > 1,
+modes: i.need > 1 ? [btn('full', 'Found all ' + i.need), btn('partial', 'Found some'), btn('out', 'Out of stock')] : [btn('full', 'Found it'), btn('out', 'Out of stock')],
+isPartial: mode === 'partial', foundText: found + ' of ' + i.need + ' found', dec: () => set(i.id, { found: Math.max(1, (r.found || 1) - 1) }), inc: () => set(i.id, { found: Math.min(i.need - 1, (r.found || 1) + 1) }),
+decLabel: 'Fewer ' + i.name + ' found', incLabel: 'More ' + i.name + ' found',
+needsSub: short > 0, shortText: short + (short === 1 ? ' item is' : ' items are') + ' short. Offer the customer:',
+subName: i.sub.name, subPrice: '₦' + fmt(i.sub.price),
+subBtns: [{ text: 'Offer ' + i.sub.name + ' (₦' + fmt(i.sub.price) + ')', on: subOn, bg: subOn ? '#FDF3F2' : '#FFFFFF', border: subOn ? '#C62828' : '#CFCFCF', mark: subOn ? '●' : '○', pick: () => set(i.id, { sub: 'sub' }) }, { text: 'No substitute, refund only', on: noneOn, bg: noneOn ? '#FDF3F2' : '#FFFFFF', border: noneOn ? '#C62828' : '#CFCFCF', mark: noneOn ? '●' : '○', pick: () => set(i.id, { sub: 'none' }) }],
+status: !mode ? 'Not checked yet' : short === 0 ? 'All packed' : (found === 0 ? 'Out of stock' : 'Partly packed'),
+stFg: !mode ? '#555555' : short === 0 ? '#1B6E3A' : '#8F1C14', stBg: !mode ? '#F2F2F2' : short === 0 ? '#E3F3E8' : '#FDECEA',
+subDone: short === 0 || !!r.sub
+};
+});
+const subsOk = items.every((i) => i.subDone);
+const ok = decided === IT.length && subsOk;
+const missingMsg = decided < IT.length ? 'check every item' : !subsOk ? 'choose a substitute option for the short item' : '';
+return {
+noop: (e) => e.preventDefault(), items, progress: decided + ' of ' + IT.length + ' items checked', pct: Math.round((decided / IT.length) * 100) + '%',
+ctaBg: ok ? '#C62828' : '#D9D9D9', ctaFg: ok ? '#FFFFFF' : '#6B6B6B', ctaEvents: ok && !s.busy ? 'auto' : 'none', ctaLabel: s.busy ? 'Saving…' : 'Mark order as packed', hasHint: !ok, hint: 'To continue, ' + missingMsg + '.',
+pack: () => { this.setState({ busy: true }); setTimeout(() => this.setState({ busy: false, done: true }), 900); },
+view: !s.done, done: s.done, packedText: packedCount + (packedCount === 1 ? ' item' : ' items') + ' packed', hasShort: shortCount > 0, shortText2: shortCount + (shortCount === 1 ? ' item was' : ' items were') + ' short. We have asked the customer to choose a substitute or a refund.',
+again: () => this.setState({ done: false, res: {} })
+};
+}
+}
+
+</script>
+</body>
+</html>

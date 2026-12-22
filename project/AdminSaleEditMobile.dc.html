@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Create or edit sale, mobile</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500&amp;family=Montserrat:wght@500;600;700;800;900&amp;display=swap">
+<style>
+:root{--font-primary:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;--font-secondary:'Montserrat','Inter',system-ui,sans-serif}
+body{font-family:var(--font-primary);font-weight:400;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3,h4{font-family:var(--font-secondary);font-optical-sizing:auto}
+h1{font-weight:800}h2{font-weight:700}h3{font-weight:700}h4{font-weight:600}
+em,i{font-style:italic}
+button,input,select,textarea{font-family:inherit}
+::placeholder{font-style:italic;font-weight:400}
+
+body{margin:0}
+a{color:#222222;text-decoration:none}a:hover{color:#C62828}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes toast{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.rise{animation:rise .4s ease-out both}
+.toast{animation:toast .3s ease-out both}
+button{cursor:pointer;transition:transform .15s ease,background-color .2s ease,color .2s ease,border-color .2s ease}
+button:active{transform:scale(.98)}
+button:disabled{cursor:not-allowed}
+.field{display:block;width:100%;height:52px;box-sizing:border-box;padding:0 16px;border:1px solid #8A8A8A;border-radius:12px;background:#FFFFFF;font:inherit;font-size:16px;color:#222222}
+.field:focus{outline:2px solid #222222;outline-offset:1px}
+.bad{border-color:#B3261E;border-width:2px}
+textarea.field{height:84px;padding:12px 16px;resize:vertical}
+.lbl{display:block;margin-bottom:6px;font-size:14px;font-weight:600}
+.err{margin:6px 0 0;font-size:13px;color:#B3261E}
+.link{min-height:44px;padding:0 8px;border:0;background:transparent;font:inherit;font-size:14px;font-weight:600;color:#222222;text-decoration:underline}
+.link:hover{color:#C62828}
+.chip{min-height:44px;padding:0 20px;border-radius:999px;font:inherit;font-size:14px;border:1px solid #CFCFCF}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@keyframes shimmer{0%{background-position:-300px 0}100%{background-position:300px 0}}
+.sk{background:linear-gradient(90deg,#EFEFEF 0%,#F8F8F8 50%,#EFEFEF 100%);background-size:600px 100%;border-radius:10px;animation:shimmer 1.4s linear infinite}
+@media (prefers-reduced-motion:reduce){.sk{animation:none}}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 4600px; display: flex; flex-direction: column; background: #F7F7F7; color: #222222; font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 14px; line-height: 1.5"><header style="background: #222222; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 8px"><span style="font-size: 18px; font-weight: 700; letter-spacing: 0.1em; color: #FFFFFF; font-family: 'Montserrat', 'Inter', sans-serif; font-weight: 800">MAM<span style="color: #FF6B64">TESS</span> <span style="font-size: 12px; letter-spacing: 0.04em; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: #444444">ADMIN</span></span><span style="font-size: 13px; color: #FFFFFF; display: flex; align-items: center; gap: 10px"><span style="padding: 4px 10px; border-radius: 999px; background: #444444">Admin</span><a href="StaffAuthMobile.dc.html" style="color: #FFFFFF; text-decoration: underline">Log out</a></span></header><nav aria-label="Admin" style="display: flex; gap: 8px; overflow-x: auto; padding: 10px 16px; background: #FFFFFF; border-bottom: 1px solid #EAEAEA"><a href="AdminOverviewMobile.dc.html"  style="flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 999px; font-size: 14px; font-weight: 600; white-space: nowrap; border: 1px solid #CFCFCF;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Overview</a><a href="AdminOrdersMobile.dc.html"  style="flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 999px; font-size: 14px; font-weight: 600; white-space: nowrap; border: 1px solid #CFCFCF;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5zM3 7.5l9 4.5 9-4.5M12 12v9"/></svg>Orders</a><a href="AdminProductsMobile.dc.html"  style="flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 999px; font-size: 14px; font-weight: 600; white-space: nowrap; border: 1px solid #CFCFCF;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1"/></svg>Products and stock</a><a href="AdminStoresMobile.dc.html"  style="flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 999px; font-size: 14px; font-weight: 600; white-space: nowrap; border: 1px solid #CFCFCF;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l1-5h14l1 5M4 9v11h16V9M4 9h16M9 20v-6h6v6"/></svg>Stores and categories</a><a href="AdminPricesMobile.dc.html"  style="flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 999px; font-size: 14px; font-weight: 600; white-space: nowrap; border: 1px solid #CFCFCF;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M16 7H10a3 3 0 0 0 0 6h4a3 3 0 0 1 0 6H8"/></svg>Price updates</a><a href="AdminSalesMobile.dc.html" aria-current="page" style="flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 999px; font-size: 14px; font-weight: 600; white-space: nowrap; background: #222222; color: #FFFFFF;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Sales</a><a href="AdminBannersMobile.dc.html"  style="flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 999px; font-size: 14px; font-weight: 600; white-space: nowrap; border: 1px solid #CFCFCF;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-8 8"/></svg>Banners and images</a><a href="AdminStaffMobile.dc.html"  style="flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 999px; font-size: 14px; font-weight: 600; white-space: nowrap; border: 1px solid #CFCFCF;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Staff and access</a><a href="AdminActivityMobile.dc.html"  style="flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 999px; font-size: 14px; font-weight: 600; white-space: nowrap; border: 1px solid #CFCFCF;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Activity log</a></nav><div style="padding: 16px 16px 40px"><!--C--><div role="note" style="margin: 8px 0 24px; border: 1px solid #EAEAEA; border-radius: 20px; padding: 40px 24px; text-align: center; background: #FFFFFF"><span style="display: inline-flex; width: 56px; height: 56px; border-radius: 50%; background: #F7F7F7; align-items: center; justify-content: center; color: #222222"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><h1 style="margin: 16px 0 8px; font-size: 22px; line-height: 1.2">Editing needs a computer</h1><p style="margin: 0 auto 22px; max-width: 320px; color: #555555">Creating and editing sales is only possible on a computer. On a phone you can view everything and check all activity.</p><div style="display: grid; gap: 10px"><a href="AdminSalesMobile.dc.html" style="display: flex; align-items: center; justify-content: center; min-height: 48px; border-radius: 999px; background: #C62828; color: #FFFFFF; font-weight: 700">View sales</a><a href="AdminActivityMobile.dc.html" style="display: flex; align-items: center; justify-content: center; min-height: 48px; border-radius: 999px; border: 1px solid #8A8A8A; font-weight: 600">See the activity log</a></div></div></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":4600}}'>
+class Component extends DCLogic {
+state = { mode: 'new', type: 'Flash sale', name: '', msg: '', sd: '', st: '', ed: '', et: '', disc: '', sel: {}, lim: {}, tried: false, busy: false, saved: false, confirm: false, toast: '' };
+svVals() {
+const v = this.state.view || 'ok';
+const btns = [['ok','Normal'],['loading','Loading'],['error','Error']].map((n) => { const on = v === n[0]; return { name: n[1], on, bg: on ? '#222222' : '#FFFFFF', fg: on ? '#FFFFFF' : '#222222', border: on ? '#222222' : '#CFCFCF', pick: () => this.setState({ view: n[0] }) }; });
+return { svBtns: btns, svOk: v === 'ok' || v === 'fail', svLoading: v === 'loading', svError: v === 'error', svEmpty: v === 'empty', svFail: v === 'fail',
+svRetry: () => { this.setState({ view: 'loading' }); setTimeout(() => this.setState({ view: 'ok' }), 1200); } };
+}
+renderVals() { return { ...this.renderVals0(), ...this.svVals() }; }
+renderVals0() {
+const s = this.state;
+
+const fmt = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+const STORES = ['Fresh Basket', 'HomeCare Plus', 'Glow Corner', 'Little Steps', 'Tech Haven', 'The Daily Bakery'];
+const CATS = ['Groceries', 'Household', 'Beauty and care', 'Baby', 'Electronics'];
+const CAT0 = [
+{ id: 'rice', name: 'Rice, 5kg', brand: 'Golden Grain', store: 'Fresh Basket', cat: 'Groceries', price: 18500, stock: 42, sku: 'FB-RICE-5' },
+{ id: 'oil', name: 'Cooking oil, 2L', brand: 'Pure Drop', store: 'Fresh Basket', cat: 'Groceries', price: 7800, stock: 3, sku: 'FB-OIL-2' },
+{ id: 'tomato', name: 'Tomato paste, 400g', brand: 'Red Ridge', store: 'Fresh Basket', cat: 'Groceries', price: 1200, stock: 0, sku: 'FB-TOM-400' },
+{ id: 'eggs', name: 'Eggs, tray of 30', brand: 'Sunny Farm', store: 'Fresh Basket', cat: 'Groceries', price: 4500, stock: 60, sku: 'FB-EGG-30' },
+{ id: 'milk', name: 'Milk, 1L', brand: 'Dairy Fresh', store: 'Fresh Basket', cat: 'Groceries', price: 1800, stock: 25, sku: 'FB-MLK-1' },
+{ id: 'bread', name: 'Bread, sliced loaf', brand: 'Daily Oven', store: 'The Daily Bakery', cat: 'Groceries', price: 1500, stock: 18, sku: 'DB-BRD-1' },
+{ id: 'detergent', name: 'Laundry detergent, 2kg', brand: 'BrightWash', store: 'HomeCare Plus', cat: 'Household', price: 5500, stock: 30, sku: 'HC-DET-2' },
+{ id: 'cleaner', name: 'Surface cleaner, 750ml', brand: 'BrightWash', store: 'HomeCare Plus', cat: 'Household', price: 3200, stock: 2, sku: 'HC-CLN-750' },
+{ id: 'cream', name: 'Face cream, 50ml', brand: 'Glow Lab', store: 'Glow Corner', cat: 'Beauty and care', price: 6800, stock: 3, sku: 'GC-CRM-50' },
+{ id: 'shampoo', name: 'Shampoo, 400ml', brand: 'Silk Strand', store: 'Glow Corner', cat: 'Beauty and care', price: 4200, stock: 0, sku: 'GC-SHP-400' },
+{ id: 'diapers', name: 'Diapers, pack of 48', brand: 'Tiny Dry', store: 'Little Steps', cat: 'Baby', price: 12500, stock: 2, sku: 'LS-DIA-48' },
+{ id: 'phone', name: 'Smartphone, 128GB', brand: 'Nova', store: 'Tech Haven', cat: 'Electronics', price: 185000, stock: 5, sku: 'TH-PHN-128' },
+{ id: 'headphones', name: 'Headphones, wireless', brand: 'SoundNest', store: 'Tech Haven', cat: 'Electronics', price: 24000, stock: 0, sku: 'TH-HDP-1' },
+{ id: 'powerbank', name: 'Power bank, 10000mAh', brand: 'VoltGo', store: 'Tech Haven', cat: 'Electronics', price: 15500, stock: 14, sku: 'TH-PWR-10' }
+];
+const stockOf = (p) => p.hidden ? 'Hidden' : p.stock === 0 ? 'Sold out' : p.stock <= 5 ? 'Few left' : 'In stock';
+const STC = { 'In stock': ['#E3F3E8', '#1B6E3A'], 'Few left': ['#FFF1D6', '#6B3F00'], 'Sold out': ['#FDECEA', '#7A1712'], 'Hidden': ['#EDEDED', '#444444'] };
+const chipOf = (name, on, pick) => ({ name, on, bg: on ? '#222222' : '#FFFFFF', fg: on ? '#FFFFFF' : '#222222', border: on ? '#222222' : '#BDBDBD', pick });
+
+const DEMO = { mode: 'edit', type: 'Flash sale', name: 'Weekend flash sale', msg: 'Weekend deals on essentials. While stock lasts.', sd: '2026-12-12', st: '08:00', ed: '2026-12-13', et: '23:59', disc: '20', sel: { p2: true, p7: true, p11: true, p13: true }, lim: { p2: '40', p7: '30', p11: '25', p13: '20' } };
+const EMPTYF = { mode: 'new', type: 'Flash sale', name: '', msg: '', sd: '', st: '', ed: '', et: '', disc: '', sel: {}, lim: {} };
+const set = (k) => (e) => this.setState({ [k]: e.target.value, saved: false });
+const d = s.disc === '' ? NaN : Number(s.disc);
+const start = s.sd && s.st ? s.sd + ' ' + s.st : '';
+const end = s.ed && s.et ? s.ed + ' ' + s.et : '';
+const pickedN = CAT0.filter((p) => s.sel[p.id]).length;
+const err = {
+name: !s.tried ? '' : s.name.trim().length < 3 ? 'Give the sale a name, at least 3 letters.' : '',
+start: !s.tried ? '' : !start ? 'Choose a start date and time.' : '',
+end: !s.tried ? '' : !end ? 'Choose an end date and time.' : start && end <= start ? 'The end must be after the start.' : '',
+disc: !s.tried ? '' : !(d >= 1 && d <= 90) ? 'Enter a discount from 1 to 90.' : '',
+prods: !s.tried ? '' : pickedN === 0 ? 'Choose at least one product.' : ''
+};
+const bad = Object.values(err).some(Boolean);
+const need = s.name.trim().length < 3 || !start || !end || end <= start || !(d >= 1 && d <= 90) || pickedN === 0;
+const save = () => { this.setState({ tried: true }); if (need) return; this.setState({ busy: true }); setTimeout(() => { this.setState({ busy: false, saved: true, toast: s.mode === 'edit' ? 'Sale updated' : 'Sale created' }); setTimeout(() => this.setState({ toast: '' }), 2600); }, 900); };
+const prods = CAT0.filter((p) => p.stock > 0 || s.sel[p.id]).map((p) => {
+const on = !!s.sel[p.id];
+const sale = d >= 1 && d <= 90 ? Math.round((p.price * (1 - d / 100)) / 10) * 10 : null;
+const limN = Number(s.lim[p.id]);
+const over = on && s.lim[p.id] !== '' && s.lim[p.id] !== undefined && limN > p.stock;
+return { name: p.name, store: p.store, init: p.name.slice(0, 1), price: '₦' + fmt(p.price), sale: on && sale !== null ? '₦' + fmt(sale) : '—', on, aria: 'Include ' + p.name, stockTxt: p.stock + ' in stock',
+toggle: () => this.setState({ sel: { ...s.sel, [p.id]: !on }, saved: false }), lim: s.lim[p.id] === undefined ? '' : s.lim[p.id], onLim: (e) => this.setState({ lim: { ...s.lim, [p.id]: e.target.value }, saved: false }), limAria: 'Units on sale for ' + p.name, limDis: !on, limCls: over ? 'field bad' : 'field', over, overTxt: 'Only ' + p.stock + ' in stock.' };
+});
+const modes = [['New sale', EMPTYF, 'new'], ['Edit “Weekend flash sale”', DEMO, 'edit']].map(([n, v, k]) => ({ name: n, bg: s.mode === k ? '#222222' : '#FFFFFF', fg: s.mode === k ? '#FFFFFF' : '#222222', border: s.mode === k ? '#222222' : '#BDBDBD', pick: () => this.setState({ ...v, tried: false, saved: false, confirm: false }) }));
+const types = ['Flash sale', 'Holiday sale'].map((t) => ({ ...chipOf(t, s.type === t, () => this.setState({ type: t, saved: false })) }));
+const cls = (e) => (e ? 'field bad' : 'field');
+const isEdit = s.mode === 'edit';
+return {
+modes, types, isEdit, title: isEdit ? 'Edit sale' : 'Create a sale', sub: isEdit ? 'Changes show on the home page as soon as you save.' : 'Choose when it runs, how much off, and which products.',
+name: s.name, onName: set('name'), nameCls: cls(err.name), nameErr: err.name, hasNameErr: !!err.name, msg: s.msg, onMsg: set('msg'),
+sd: s.sd, onSd: set('sd'), st: s.st, onSt: set('st'), ed: s.ed, onEd: set('ed'), et: s.et, onEt: set('et'),
+startCls: cls(err.start), startErr: err.start, hasStartErr: !!err.start, endCls: cls(err.end), endErr: err.end, hasEndErr: !!err.end,
+disc: s.disc, onDisc: set('disc'), discCls: cls(err.disc), discErr: err.disc, hasDiscErr: !!err.disc,
+prods, prodsErr: err.prods, hasProdsErr: !!err.prods, pickedTxt: pickedN + (pickedN === 1 ? ' product chosen' : ' products chosen'),
+saveLabel: s.busy ? 'Saving…' : isEdit ? 'Save changes' : 'Create sale', submit: (e) => { e.preventDefault(); save(); },
+saved: s.saved, hasBanner: s.tried && bad, bannerText: 'Please fix the highlighted fields.', toast: s.toast, has_toast: !!s.toast,
+askDelete: () => this.setState({ confirm: true }), cancel: () => this.setState({ confirm: false }), doDelete: () => { this.setState({ confirm: false, toast: 'Sale deleted' }); setTimeout(() => this.setState({ toast: '' }), 2600); },
+hasConfirm: s.confirm, confirmText: 'This deletes ' + (s.name || 'this sale') + '. The products stay in the shop at their normal prices.'
+};
+}
+}
+
+</script>
+</body>
+</html>
